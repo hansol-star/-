@@ -1,28 +1,7 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-30",
  "covered": [
-  "000660.KS",
-  "005930.KS",
-  "009150.KS",
-  "033780.KS",
-  "066570.KS",
-  "068270.KS",
-  "AMD",
-  "ANET",
-  "AVGO",
-  "BRK-B",
-  "CDNS",
-  "GEV",
-  "GOOGL",
-  "LLY",
-  "LRCX",
-  "MSFT",
-  "MU",
-  "NVDA",
-  "ORCL",
-  "SPCX",
-  "TSM",
-  "VRT"
+  "066570.KS"
  ],
  "errors": {},
  "stocks": {
@@ -6102,7 +6081,7 @@
    "source": "Yahoo fundamentals-timeseries",
    "cross_source": "DART OpenAPI fnlttSinglAcntAll (1차 출처)",
    "depth": "full",
-   "as_of": "2026-11-28",
+   "as_of": "2026-11-30",
    "annual": [
     {
      "end": "2025-12-31",

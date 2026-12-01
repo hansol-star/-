@@ -157,3 +157,9 @@
 {"date": "2026-11-24", "index": "KOSPI", "foreign": 7248, "inst": 8707, "indiv": -20444, "src": "naver", "basis": "regular", "integrated": {"foreign": 8130, "inst": 8734, "indiv": -21350}}
 {"date": "2026-11-25", "index": "KOSDAQ", "foreign": 7, "inst": 275, "indiv": -347, "src": "naver", "basis": "regular", "integrated": {"foreign": 165, "inst": 281, "indiv": -516}}
 {"date": "2026-11-25", "index": "KOSPI", "foreign": -18982, "inst": -3, "indiv": 14213, "src": "naver", "basis": "regular", "integrated": {"foreign": -18193, "inst": 39, "indiv": 13449}}
+{"date": "2026-11-26", "index": "KOSPI", "foreign": -1118, "inst": 7531, "indiv": -10483, "src": "flows.json(확정)"}
+{"date": "2026-11-27", "index": "KOSPI", "foreign": 11394, "inst": 2356, "indiv": -17843, "src": "flows.json(확정)"}
+{"date": "2026-11-30", "index": "KOSDAQ", "foreign": -872, "inst": 2881, "indiv": -1921, "src": "naver", "basis": "integrated"}
+{"date": "2026-11-30", "index": "KOSPI", "foreign": 29596, "inst": -10237, "indiv": -27870, "src": "naver", "basis": "integrated"}
+{"date": "2026-12-01", "index": "KOSDAQ", "foreign": 1485, "inst": -1032, "indiv": -425, "src": "naver", "basis": "integrated"}
+{"date": "2026-12-01", "index": "KOSPI", "foreign": 9571, "inst": -4366, "indiv": -13921, "src": "naver", "basis": "integrated"}

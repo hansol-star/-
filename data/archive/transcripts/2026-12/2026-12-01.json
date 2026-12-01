@@ -1,0 +1,542 @@
+{
+ "updated": "2026-12-01",
+ "note": "어닝콜 트랜스크립트 요약(earningscalls.dev·무키). 수치는 1차 출처 교차 필요. ticker+quarter 키로 누적 병합(9/4~).",
+ "rows": [
+  {
+   "ticker": "AAPL",
+   "date": "2026-11-02",
+   "url": "https://earningscalls.dev/transcripts/apple-inc_aapl_earnings_call_transcript_2026-11-02",
+   "chars": 65749,
+   "quotes": [
+    {
+     "key": "supply",
+     "quote": "the December quarter, expecting revenue growth between 7% and 10% year-over-year, indicating a strong outlook despite anticipated supply constraints. What topics did Apple Inc. cover? Record Revenue and EPS: Apple achieved a record revenue of $114.5 billion and EPS of $2.10, both representing significant year-over-year growth. CEO John Ternus stated, \"These results helped App"
+    },
+    {
+     "key": "supply",
+     "quote": "fiscal year for revenue and EPS.\" iPhone Revenue Growth: iPhone revenue reached $57.6 billion, up 17% year-over-year, despite supply constraints. Ternus noted, \"We also set a September quarter record for upgraders worldwide as well as in the U.S., China Mainland and India.\" Services Business Performance: Services revenue hit an all-time record of $31.6 billion, up 10% year-over-y"
+    },
+    {
+     "key": "demand",
+     "quote": "pply Chain Constraints: Management acknowledged ongoing supply constraints affecting iPhone, Mac, and iPad, primarily due to high demand and memory pricing pressures. Parekh mentioned, \"We expect constraints on Mac and iPad primarily driven by memory as demand has been higher than what we expected.\" Future Guidance: For the December quarter, Apple expects revenue growth between 7% an"
+    },
+    {
+     "key": "demand",
+     "quote": "high demand and memory pricing pressures. Parekh mentioned, \"We expect constraints on Mac and iPad primarily driven by memory as demand has been higher than what we expected.\" Future Guidance: For the December quarter, Apple expects revenue growth between 7% and 10% year-over-year, with services revenue anticipated to grow between 8% and 9%. Parekh stated, \"This reflects our best vi"
+    },
+    {
+     "key": "pricing",
+     "quote": "EARNINGSCALLS DEV Home S&P 500 Sectors Trends Transcripts Blog API Pricing Home › Information Technology › Apple Inc. (AAPL) › November 2, 2026 Apple Inc. (AAPL) Earnings Call Transcript & Summary November 2, 2026 NASDAQ US Information Technology Technology Hardware, Storage"
+    },
+    {
+     "key": "pricing",
+     "quote": "ints: Management acknowledged ongoing supply constraints affecting iPhone, Mac, and iPad, primarily due to high demand and memory pricing pressures. Parekh mentioned, \"We expect constraints on Mac and iPad primarily driven by memory as demand has been higher than what we expected.\" Future Guidance: For the December quarter, Apple expects revenue growth between 7% and 10% year-over-ye"
+    },
+    {
+     "key": "inventory",
+     "quote": "e did experience elevated memory costs relative to the June quarter, and those were partially offset by the advantage of carry-in inventory along with reduced costs on some non-memory components. When it comes to the December quarter, we're anticipating memory costs that are even higher, partially offset by a handful of factors. As you're aware, we adjusted pricing on a number of our pro"
+    },
+    {
+     "key": "inventory",
+     "quote": "and iPhone in September, and those price increases gave us some offset. We also anticipate realizing some advantage from carry-in inventory during the December quarter too, plus reduced costs on some non-memory components. Looking past the December quarter, we see pricing for memory purchases continuing to climb. As we've stated previously, we do believe the benefit from carry-in invento"
+    },
+    {
+     "key": "guidance",
+     "quote": "share (EPS) rose to $2.10, a 14% increase from the previous year, also achieving a September quarter record. Management provided guidance for the December quarter, expecting revenue growth between 7% and 10% year-over-year, indicating a strong outlook despite anticipated supply constraints. What topics did Apple Inc. cover? Record Revenue and EPS: Apple achieved a record rev"
+    },
+    {
+     "key": "guidance",
+     "quote": "d, \"We expect constraints on Mac and iPad primarily driven by memory as demand has been higher than what we expected.\" Future Guidance: For the December quarter, Apple expects revenue growth between 7% and 10% year-over-year, with services revenue anticipated to grow between 8% and 9%. Parekh stated, \"This reflects our best view of constrained supply.\" What were Apple Inc.'"
+    },
+    {
+     "key": "margin",
+     "quote": "% YoY) EPS: $2.10 (+14% YoY) iPhone Revenue: $57.6 billion (+17% YoY) Operating Cash Flow: $28.1 billion Gross Margin: 47.9% Net Income: $30.7 billion Overall, Apple's strong performance in Q4 FY 2026, highlighted by record revenue and EPS, positions the company favorably despite supply chain challenges. The focus on AI integration and growth in emerging"
+    },
+    {
+     "key": "margin",
+     "quote": "r in today's discussion will include forward-looking statements — among them, without limitation, statements about revenue, gross margin, operating expenses, other income and expense, taxes, and future business outlook. Such statements carry risks and uncertainties that could cause actual results or trends to differ materially from our forecast, including risks tied to the potential impa"
+    }
+   ]
+  },
+  {
+   "ticker": "ANET",
+   "date": "2026-11-03",
+   "url": "https://earningscalls.dev/transcripts/arista-networks-inc_anet_earnings_call_transcript_2026-11-03",
+   "chars": 70116,
+   "quotes": [
+    {
+     "key": "supply",
+     "quote": "across its AI and enterprise segments, positioning the company well for future growth. Investors should monitor the execution of supply chain commitments and the evolving landscape of AI networking, as these factors will be critical in sustaining momentum and achieving the ambitious targets set for 2027. Earnings Call Speaker Segments Rudolph Araujo executiv"
+    },
+    {
+     "key": "supply",
+     "quote": "ss AI, campus, data center, and other segments, plus inventory levels and management, lead times, purchase commitments, component supply, and product innovation. Each of these is subject to the risks and uncertainties we discuss in detail in our documents filed with the SEC, specifically our most recent Form 10-Q and Form 10-K, and those risks could cause actual results to differ materia"
+    },
+    {
+     "key": "demand",
+     "quote": "to $13.3 billion, representing a 48% annual growth. This marks the fourth increase in guidance for the year, highlighting strong demand across various sectors. Management noted, \"We are now increasing our annual guidance for the fourth time in 2026 to $13.3 billion.\" AI Super Cycle: Arista is experiencing a significant shift towards AI-driven networking solutions, with over 100 ethy"
+    },
+    {
+     "key": "demand",
+     "quote": "billion (down from $6.9 billion in the prior quarter) Arista's strong Q3 performance and raised guidance signal robust demand across its AI and enterprise segments, positioning the company well for future growth. Investors should monitor the execution of supply chain commitments and the evolving landscape of AI networking, as these factors will be critical in sustaining moment"
+    },
+    {
+     "key": "pricing",
+     "quote": "EARNINGSCALLS DEV Home S&P 500 Sectors Trends Transcripts Blog API Pricing Home › Information Technology › Arista Networks, Inc. (ANET) › November 3, 2026 Arista Networks, Inc. (ANET) Earnings Call Transcript & Summary November 3, 2026 New York Stock Exchange US Information Te"
+    },
+    {
+     "key": "pricing",
+     "quote": "We have just turned AVA on as an alpha feature for customer trial within our CloudVision service, and we are currently working on pricing models. I do not think I have any forecast or data to share with you at this time on that. Jayshree Ullal executive #93 But I think it's really promising, Antoine, because — going back to what Ken keeps telling me — EO"
+    },
+    {
+     "key": "inventory",
+     "quote": "essable market and the strategy for accessing those market opportunities across AI, campus, data center, and other segments, plus inventory levels and management, lead times, purchase commitments, component supply, and product innovation. Each of these is subject to the risks and uncertainties we discuss in detail in our documents filed with the SEC, specifically our most recent Form 10-"
+    },
+    {
+     "key": "inventory",
+     "quote": "at 58.5%, together with a strong operating margin that exceeded 49%. Simultaneously, we made investments ahead of demand in R&D, inventory, and supply commitments in order to support the AI opportunity before us. Congratulations to the Arista team on being added to the S&P 100 in September — a great accomplishment in such a short period. Now let's dig into the financial specifics. First"
+    },
+    {
+     "key": "guidance",
+     "quote": "record revenue of $3.66 billion, reflecting a remarkable year-over-year growth of 58.5%. This performance surpassed management's guidance of $3.3 billion, contributing to a net income of $1.5 billion and a diluted EPS of $1.20, up 55.8% from the prior year. Management raised its annual revenue guidance for the fourth time in 2026 to $13.3 billion, indicating strong momentum across AI an"
+    },
+    {
+     "key": "guidance",
+     "quote": "ng to a net income of $1.5 billion and a diluted EPS of $1.20, up 55.8% from the prior year. Management raised its annual revenue guidance for the fourth time in 2026 to $13.3 billion, indicating strong momentum across AI and enterprise sectors, and provided an optimistic outlook for fiscal year 2027 with expected revenue growth of 38% to 40%. What topics did Arista Networks, Inc."
+    },
+    {
+     "key": "margin",
+     "quote": "itive advantage, stating, \"Our success with the hyperscaler AI companies depends on our ability to partner.\" Strong Operating Margins: Arista reported an operating margin of 49.1%, demonstrating the company's ability to invest in growth while maintaining profitability. Management noted, \"Our operating income for the quarter was $1.8 billion or 49.1% of revenue.\" What were A"
+    },
+    {
+     "key": "margin",
+     "quote": "with the hyperscaler AI companies depends on our ability to partner.\" Strong Operating Margins: Arista reported an operating margin of 49.1%, demonstrating the company's ability to invest in growth while maintaining profitability. Management noted, \"Our operating income for the quarter was $1.8 billion or 49.1% of revenue.\" What were Arista Networks, Inc.'s November 3, 202"
+    }
+   ]
+  },
+  {
+   "ticker": "AVGO",
+   "date": "2026-09-02",
+   "url": "https://earningscalls.dev/transcripts/broadcom-inc_avgo_earnings_call_transcript_2026-09-02",
+   "chars": 48162,
+   "quotes": [
+    {
+     "key": "supply",
+     "quote": "sed guidance signal robust demand for AI semiconductors, positioning the company well for future growth. Investors should monitor supply chain dynamics and the company's ability to scale production to meet projected revenue targets, particularly in the AI segment. Earnings Call Speaker Segments Ji Yoo executive #1 Thanks, Cherie, and good aftern"
+    },
+    {
+     "key": "supply",
+     "quote": "26, our expectation is that Anthropic will bring on another 5 GW of TPU v8i during 2027. Come 2028, we can clearly see our way to supplying an additional 10 GW, even while we anticipate growth from Google for our business. By 2027, Anthropic should be our biggest XPU customer, and we expect them to hold that position through 2028. When it comes to OpenAI, the Jalapeño rollout remains on"
+    },
+    {
+     "key": "demand",
+     "quote": "revenue soared to $16.7 billion in Q3, a staggering 221% increase year-over-year and 54% quarter-over-quarter. Hock Tan stated, \"Demand during Q3 was extremely strong, and we're still just getting started.\" Record Operating Income and Margins: Operating income reached a record $20.1 billion, up 92% year-over-year, with an operating margin of 67.9%. Amie Thuener noted, \"Operating mar"
+    },
+    {
+     "key": "demand",
+     "quote": "structure Software Revenue: $8.8 billion (+29% YoY) Broadcom's strong Q3 performance and raised guidance signal robust demand for AI semiconductors, positioning the company well for future growth. Investors should monitor supply chain dynamics and the company's ability to scale production to meet projected revenue targets, particularly in the AI segment. Earnings"
+    },
+    {
+     "key": "pricing",
+     "quote": "EARNINGSCALLS DEV Home S&P 500 Sectors Trends Transcripts Blog API Pricing Home › Information Technology › Broadcom Inc. (AVGO) › September 2, 2026 Broadcom Inc. (AVGO) Earnings Call Transcript & Summary September 2, 2026 NASDAQ US Information Technology Semiconductors and S"
+    },
+    {
+     "key": "pricing",
+     "quote": "4 pre-built screens refreshed every 5 minutes, watchlists and email notifications. Both offer API and MCP access and fair monthly pricing. Heads up: we use cookies for analytics to improve the API. Privacy Notice Got it API & Data MCP Setup API Docs Compare More Stock Research Tools OptionsBell: unusual op"
+    },
+    {
+     "key": "inventory",
+     "quote": "us $19.6 billion in the prior quarter, an increase of $4.3 billion sequentially. We closed the third quarter with $4.5 billion in inventory to support strong semiconductor demand. Now on to cash flow. Free cash flow for the quarter was a record $13.7 billion, equal to 46% of revenue. Capital expenditures during the quarter totaled $532 million. Turning to capital allocation; during Q3, w"
+    },
+    {
+     "key": "capex",
+     "quote": "ations, could you discuss how your dollars per gigawatt ought to get better across those following XPU generations? And I noticed CapEx increased. I'm simply curious whether you're expanding capacity on the indium phosphide side, specifically EML and CW. Thanks. Hock Tan executive #41 So, Charlie, do you want to handle the CapEx topic? Ch"
+    },
+    {
+     "key": "capex",
+     "quote": "specifically EML and CW. Thanks. Hock Tan executive #41 So, Charlie, do you want to handle the CapEx topic? Charlie Kawwas executive #42 Alright, then. Regarding capital expenditures, Hock and I have told you this across multiple quarters: we keep putting money into our manufacturing sites. The substrate piece Hock ment"
+    },
+    {
+     "key": "guidance",
+     "quote": "on, reflecting an 86% year-over-year increase. The company's non-GAAP EPS reached $3.32, up 96% year-over-year. Management raised guidance for Q4, projecting consolidated revenue of $34.8 billion, a 93% increase compared to the same quarter last year, driven by a significant surge in AI semiconductor revenue, which is expected to reach $21.7 billion, representing a 236% year-over-year gr"
+    },
+    {
+     "key": "guidance",
+     "quote": "ed, \"Operating margin climbed 240 basis points year-over-year, thanks to the tremendous operating leverage we're delivering.\" Guidance for Q4 and Beyond: Management raised Q4 revenue guidance to $34.8 billion, up 93% year-over-year, with AI semiconductor revenue expected to hit $21.7 billion. Hock Tan emphasized, \"We expect AI revenue to double again to approximately $115 billion in"
+    },
+    {
+     "key": "margin",
+     "quote": ". Hock Tan stated, \"Demand during Q3 was extremely strong, and we're still just getting started.\" Record Operating Income and Margins: Operating income reached a record $20.1 billion, up 92% year-over-year, with an operating margin of 67.9%. Amie Thuener noted, \"Operating margin climbed 240 basis points year-over-year, thanks to the tremendous operating leverage we're delivering.\""
+    },
+    {
+     "key": "margin",
+     "quote": "Record Operating Income and Margins: Operating income reached a record $20.1 billion, up 92% year-over-year, with an operating margin of 67.9%. Amie Thuener noted, \"Operating margin climbed 240 basis points year-over-year, thanks to the tremendous operating leverage we're delivering.\" Guidance for Q4 and Beyond: Management raised Q4 revenue guidance to $34.8 billion, up 93% year-o"
+    },
+    {
+     "key": "HBM",
+     "quote": "iconductor design IP portfolio is the strongest anywhere, spanning best-in-class SerDes, interconnect between chips, cutting-edge HBM and SRAM integration, and advanced packaging that's genuinely differentiated. First and foremost, we've consistently — I want to emphasize — gotten TPUs from initial product definition all the way to production faster than anyone else, and we've never need"
+    },
+    {
+     "key": "HBM",
+     "quote": "our customers' side, the scale of what we possess, and given the supply chain we have across leading edge wafers, substrates, and HBM memory. Once again, this is a carefully built outlook that we are confident we can deliver on. Joe Moore analyst #6 Thanks. Blayne Curtis analyst #7 Hi, everyone. Appreciate you letting me"
+    }
+   ]
+  },
+  {
+   "ticker": "GOOGL",
+   "date": "2026-10-28",
+   "url": "https://earningscalls.dev/transcripts/alphabet-inc_googl_earnings_call_transcript_2026-10-28",
+   "chars": 59971,
+   "quotes": [
+    {
+     "key": "supply",
+     "quote": "e; Tata Steel, which rolled out more than 300 specialized AI agents in only nine months to improve manufacturing safety, optimize supply chains, and reduce customer service times by 50%; and Ulta Beauty, which created the Ulta AI shopping assistant, yielding a conversion rate 3x higher than traditional browsing on their site. Gemini is also accelerating our database, analytics, and cyber"
+    },
+    {
+     "key": "supply",
+     "quote": "anticipate TPU systems sales will keep scaling in Q4, with a meaningful revenue ramp following in 2027. On Cloud margins: because supply is constrained, we began drawing on third-party compute capacity late in Q3 and will increase our use of it during Q4, so we expect near-term margin headwinds from that capacity. Turning to investments — our full-year 2026 CapEx guidance range of $195 b"
+    },
+    {
+     "key": "demand",
+     "quote": "f $40.6 billion, with an operating margin of 31.8%. Notably, Google Cloud revenues surged 103% to $30.7 billion, driven by strong demand for AI solutions and infrastructure. Management maintained its full-year CapEx guidance of $195 billion to $205 billion, indicating ongoing investment in AI and technical infrastructure. The strong performance and ambitious AI initiatives signal potenti"
+    },
+    {
+     "key": "demand",
+     "quote": "rimarily, cloud growth stems from our AI infrastructure and solutions, and customers see us as the leading provider in this space—demand is enormous. We're putting significant effort into bringing additional capacity online so we can satisfy that long-term demand. Alongside that, TPU systems are seeing robust demand from a broad range of customers, and we anticipate that will keep up as"
+    },
+    {
+     "key": "pricing",
+     "quote": "EARNINGSCALLS DEV Home S&P 500 Sectors Trends Transcripts Blog API Pricing Home › Communication Services › Alphabet Inc. (GOOGL) › October 28, 2026 Alphabet Inc. (GOOGL) Earnings Call Transcript & Summary October 28, 2026 NASDAQ US Communication Services Interactive Media an"
+    },
+    {
+     "key": "pricing",
+     "quote": "bligations; those figures represent the maximum contractual obligations. That said, a number of these agreements include flexible pricing and volume terms, meaning actual spending might end up lower. To start, as mentioned in our release, the board has approved a quarterly cash dividend for common stockholders of $0.22 per share, which will be paid in December. Moving on to segment perfo"
+    },
+    {
+     "key": "inventory",
+     "quote": "e free cash flow of $9.1 billion for the quarter. Anat Ashkenazi noted, \"Free cash flow was negatively impacted by the buildup of inventory for TPU system sales.\" What were Alphabet Inc.'s October 28, 2026 results? Revenue: $127.6 billion (+25% YoY) Operating Income: $40.6 billion (+30% YoY) Operating Margin: 31.8% Google Cloud Revenue: $30.7 billion (+103%"
+    },
+    {
+     "key": "inventory",
+     "quote": "$42.3 billion in the third quarter and $179.6 billion over the trailing 12 months. Operating cash flow was negatively affected by inventory build for TPU system sales, along with a $5.2 billion cash payment related to a 2018 EC fine after the appeal process wrapped up. Third-quarter capital expenditures came to $51.4 billion, and most of that went into technical infrastructure backing ou"
+    },
+    {
+     "key": "capex",
+     "quote": "es surged 103% to $30.7 billion, driven by strong demand for AI solutions and infrastructure. Management maintained its full-year CapEx guidance of $195 billion to $205 billion, indicating ongoing investment in AI and technical infrastructure. The strong performance and ambitious AI initiatives signal potential for continued growth, although FX headwinds may impact future revenues."
+    },
+    {
+     "key": "capex",
+     "quote": "e growth. Sundar mentioned, \"We have surpassed 150 million YouTube Music and Premium subscribers globally, including trials.\" CapEx and Cash Flow Concerns: CapEx reached $51.4 billion, leading to negative free cash flow of $9.1 billion for the quarter. Anat Ashkenazi noted, \"Free cash flow was negatively impacted by the buildup of inventory for TPU system sales.\" What were"
+    },
+    {
+     "key": "guidance",
+     "quote": "ged 103% to $30.7 billion, driven by strong demand for AI solutions and infrastructure. Management maintained its full-year CapEx guidance of $195 billion to $205 billion, indicating ongoing investment in AI and technical infrastructure. The strong performance and ambitious AI initiatives signal potential for continued growth, although FX headwinds may impact future revenues. What"
+    },
+    {
+     "key": "guidance",
+     "quote": "se of it during Q4, so we expect near-term margin headwinds from that capacity. Turning to investments — our full-year 2026 CapEx guidance range of $195 billion to $205 billion is unchanged. We continue to anticipate a significant increase in CapEx for 2027, and additional details will come during our Q4 call. Regarding expenses, the substantial increase in technical infrastructure spend"
+    },
+    {
+     "key": "margin",
+     "quote": "lion, reflecting a robust 25% year-over-year growth. The company achieved an operating income of $40.6 billion, with an operating margin of 31.8%. Notably, Google Cloud revenues surged 103% to $30.7 billion, driven by strong demand for AI solutions and infrastructure. Management maintained its full-year CapEx guidance of $195 billion to $205 billion, indicating ongoing investment in AI a"
+    },
+    {
+     "key": "margin",
+     "quote": "October 28, 2026 results? Revenue: $127.6 billion (+25% YoY) Operating Income: $40.6 billion (+30% YoY) Operating Margin: 31.8% Google Cloud Revenue: $30.7 billion (+103% YoY) CapEx: $51.4 billion Free Cash Flow: -$9.1 billion Alphabet's strong Q3 performance, driven by AI and cloud growth, positions the company favorably for future expansion. Howev"
+    }
+   ]
+  },
+  {
+   "ticker": "META",
+   "date": "2026-10-21",
+   "url": "https://earningscalls.dev/transcripts/meta-platforms-inc_meta_earnings_call_transcript_2026-10-21",
+   "chars": 61760,
+   "quotes": [
+    {
+     "key": "demand",
+     "quote": "ics: because training carries a big fixed cost, and we now hold leading models, our aim is to serve as much high-margin inference demand as we can. That's the reason we're building the Meta Enterprise platform, which CJ Desai leads. Muse Wonder, along with even more sophisticated models we're training right now, is able to support extra high-margin offerings beyond the Muse network—thing"
+    },
+    {
+     "key": "demand",
+     "quote": "h growth, we're intent on establishing sustainable unit economics. Because Muse is compute-intensive, widening its user base will demand considerable investment, and we anticipate total serving costs will climb. Simultaneously, we anticipate enhancing compute cost efficiency by over tenfold during the coming year, propelled by improved use of off-peak capacity, more efficient models, and"
+    },
+    {
+     "key": "pricing",
+     "quote": "EARNINGSCALLS DEV Home S&P 500 Sectors Trends Transcripts Blog API Pricing Home › Communication Services › Meta Platforms, Inc. (META) › October 21, 2026 Meta Platforms, Inc. (META) Earnings Call Transcript & Summary October 21, 2026 NASDAQ US Communication Services Interact"
+    },
+    {
+     "key": "pricing",
+     "quote": "4 pre-built screens refreshed every 5 minutes, watchlists and email notifications. Both offer API and MCP access and fair monthly pricing. Heads up: we use cookies for analytics to improve the API. Privacy Notice Got it API & Data MCP Setup API Docs Compare More Stock Research Tools OptionsBell: unusual op"
+    },
+    {
+     "key": "inventory",
+     "quote": "optimization, for organizing direct messages, to expand their sales footprint, to keep their website current based on things like inventory and new products, and to handle employee load balancing. We're tracking fairly closely how businesses use Muse so that we remain thoughtful about the new features we release in Muse and make it as useful and productive as possible for SMBs. I'd add t"
+    },
+    {
+     "key": "capex",
+     "quote": "ncy acts as a roughly 1% headwind to year-over-year total revenue growth, based on current exchange rates. Now to the expense and CapEx outlooks. We're raising our expense outlook to reflect the $9.9 billion charge tied to legal proceedings recognized in Q3. Full year 2026 total expenses are now expected to land between $175 billion and $179 billion. If you exclude the Q3 legal charge, w"
+    },
+    {
+     "key": "capex",
+     "quote": "rely more on permissions and agent-to-agent interactions, and what that actually opens up down the road. Second, on expenses and CapEx, thinking about 2027 — I realize you're not really there yet, but looking back at some earlier remarks, you've mentioned getting the most out of compute in 2026 and 2027 and then having greater flexibility in 2028. Twelve months back, you mentioned that"
+    },
+    {
+     "key": "guidance",
+     "quote": "26% year-over-year increase, while net income was $9.9 billion or $3.83 per share. The company raised its fourth-quarter revenue guidance to a range of $73 billion to $76 billion, driven by strong engagement across its platforms and the successful launch of its Muse personal agent. However, total expenses surged 68% to $51.6 billion, primarily due to legal costs and infrastructure inves"
+    },
+    {
+     "key": "guidance",
+     "quote": "te efficiency, which could drive future profitability. What topics did Meta Platforms, Inc. cover? Revenue Growth and Guidance: Meta reported Q3 total revenue of $64.6 billion, up 26% year-over-year. Management raised fourth-quarter revenue guidance to between $73 billion and $76 billion, indicating strong momentum in engagement and advertising. Susan Li stated, \"We expect fo"
+    },
+    {
+     "key": "margin",
+     "quote": "ut compute economics: because training carries a big fixed cost, and we now hold leading models, our aim is to serve as much high-margin inference demand as we can. That's the reason we're building the Meta Enterprise platform, which CJ Desai leads. Muse Wonder, along with even more sophisticated models we're training right now, is able to support extra high-margin offerings beyond the M"
+    },
+    {
+     "key": "margin",
+     "quote": "ch CJ Desai leads. Muse Wonder, along with even more sophisticated models we're training right now, is able to support extra high-margin offerings beyond the Muse network—things like our API, Muse Code, and additional enterprise services. One fundamental trait of our business is that this compute has plenty of valuable applications. It's difficult to predict precise growth rates—whether"
+    }
+   ]
+  },
+  {
+   "ticker": "MSFT",
+   "date": "2026-10-28",
+   "url": "https://earningscalls.dev/transcripts/microsoft-corporation_msft_earnings_call_transcript_2026-10-28",
+   "chars": 58037,
+   "quotes": [
+    {
+     "key": "supply",
+     "quote": "nd GPU fleet help offset certain 3P GPU-as-a-service contracts that have slipped to H2. Demand from customers keeps outpacing the supply we have available. Looking past Q2, our year-over-year comparisons will continue to mirror both when and how much engineering efficiency we realized this quarter and the new capacity we brought online, plus a tough year-ago base that featured strengthen"
+    },
+    {
+     "key": "supply",
+     "quote": "teful database beneath it is Work IQ, which gets used in Foundry, which is where people will build, say, a multi-agent system for supply chain that spans both unstructured and structured. Naturally, it uses a PostgreSQL database in Azure, and so, and then incidentally, all the agentic work is registered in Agent 365, and Perception manages the security of it, correct? To us, at least, we"
+    },
+    {
+     "key": "demand",
+     "quote": "lecting a 19% year-over-year increase, and earnings per share (EPS) of $4.89, up 18%. The strong performance was driven by robust demand in the Microsoft Cloud, particularly in Azure, which saw revenue growth accelerate to 48%. Management raised guidance for Azure revenue growth to 49%-50% in constant currency for the upcoming quarter, indicating continued momentum in cloud services and"
+    },
+    {
+     "key": "demand",
+     "quote": "uidance for Future Growth: Management raised guidance for Azure revenue growth to 49%-50% in constant currency, indicating strong demand. Amy Hood remarked, \"We expect continued momentum across our premium per seat offerings and usage-based offerings.\" Challenges in Devices and Consumer: Devices and Consumer revenue declined 3%, with Windows OEM revenue down 27%. Amy Hood noted, \"Win"
+    },
+    {
+     "key": "pricing",
+     "quote": "EARNINGSCALLS DEV Home S&P 500 Sectors Trends Transcripts Blog API Pricing Home › Information Technology › Microsoft Corporation (MSFT) › October 28, 2026 Microsoft Corporation (MSFT) Earnings Call Transcript & Summary October 28, 2026 NASDAQ US Information Technology Softwa"
+    },
+    {
+     "key": "pricing",
+     "quote": "consumer cloud, revenue is expected to increase by a low-teens percentage, reflecting a sequential decline as we anniversary the pricing effect mentioned previously. Productivity and server licensing revenue are anticipated to fall in the mid- to high-single digits, also down sequentially, driven by an expected lower proportion of contracts that recognize more revenue within the period."
+    },
+    {
+     "key": "inventory",
+     "quote": "hich is 28% on a constant-currency basis. The drivers were demand tied to Windows 10 end of support that occurred a year earlier, inventory drawdowns among OEM and channel partners, and weaker demand in the PC market. Inventory levels remain elevated. Gross margin dollars for the segment were approximately flat compared with the prior year, and operating expenses declined 3%, driven main"
+    },
+    {
+     "key": "inventory",
+     "quote": "of support that occurred a year earlier, inventory drawdowns among OEM and channel partners, and weaker demand in the PC market. Inventory levels remain elevated. Gross margin dollars for the segment were approximately flat compared with the prior year, and operating expenses declined 3%, driven mainly by Xbox, though this was partly offset by the R&D investments referenced earlier. Ope"
+    },
+    {
+     "key": "capex",
+     "quote": "n, as certain third-party capacity deliveries we had anticipated in Q1 arrived later than expected. Roughly three-quarters of our CapEx went toward short-lived assets, primarily CPUs and GPUs, including higher memory and storage costs, reflecting our continued investment in the infrastructure customers need to build and scale AI applications. The remaining spend went to long-lived assets"
+    },
+    {
+     "key": "capex",
+     "quote": "ring the quarter were $7.4 billion. Just to remind everyone, when a finance lease begins, we count its entire principal amount in CapEx. For PP&E, the cash we paid was $39.4 billion. Operating cash flow reached $58 billion, a 29% increase, driven by solid cloud billings and collections. Free cash flow totaled $18.6 billion, which mirrors elevated capital expenditures. Finally, we gave ba"
+    },
+    {
+     "key": "guidance",
+     "quote": "ven by robust demand in the Microsoft Cloud, particularly in Azure, which saw revenue growth accelerate to 48%. Management raised guidance for Azure revenue growth to 49%-50% in constant currency for the upcoming quarter, indicating continued momentum in cloud services and AI infrastructure. What topics did Microsoft Corporation cover? Cloud Revenue Growth: Microsoft Cloud re"
+    },
+    {
+     "key": "guidance",
+     "quote": "at the top of the P&L and work down.\" This focus on efficiency contributed to a slight increase in operating margins to 50%. Guidance for Future Growth: Management raised guidance for Azure revenue growth to 49%-50% in constant currency, indicating strong demand. Amy Hood remarked, \"We expect continued momentum across our premium per seat offerings and usage-based offerings.\" Ch"
+    },
+    {
+     "key": "margin",
+     "quote": "is you always start at the top of the P&L and work down.\" This focus on efficiency contributed to a slight increase in operating margins to 50%. Guidance for Future Growth: Management raised guidance for Azure revenue growth to 49%-50% in constant currency, indicating strong demand. Amy Hood remarked, \"We expect continued momentum across our premium per seat offerings and usage-base"
+    },
+    {
+     "key": "margin",
+     "quote": "evenue: $92.3 billion (+19% YoY) EPS: $4.89 (+18% YoY) Azure Revenue Growth: 48% (ahead of expectations) Operating Margin: 50% (slight increase YoY) Capital Expenditures: $45.2 billion Commercial Bookings: decreased 12% Microsoft's strong start to fiscal year 2027, driven by cloud growth and AI adoption, positions the company favorably for continued expa"
+    }
+   ]
+  },
+  {
+   "ticker": "MU",
+   "date": "2026-09-30",
+   "url": "https://earningscalls.dev/transcripts/micron-technology-inc_mu_earnings_call_transcript_2026-09-30",
+   "chars": 52305,
+   "quotes": [
+    {
+     "key": "supply",
+     "quote": "cts fiscal 2027 to be even stronger, projecting record revenue of $61.5 billion for Q1 2027, indicating robust demand and tighter supply conditions in the memory market. What topics did Micron Technology, Inc. cover? Record Revenue and Earnings: Micron achieved record revenue of $54.2 billion in Q4 2026, marking a 379% year-over-year increase. The company also reported an EPS"
+    },
+    {
+     "key": "supply",
+     "quote": "the high end of our guidance.\" Strong Demand Outlook: Management indicated that industry demand has strengthened and expects supply-demand conditions to be much tighter in fiscal 2027 and 2028. They noted, \"We expect memory and storage supply-demand conditions to be much tighter in calendar 2027 and 2028 than they were in 2026.\" Strategic Customer Agreements: Micron has signed 2"
+    },
+    {
+     "key": "demand",
+     "quote": "ue. Management expects fiscal 2027 to be even stronger, projecting record revenue of $61.5 billion for Q1 2027, indicating robust demand and tighter supply conditions in the memory market. What topics did Micron Technology, Inc. cover? Record Revenue and Earnings: Micron achieved record revenue of $54.2 billion in Q4 2026, marking a 379% year-over-year increase. The company a"
+    },
+    {
+     "key": "demand",
+     "quote": "to close out the fiscal year with fiscal Q4 revenue, gross margin and EPS all exceeding the high end of our guidance.\" Strong Demand Outlook: Management indicated that industry demand has strengthened and expects supply-demand conditions to be much tighter in fiscal 2027 and 2028. They noted, \"We expect memory and storage supply-demand conditions to be much tighter in calendar 2027 a"
+    },
+    {
+     "key": "pricing",
+     "quote": "EARNINGSCALLS DEV Home S&P 500 Sectors Trends Transcripts Blog API Pricing Home › Information Technology › Micron Technology, Inc. (MU) › September 30, 2026 Micron Technology, Inc. (MU) Earnings Call Transcript & Summary September 30, 2026 NASDAQ US Information Technology Se"
+    },
+    {
+     "key": "pricing",
+     "quote": "d, and our current forecast is that they will represent over 35% of revenue through 2030. For 3/4 of that forecast revenue, a set pricing structure is in place, and the majority of those deals feature price bands with minimum and maximum levels. The other 1/4 of the expected SCA revenue involves pricing that gets renegotiated on a periodic basis according to market prices. Buyers are see"
+    },
+    {
+     "key": "inventory",
+     "quote": "ties, so they have no impact on our free cash flow. Customer cash deposits we received in fiscal Q4 totaled $12.3 billion. Ending inventory for fiscal Q4 stood at $10.4 billion, with days of inventory at 129, which is 9 days more than the prior quarter. That rise in DIO reflects the impact of node end-of-life related build ahead as well as manufacturing-related incentive compensation in"
+    },
+    {
+     "key": "inventory",
+     "quote": "cash deposits we received in fiscal Q4 totaled $12.3 billion. Ending inventory for fiscal Q4 stood at $10.4 billion, with days of inventory at 129, which is 9 days more than the prior quarter. That rise in DIO reflects the impact of node end-of-life related build ahead as well as manufacturing-related incentive compensation in fiscal Q4 that got absorbed into inventories. Our inventory l"
+    },
+    {
+     "key": "capex",
+     "quote": "Increased Capital Expenditures: Micron plans to increase capital expenditures in fiscal 2027 to support growth, with projected CapEx of around $11.5 billion for Q1. Management stated, \"We project CapEx to be higher in the second half of fiscal 2027,\" indicating a focus on expanding manufacturing capacity. Focus on AI and Memory Technology: The company emphasized the strategic impo"
+    },
+    {
+     "key": "capex",
+     "quote": "xpenditures in fiscal 2027 to support growth, with projected CapEx of around $11.5 billion for Q1. Management stated, \"We project CapEx to be higher in the second half of fiscal 2027,\" indicating a focus on expanding manufacturing capacity. Focus on AI and Memory Technology: The company emphasized the strategic importance of memory in AI applications, stating, \"The strategic importan"
+    },
+    {
+     "key": "guidance",
+     "quote": "results for fiscal Q4 2026, with revenue of $54.2 billion, gross margin of 87%, and EPS of $33.42, all exceeding the high end of guidance. For the full fiscal year 2026, revenue reached a record $133.2 billion, up 256% year-over-year, driven by a fourfold increase in data center revenue. Management expects fiscal 2027 to be even stronger, projecting record revenue of $61.5 billion for Q"
+    },
+    {
+     "key": "guidance",
+     "quote": "d exceptional results to close out the fiscal year with fiscal Q4 revenue, gross margin and EPS all exceeding the high end of our guidance.\" Strong Demand Outlook: Management indicated that industry demand has strengthened and expects supply-demand conditions to be much tighter in fiscal 2027 and 2028. They noted, \"We expect memory and storage supply-demand conditions to be much tigh"
+    },
+    {
+     "key": "margin",
+     "quote": "earnings call? Micron Technology, Inc. reported exceptional results for fiscal Q4 2026, with revenue of $54.2 billion, gross margin of 87%, and EPS of $33.42, all exceeding the high end of guidance. For the full fiscal year 2026, revenue reached a record $133.2 billion, up 256% year-over-year, driven by a fourfold increase in data center revenue. Management expects fiscal 2027 to be"
+    },
+    {
+     "key": "margin",
+     "quote": "sequentially. Management stated, \"Micron delivered exceptional results to close out the fiscal year with fiscal Q4 revenue, gross margin and EPS all exceeding the high end of our guidance.\" Strong Demand Outlook: Management indicated that industry demand has strengthened and expects supply-demand conditions to be much tighter in fiscal 2027 and 2028. They noted, \"We expect memory and"
+    },
+    {
+     "key": "HBM",
+     "quote": "nced packaging capabilities, we can deliver leadership products spanning the whole memory hierarchy — among them industry-leading HBM, high-capacity SOCAM, DDR modules combining high capacity with high performance, and data center SSD products. We're centered on growing our manufacturing footprint globally, and that's what will let us keep up with customers' increasing needs all the way"
+    },
+    {
+     "key": "HBM",
+     "quote": "all the way to the close of this decade and past it. To guarantee long-term supply out of the United States for DDR, LP DRAM, and HBM, Micron is putting money into our fabs in Virginia, Idaho, and New York. That way, buyers across a wide range of markets get served — data center, PC, mobile, automotive, aerospace and defense, medical, humanoids, robotics, along with other industrial and"
+    }
+   ]
+  },
+  {
+   "ticker": "NVDA",
+   "date": "2026-11-17",
+   "url": "https://earningscalls.dev/transcripts/nvidia-corporation_nvda_earnings_call_transcript_2026-11-17",
+   "chars": 45905,
+   "quotes": [
+    {
+     "key": "supply",
+     "quote": "noted, \"We're looking ahead to our next fiscal year... we're raising it to 75% growth,\" indicating confidence in both demand and supply capabilities. Data Center Performance: Data center revenue climbed 21% from the prior quarter, reaching $108 billion, with hyperscale revenue up 23% sequentially. Kress highlighted, \"Hyperscale revenue came in at $60 billion, driven by the Vera Rubi"
+    },
+    {
+     "key": "supply",
+     "quote": "ive #3 Harvey, thank you. Real momentum is with us now, driven by a multiyear road map that leads the market and by supply agreements extending through the close of this decade in a sustainable manner, and we are positioned well to speed up NVIDIA's leadership. Our ambition is not going to change. Our drive to innovate is not going to change, and our dedication to customers"
+    },
+    {
+     "key": "demand",
+     "quote": "The company raised its fiscal year 2028 revenue growth outlook to approximately 75% year-over-year, up from 70%, driven by strong demand across various sectors including data centers and AI. The resignation of CEO Jensen Huang was a significant surprise, but management expressed confidence in their interim leadership and ongoing operational momentum. What topics did NVIDIA Corporat"
+    },
+    {
+     "key": "demand",
+     "quote": "of $116 billion, which is over twice the prior year and up 20% sequentially. The company attributed this growth to strong compute demand from diverse customers, stating, \"We're meeting strong compute demand from a broad and diverse set of end customers.\" Guidance Revision: Management raised the fiscal year 2028 revenue growth outlook to approximately 75%, up from 70%. Colette Kress n"
+    },
+    {
+     "key": "pricing",
+     "quote": "EARNINGSCALLS DEV Home S&P 500 Sectors Trends Transcripts Blog API Pricing Home › Information Technology › NVIDIA Corporation (NVDA) › November 17, 2026 NVIDIA Corporation (NVDA) Earnings Call Transcript & Summary November 17, 2026 NASDAQ US Information Technology Semiconduc"
+    },
+    {
+     "key": "pricing",
+     "quote": "omment — that you'll land in a 72% to 73% range for calendar 2027. And I wanted to see whether you can address how you'll sustain pricing power and margins over the longer term. I ask because, looking at the frontier model guys, they're pushing even harder into ASIC, and they're now talking about compute efficiency as new KPIs. Given all that's happening, is there an acceptable rate of m"
+    },
+    {
+     "key": "guidance",
+     "quote": "demand from diverse customers, stating, \"We're meeting strong compute demand from a broad and diverse set of end customers.\" Guidance Revision: Management raised the fiscal year 2028 revenue growth outlook to approximately 75%, up from 70%. Colette Kress noted, \"We're looking ahead to our next fiscal year... we're raising it to 75% growth,\" indicating confidence in both demand and s"
+    },
+    {
+     "key": "guidance",
+     "quote": "7 billion (up 18% from the prior quarter and almost three times what it was a year earlier) Gross Margin: 74.8% (topping our guidance thanks to a more favorable product mix) Shareholder Returns: $28 billion (record return to shareholders) Total Guarantees: $118 billion (includes $105 billion of credit support for land, power, and shell capacity) NVIDIA's strong"
+    },
+    {
+     "key": "margin",
+     "quote": "al & Enterprise Revenue: $47 billion (up 18% from the prior quarter and almost three times what it was a year earlier) Gross Margin: 74.8% (topping our guidance thanks to a more favorable product mix) Shareholder Returns: $28 billion (record return to shareholders) Total Guarantees: $118 billion (includes $105 billion of credit support for land, power, and shell capacity)"
+    },
+    {
+     "key": "margin",
+     "quote": "ments are set to reach customers across the U.S. and Central Europe early next year. Now, moving on to the rest of the P&L: gross margins on a GAAP basis came in at 74.8%, and non-GAAP gross margin was 74.9%, both above guidance, which we attribute to a more favorable product mix. Sequentially, GAAP operating expenses climbed 9% while non-GAAP operating expenses were up 7%, with the incr"
+    }
+   ]
+  },
+  {
+   "ticker": "ORCL",
+   "date": "2026-09-10",
+   "url": "https://earningscalls.dev/transcripts/oracle-corporation_orcl_earnings_call_transcript_2026-09-10",
+   "chars": 53651,
+   "quotes": [
+    {
+     "key": "supply",
+     "quote": "me stems from many years of investing across every part of infrastructure, starting with data center design and extending through supply chain, manufacturing, installation, and operations. Customer demand keeps justifying that investment; during Q1 we signed over $30 billion in additional AI contracts, and Oracle did not need to put in more capital to do it. Our capability to run a big m"
+    },
+    {
+     "key": "supply",
+     "quote": "ndle their most critical business data. When you put it all together, Q1 demonstrates how the pieces strengthen 1 another; we are supplying data center and GPU capacity at a speed that would have looked impossible just a year ago. Customers were signing new contracts. Renewing capacity at higher prices, and keeping the fleet nearly fully utilized. We are putting Oracle AI database in eve"
+    },
+    {
+     "key": "demand",
+     "quote": "rating Margin: 42% (null) CapEx: $28 billion (null) Oracle's strong Q1 results and raised guidance reflect robust demand for its cloud services, particularly in AI and infrastructure. The company's ability to convert RPO into revenue and manage CapEx effectively will be critical moving forward. Investors should monitor the execution of data center projects and the ongoing"
+    },
+    {
+     "key": "demand",
+     "quote": "$7.4 billion, up a 121%. This reflects strong execution as we brought record levels of new megawatt capacity online, backed by a demand environment for compute and our database services that remains strong. Cloud apps rose 10%, with Fusion and our industry apps performing well above that, and Mike and Clayton will share more details on those businesses in just a moment. Our non-GAAP ope"
+    },
+    {
+     "key": "pricing",
+     "quote": "EARNINGSCALLS DEV Home S&P 500 Sectors Trends Transcripts Blog API Pricing Home › Information Technology › Oracle Corporation (ORCL) › September 10, 2026 Oracle Corporation (ORCL) Earnings Call Transcript & Summary September 10, 2026 New York Stock Exchange US Information Tech"
+    },
+    {
+     "key": "pricing",
+     "quote": "ea. Clearly, there's plenty of discussion around rising component costs, and so on. Clayton, could you share a bit about how your pricing is trending when it comes to contract versus spot pricing? Also, you provided a gross margin framework last year. Does that still apply? What's the right way for us to think about it given this continuing situation with component pricing? Thanks."
+    },
+    {
+     "key": "capex",
+     "quote": "1% YoY) Non-GAAP EPS: $1.92 (+30% YoY) Operating Income: $8.2 billion (+31% YoY) Operating Margin: 42% (null) CapEx: $28 billion (null) Oracle's strong Q1 results and raised guidance reflect robust demand for its cloud services, particularly in AI and infrastructure. The company's ability to convert RPO into revenue and manage CapEx effectively will be crit"
+    },
+    {
+     "key": "capex",
+     "quote": "emand for its cloud services, particularly in AI and infrastructure. The company's ability to convert RPO into revenue and manage CapEx effectively will be critical moving forward. Investors should monitor the execution of data center projects and the ongoing integration of AI into Oracle's offerings as key catalysts for future growth. Earnings Call Speaker Segments"
+    },
+    {
+     "key": "guidance",
+     "quote": "reased by 30% to $1.92, driven by strong performance in Cloud Infrastructure, which surged 121% year-over-year. Management raised guidance for the full fiscal year to at least $90 billion in total revenues, signaling confidence in continued growth, particularly in cloud services. What topics did Oracle Corporation cover? Record Revenue Growth: Oracle achieved total revenue of"
+    },
+    {
+     "key": "guidance",
+     "quote": ", \"AI changes this dynamic...enabling customers to harness the power of our application suites more easily than ever before.\" Guidance Increase: Management raised full-year revenue guidance to at least $90 billion, representing a year-over-year increase of 34%. Maxson confirmed, \"We're upping our guidance to at least $90 billion in total revenues.\" Operating Income and Margin Sta"
+    },
+    {
+     "key": "margin",
+     "quote": "ncrease of 34%. Maxson confirmed, \"We're upping our guidance to at least $90 billion in total revenues.\" Operating Income and Margin Stability: Non-GAAP operating income increased by 31% to $8.2 billion, with operating margin remaining flat at 42%. Maxson stated, \"Net-net, our operating margin remained around flat for the quarter at 42% on a non-GAAP basis.\" What were Oracl"
+    },
+    {
+     "key": "margin",
+     "quote": "revenues.\" Operating Income and Margin Stability: Non-GAAP operating income increased by 31% to $8.2 billion, with operating margin remaining flat at 42%. Maxson stated, \"Net-net, our operating margin remained around flat for the quarter at 42% on a non-GAAP basis.\" What were Oracle Corporation's September 10, 2026 results? Total Revenue: $19.3 billion (+30% YoY)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,14 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-02",
  "covered": [
-  "066570.KS"
+  "005930.KS",
+  "066570.KS",
+  "AVGO",
+  "GOOGL",
+  "MU",
+  "NVDA",
+  "ORCL",
+  "SPCX"
  ],
  "errors": {},
  "stocks": {
@@ -13,7 +20,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-11-28",
+   "as_of": "2026-12-02",
    "annual": [
     {
      "end": "2026-01-25",
@@ -674,9 +681,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": null,
+   "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-11-28",
+   "as_of": "2026-12-02",
    "annual": [
     {
      "end": "2026-09-03",
@@ -3114,7 +3121,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-11-28",
+   "as_of": "2026-12-02",
    "annual": [
     {
      "end": "2025-11-02",
@@ -3746,9 +3753,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": "Yahoo fundamentals-timeseries",
+   "cross_source": null,
    "depth": "full",
-   "as_of": "2026-11-28",
+   "as_of": "2026-12-02",
    "annual": [
     {
      "end": "2025-12-31",
@@ -5010,9 +5017,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": "Yahoo fundamentals-timeseries",
+   "cross_source": null,
    "depth": "full",
-   "as_of": "2026-11-28",
+   "as_of": "2026-12-02",
    "annual": [
     {
      "end": "2026-05-31",
@@ -5627,28 +5634,6 @@
        "deferred_yoy": 21.392
       }
      ]
-    },
-    {
-     "code": "source_conflict",
-     "severity": "med",
-     "message": "두 소스 간 2개 계정 이격 — 1차 출처 채택, 수치 인용 시 병기",
-     "evidence": [
-      {
-       "field": "operating_income",
-       "end": "2026-05-31",
-       "primary": 20606000000,
-       "cross": 22444000000.0,
-       "gap_pct": 8.92
-      },
-      {
-       "field": "operating_income",
-       "end": "2026-08-31",
-       "period": "quarterly",
-       "primary": 6728000000,
-       "cross": 6822000000.0,
-       "gap_pct": 1.4
-      }
-     ]
     }
    ],
    "fund_subscore": 62.6,
@@ -5680,23 +5665,7 @@
      "why": "순현금 -97.6B · D/E 3.05"
     }
    },
-   "source_conflict": [
-    {
-     "field": "operating_income",
-     "end": "2026-05-31",
-     "primary": 20606000000,
-     "cross": 22444000000.0,
-     "gap_pct": 8.92
-    },
-    {
-     "field": "operating_income",
-     "end": "2026-08-31",
-     "period": "quarterly",
-     "primary": 6728000000,
-     "cross": 6822000000.0,
-     "gap_pct": 1.4
-    }
-   ]
+   "source_conflict": []
   },
   "005930.KS": {
    "ticker": "005930.KS",
@@ -5706,7 +5675,7 @@
    "source": "Yahoo fundamentals-timeseries",
    "cross_source": "DART OpenAPI fnlttSinglAcntAll (1차 출처)",
    "depth": "full",
-   "as_of": "2026-11-28",
+   "as_of": "2026-12-02",
    "annual": [
     {
      "end": "2025-12-31",
@@ -5715,8 +5684,8 @@
      "gross_profit": 131370425000000.0,
      "operating_income": 43601051000000.0,
      "net_income": 44260956000000.0,
-     "eps_diluted": 6603.0,
-     "shares_diluted": 6703158564.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 566942110000000.0,
      "liabilities": 130621773000000.0,
      "equity": 424313255000000.0,
@@ -5739,11 +5708,11 @@
      "current_ratio": 2.3276,
      "net_cash": 32617239000000.0,
      "revenue_yoy": 10.8801,
-     "eps_yoy": 33.3939,
+     "eps_yoy": null,
      "net_income_yoy": 31.6453,
      "inventory_yoy": 1.7041,
      "receivables_yoy": 17.2032,
-     "shares_yoy": -1.3109,
+     "shares_yoy": null,
      "deferred_yoy": null
     },
     {
@@ -5753,8 +5722,8 @@
      "gross_profit": 114308635000000.0,
      "operating_income": 32725961000000.0,
      "net_income": 33621363000000.0,
-     "eps_diluted": 4950.0,
-     "shares_diluted": 6792194545.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 514531948000000.0,
      "liabilities": 112339878000000.0,
      "equity": 391687603000000.0,
@@ -5777,11 +5746,11 @@
      "current_ratio": 2.433,
      "net_cash": 34375395000000.0,
      "revenue_yoy": 16.1953,
-     "eps_yoy": 132.2853,
+     "eps_yoy": null,
      "net_income_yoy": 132.2976,
      "inventory_yoy": 0.2499,
      "receivables_yoy": 19.0346,
-     "shares_yoy": 0.0053,
+     "shares_yoy": null,
      "deferred_yoy": null
     },
     {
@@ -5791,8 +5760,8 @@
      "gross_profit": 78546914000000.0,
      "operating_income": 6566976000000.0,
      "net_income": 14473401000000.0,
-     "eps_diluted": 2131.0,
-     "shares_diluted": 6791835289.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 455905980000000.0,
      "liabilities": 92228115000000.0,
      "equity": 353233775000000.0,
@@ -5815,11 +5784,11 @@
      "current_ratio": 2.5877,
      "net_cash": 56394949000000.0,
      "revenue_yoy": -14.3254,
-     "eps_yoy": -73.5509,
+     "eps_yoy": null,
      "net_income_yoy": -73.5549,
      "inventory_yoy": -1.0769,
      "receivables_yoy": 2.5918,
-     "shares_yoy": -0.015,
+     "shares_yoy": null,
      "deferred_yoy": null
     },
     {
@@ -5829,8 +5798,8 @@
      "gross_profit": 112189590000000.0,
      "operating_income": 43376630000000.0,
      "net_income": 54730018000000.0,
-     "eps_diluted": 8057.0,
-     "shares_diluted": 6792853171.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 448424507000000.0,
      "liabilities": 93674903000000.0,
      "equity": 345186142000000.0,
@@ -5862,8 +5831,8 @@
      "gross_profit": 135263852000000.0,
      "operating_income": 107440482000000.0,
      "net_income": 75208134000000.0,
-     "eps_diluted": 11260.0,
-     "shares_diluted": 6679230373.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 791841881000000.0,
      "liabilities": 177730304000000.0,
      "equity": 605443984000000.0,
@@ -5886,11 +5855,11 @@
      "current_ratio": 3.0983,
      "net_cash": 73609142000000.0,
      "revenue_yoy": 126.8757,
-     "eps_yoy": 525.2082,
+     "eps_yoy": null,
      "net_income_yoy": 526.3972,
      "inventory_yoy": 43.0394,
      "receivables_yoy": 109.9325,
-     "shares_yoy": 0.1902,
+     "shares_yoy": null,
      "deferred_yoy": null
     },
     {
@@ -5900,8 +5869,8 @@
      "gross_profit": 119300711000000.0,
      "operating_income": 89492412000000.0,
      "net_income": 71269468000000.0,
-     "eps_diluted": 10733.0,
-     "shares_diluted": 5837406000.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 759480516000000.0,
      "liabilities": 180170840000000.0,
      "equity": 565064740000000.0,
@@ -5931,8 +5900,8 @@
      "gross_profit": 81913173000000.0,
      "operating_income": 57232797000000.0,
      "net_income": 47101190000000.0,
-     "eps_diluted": 7056.0,
-     "shares_diluted": 5872601000.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 633339604000000.0,
      "liabilities": 146703628000000.0,
      "equity": 473964801000000.0,
@@ -5993,8 +5962,8 @@
      "gross_profit": 33492127000000.0,
      "operating_income": 12166062000000.0,
      "net_income": 12006461000000.0,
-     "eps_diluted": 1801.0,
-     "shares_diluted": 6666552471.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 523659586000000.0,
      "liabilities": 110158092000000.0,
      "equity": 402001144000000.0,
@@ -6034,18 +6003,18 @@
      ]
     }
    ],
-   "fund_subscore": 93.3,
-   "graded_weight": 100,
+   "fund_subscore": 95.0,
+   "graded_weight": 50,
    "axes": {
     "C_분기EPS": {
-     "score": 25,
+     "score": null,
      "max": 25,
-     "why": "분기 희석EPS YoY +525.2%"
+     "why": "—"
     },
     "A_연간EPS": {
-     "score": 20.8,
+     "score": null,
      "max": 25,
-     "why": "연간 희석EPS YoY +33.4%"
+     "why": "—"
     },
     "마진방향": {
      "score": 20,
@@ -6081,7 +6050,7 @@
    "source": "Yahoo fundamentals-timeseries",
    "cross_source": "DART OpenAPI fnlttSinglAcntAll (1차 출처)",
    "depth": "full",
-   "as_of": "2026-11-30",
+   "as_of": "2026-12-02",
    "annual": [
     {
      "end": "2025-12-31",
@@ -6090,8 +6059,8 @@
      "gross_profit": 20841658000000.0,
      "operating_income": 2478392000000.0,
      "net_income": 960579000000.0,
-     "eps_diluted": 5330.0,
-     "shares_diluted": 180221201.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 68620167000000.0,
      "liabilities": 40068142000000.0,
      "equity": 23887393000000.0,
@@ -6114,11 +6083,11 @@
      "current_ratio": 1.2828,
      "net_cash": -5190494000000.0,
      "revenue_yoy": 1.6787,
-     "eps_yoy": 161.7878,
+     "eps_yoy": null,
      "net_income_yoy": 161.3714,
      "inventory_yoy": 3.3143,
      "receivables_yoy": 5.9329,
-     "shares_yoy": -0.1591,
+     "shares_yoy": null,
      "deferred_yoy": null
     },
     {
@@ -6128,8 +6097,8 @@
      "gross_profit": 21379234000000.0,
      "operating_income": 3419675000000.0,
      "net_income": 367515000000.0,
-     "eps_diluted": 2036.0,
-     "shares_diluted": 180508350.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 65629589000000.0,
      "liabilities": 40417925000000.0,
      "equity": 20994769000000.0,
@@ -6152,11 +6121,11 @@
      "current_ratio": 1.2423,
      "net_cash": -7669366000000.0,
      "revenue_yoy": 6.644,
-     "eps_yoy": -48.5078,
+     "eps_yoy": null,
      "net_income_yoy": -48.448,
      "inventory_yoy": 17.5768,
      "receivables_yoy": 13.7139,
-     "shares_yoy": 0.1161,
+     "shares_yoy": null,
      "deferred_yoy": null
     },
     {
@@ -6166,8 +6135,8 @@
      "gross_profit": 19801259000000.0,
      "operating_income": 3653294000000.0,
      "net_income": 712902000000.0,
-     "eps_diluted": 3954.0,
-     "shares_diluted": 180298938.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 60240793000000.0,
      "liabilities": 36742257000000.0,
      "equity": 19664754000000.0,
@@ -6190,11 +6159,11 @@
      "current_ratio": 1.2558,
      "net_cash": -6026271000000.0,
      "revenue_yoy": -1.4433,
-     "eps_yoy": -40.4518,
+     "eps_yoy": null,
      "net_income_yoy": -40.4148,
      "inventory_yoy": -2.8055,
      "receivables_yoy": 12.761,
-     "shares_yoy": 0.0621,
+     "shares_yoy": null,
      "deferred_yoy": null
     },
     {
@@ -6204,8 +6173,8 @@
      "gross_profit": 20236230000000.0,
      "operating_income": 3550972000000.0,
      "net_income": 1196442000000.0,
-     "eps_diluted": 6640.0,
-     "shares_diluted": 180187048.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 55156141000000.0,
      "liabilities": 32664144000000.0,
      "equity": 18992108000000.0,
@@ -6237,8 +6206,8 @@
      "gross_profit": 5815902000000.0,
      "operating_income": 781858000000.0,
      "net_income": 663250000000.0,
-     "eps_diluted": 3698.0,
-     "shares_diluted": 179353705.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 70749071000000.0,
      "liabilities": 41186627000000.0,
      "equity": 24701664000000.0,
@@ -6261,11 +6230,11 @@
      "current_ratio": 1.2456,
      "net_cash": -4833815000000.0,
      "revenue_yoy": 8.9162,
-     "eps_yoy": 72.9654,
+     "eps_yoy": null,
      "net_income_yoy": 72.1878,
      "inventory_yoy": 8.6707,
      "receivables_yoy": 10.4929,
-     "shares_yoy": -0.4496,
+     "shares_yoy": null,
      "deferred_yoy": null
     },
     {
@@ -6275,8 +6244,8 @@
      "gross_profit": 6604908000000.0,
      "operating_income": 1579082000000.0,
      "net_income": 668043000000.0,
-     "eps_diluted": 3723.0,
-     "shares_diluted": 162387226.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 73696206000000.0,
      "liabilities": 41778571000000.0,
      "equity": 26788557000000.0,
@@ -6306,8 +6275,8 @@
      "gross_profit": 6163047000000.0,
      "operating_income": 1673723000000.0,
      "net_income": 815703000000.0,
-     "eps_diluted": 4532.0,
-     "shares_diluted": 162753867.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 71234533000000.0,
      "liabilities": 40705303000000.0,
      "equity": 25570028000000.0,
@@ -6368,8 +6337,8 @@
      "gross_profit": 5241752000000.0,
      "operating_income": 688918000000.0,
      "net_income": 385190000000.0,
-     "eps_diluted": 2138.0,
-     "shares_diluted": 180163704.0,
+     "eps_diluted": null,
+     "shares_diluted": null,
      "assets": 67170135000000.0,
      "liabilities": 40250544000000.0,
      "equity": 22612193000000.0,
@@ -6428,18 +6397,18 @@
      ]
     }
    ],
-   "fund_subscore": 64.7,
-   "graded_weight": 100,
+   "fund_subscore": 29.4,
+   "graded_weight": 50,
    "axes": {
     "C_분기EPS": {
-     "score": 25,
+     "score": null,
      "max": 25,
-     "why": "분기 희석EPS YoY +73.0%"
+     "why": "—"
     },
     "A_연간EPS": {
-     "score": 25,
+     "score": null,
      "max": 25,
-     "why": "연간 희석EPS YoY +161.8%"
+     "why": "—"
     },
     "마진방향": {
      "score": 2.5,
@@ -15427,9 +15396,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": null,
+   "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-11-28",
+   "as_of": "2026-12-02",
    "annual": [],
    "quarterly": [
     {

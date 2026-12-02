@@ -1,22 +1,22 @@
 {
   "date": "2026-12-02",
-  "fx_usdkrw": 1324.97,
-  "kr_value": 932200,
-  "kr_pnl": -293000,
+  "fx_usdkrw": 1326.82,
+  "kr_value": 933700,
+  "kr_pnl": -291500,
   "us_value_usd": 3821.02,
   "us_pnl_usd": -380.46,
   "cash_krw": 470352,
   "cash_usd": 91.27,
-  "total_assets_krw": 6586216,
-  "stock_pnl_krw": -797095,
+  "total_assets_krw": 6594954,
+  "stock_pnl_krw": -796299,
   "positions": {
     "삼성전자": {
-      "price": 195200.0,
-      "ret_pct": -27.03
+      "price": 195500.0,
+      "ret_pct": -26.92
     },
     "LG전자": {
-      "price": 151400.0,
-      "ret_pct": -2.45
+      "price": 151700.0,
+      "ret_pct": -2.26
     },
     "NVDA": {
       "price": 156.67,
@@ -49,26 +49,26 @@
   },
   "index_state": {
     "^KS11": {
-      "garch_fc": 58.4,
+      "garch_fc": 58.3,
       "storm_pct": 64.0,
       "regime": "보통",
       "bias": "약세",
-      "rsi": 51.6,
+      "rsi": 51.5,
       "cross": "데드크로스",
       "struct": "down",
-      "macd_h": 80.0,
-      "pct_from_hi": -42.9
+      "macd_h": 79.6,
+      "pct_from_hi": -43.0
     },
     "^KQ11": {
-      "garch_fc": 51.5,
-      "storm_pct": 68.0,
+      "garch_fc": 51.3,
+      "storm_pct": 67.0,
       "regime": "보통",
       "bias": "혼조",
-      "rsi": 55.7,
+      "rsi": 55.0,
       "cross": "데드크로스",
       "struct": "up",
-      "macd_h": 14.0,
-      "pct_from_hi": -40.1
+      "macd_h": 13.7,
+      "pct_from_hi": -40.4
     }
   },
   "market_state": {
@@ -77,21 +77,21 @@
       "storm_pct": 47.0,
       "regime": "보통",
       "bias": "약세",
-      "rsi": 47.6,
+      "rsi": 47.8,
       "cross": "데드크로스",
       "struct": "down",
-      "macd_h": 2224.3,
-      "pct_from_hi": -47.9
+      "macd_h": 2249.8,
+      "pct_from_hi": -47.8
     },
     "066570.KS": {
       "garch_fc": 70.4,
       "storm_pct": 49.0,
       "regime": "보통",
       "bias": "약세",
-      "rsi": 52.9,
+      "rsi": 53.0,
       "cross": "데드크로스",
       "struct": "range",
-      "macd_h": 4065.4,
+      "macd_h": 4078.1,
       "pct_from_hi": -65.4
     },
     "NVDA": {

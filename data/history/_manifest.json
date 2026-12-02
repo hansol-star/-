@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-02",
  "symbols": {
   "^KS11": {
    "label": "코스피",
    "first": "1996-12-11",
-   "last": "2026-11-27",
-   "days": 7375,
+   "last": "2026-12-02",
+   "days": 7378,
    "years": 30.0
   },
   "^KQ11": {
@@ -478,5 +478,5 @@
    "years": 30.1
   }
  },
- "total_daily_bars": 531336
+ "total_daily_bars": 531339
 }

@@ -1,14 +1,14 @@
 {
   "date": "2026-12-03",
-  "fx_usdkrw": 1321.71,
+  "fx_usdkrw": 1321.18,
   "kr_value": 968000,
   "kr_pnl": -257200,
   "us_value_usd": 3758.05,
   "us_pnl_usd": -443.42,
   "cash_krw": 470352,
   "cash_usd": 91.27,
-  "total_assets_krw": 6526040,
-  "stock_pnl_krw": -843277,
+  "total_assets_krw": 6524000,
+  "stock_pnl_krw": -843042,
   "positions": {
     "삼성전자": {
       "price": 201000.0,

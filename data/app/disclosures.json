@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "days": 7,
  "universe": [
   "005930",
@@ -11,7 +11,7 @@
  "counts": {
   "critical": 0,
   "notable": 2,
-  "routine": 86
+  "routine": 88
  },
  "items": [
   {
@@ -43,10 +43,10 @@
   {
    "code": "005930",
    "name": "삼성전자",
-   "n": 66,
-   "net": 51302,
-   "n_buy": 63,
-   "n_sell": 3,
+   "n": 70,
+   "net": 51631,
+   "n_buy": 66,
+   "n_sell": 4,
    "top": [
     {
      "who": "배일택",

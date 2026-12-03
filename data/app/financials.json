@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "covered": [
   "005930.KS",
   "066570.KS",
@@ -20,7 +20,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "annual": [
     {
      "end": "2026-01-25",
@@ -683,7 +683,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "annual": [
     {
      "end": "2026-09-03",
@@ -3121,7 +3121,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "annual": [
     {
      "end": "2025-11-02",
@@ -3753,9 +3753,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": null,
+   "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "annual": [
     {
      "end": "2025-12-31",
@@ -5017,9 +5017,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": null,
+   "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "annual": [
     {
      "end": "2026-05-31",
@@ -5634,6 +5634,28 @@
        "deferred_yoy": 21.392
       }
      ]
+    },
+    {
+     "code": "source_conflict",
+     "severity": "med",
+     "message": "두 소스 간 2개 계정 이격 — 1차 출처 채택, 수치 인용 시 병기",
+     "evidence": [
+      {
+       "field": "operating_income",
+       "end": "2026-05-31",
+       "primary": 20606000000,
+       "cross": 22444000000.0,
+       "gap_pct": 8.92
+      },
+      {
+       "field": "operating_income",
+       "end": "2026-08-31",
+       "period": "quarterly",
+       "primary": 6728000000,
+       "cross": 6822000000.0,
+       "gap_pct": 1.4
+      }
+     ]
     }
    ],
    "fund_subscore": 62.6,
@@ -5665,7 +5687,23 @@
      "why": "순현금 -97.6B · D/E 3.05"
     }
    },
-   "source_conflict": []
+   "source_conflict": [
+    {
+     "field": "operating_income",
+     "end": "2026-05-31",
+     "primary": 20606000000,
+     "cross": 22444000000.0,
+     "gap_pct": 8.92
+    },
+    {
+     "field": "operating_income",
+     "end": "2026-08-31",
+     "period": "quarterly",
+     "primary": 6728000000,
+     "cross": 6822000000.0,
+     "gap_pct": 1.4
+    }
+   ]
   },
   "005930.KS": {
    "ticker": "005930.KS",
@@ -5675,7 +5713,7 @@
    "source": "Yahoo fundamentals-timeseries",
    "cross_source": "DART OpenAPI fnlttSinglAcntAll (1차 출처)",
    "depth": "full",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "annual": [
     {
      "end": "2025-12-31",
@@ -6050,7 +6088,7 @@
    "source": "Yahoo fundamentals-timeseries",
    "cross_source": "DART OpenAPI fnlttSinglAcntAll (1차 출처)",
    "depth": "full",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "annual": [
     {
      "end": "2025-12-31",
@@ -15398,7 +15436,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "annual": [],
    "quarterly": [
     {

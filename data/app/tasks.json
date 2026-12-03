@@ -1,9 +1,9 @@
 {
  "_comment": "할일·매수추적·시간축 전망 정본(기계값). 정훈이 채팅으로 '오늘 1번 했어' / 'NAVER 1주 샀어' / 'META 예약 걸었어' 하면 PM이 이 파일을 갱신→커밋(git=연속성). 사람용 정본은 docs/reports 최신 보고서.",
- "updated": "2026-12-02",
- "as_of": "2026-12-02 17:1x",
+ "updated": "2026-12-03",
+ "as_of": "2026-12-03",
  "today_note": "코스피 4일연속 상승(+1.21%)·외인 3일연속 순매수(게이트② 확립). GOOGL $295.16으로 트림선 $290 돌파(d286 미결, 긴급). 반도체 39.8%>35% 유지.",
- "source_report": "docs/reports/report_v147_2026-12-02.md",
+ "source_report": "docs/reports/report_v148_2026-12-03.md",
  "outlook": [
   {
    "id": "o-today",
@@ -87,40 +87,40 @@
  "tasks": {
   "today": [
    {
-    "id": "t1202-googl-trim",
-    "added": "2026-12-02",
+    "id": "t1203-googl-trim",
+    "added": "2026-12-03",
     "done": false,
-    "text": "GOOGL $290 트림 1주 재등록(이틀째 미확정, 현재 $299.98) — d286 긴급 확정 필요"
+    "text": "GOOGL $290 트림 1주 재등록 — 간극 +0.56%로 급축소, 오늘 밤 체결 가능권. d286 긴급 확정"
    },
    {
-    "id": "t1202-afterhours",
-    "added": "2026-12-02",
+    "id": "t1203-lg-origin",
+    "added": "2026-12-03",
     "done": false,
-    "text": "LG전자 익절 등록선 228,000 미도달(151,700) — 등록 보류"
+    "text": "LG전자·삼성전기·SK하이닉스 당일 급등(+8.11%·+6.53%·+3.56%) 촉발 뉴스 토스/공시 대조 필요"
    },
    {
-    "id": "t1202-cdns",
-    "added": "2026-12-02",
+    "id": "t1203-cdns",
+    "added": "2026-12-03",
     "done": false,
-    "text": "CDNS 딥다이브 — d247 재확인 2/3 미완(3Q NG마진·수주잔고), 매수존 -0.9% 근접"
+    "text": "CDNS 딥다이브 — d247 재확인 2/3 미완(3Q NG마진·수주잔고), 매수존 -2.5% 근접"
    },
    {
-    "id": "t1202-ustrack",
-    "added": "2026-12-02",
+    "id": "t1203-ustrack",
+    "added": "2026-12-03",
     "done": false,
     "text": "미국트랙 3회차 $91.27 — 하드플로어+12/6 간격규칙 이중연기, 매수 금지"
    },
    {
-    "id": "t1202-semicap",
-    "added": "2026-12-02",
+    "id": "t1203-semicap",
+    "added": "2026-12-03",
     "done": false,
-    "text": "반도체 섹터 40.3%>35% 상한 — 신규 반도체 매수 전부 금지(d285) 유지"
+    "text": "반도체 섹터 40.2%>35% 상한 — 신규 반도체 매수 전부 금지(d285) 유지"
    },
    {
-    "id": "t1202-tsm",
-    "added": "2026-12-02",
+    "id": "t1203-crumb",
+    "added": "2026-12-03",
     "done": false,
-    "text": "TSM 재무 수집 2차 연속 실패 — financials.py dev 점검 필요"
+    "text": "eps_revisions·consensus Yahoo crumb 인증 거부 2판 연속 — dev 점검/WebSearch 보강 필요"
    }
   ],
   "week": [

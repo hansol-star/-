@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "days": 7,
  "universe": [
   "005930",
@@ -10,41 +10,16 @@
  ],
  "counts": {
   "critical": 0,
-  "notable": 2,
-  "routine": 88
+  "notable": 0,
+  "routine": 85
  },
- "items": [
-  {
-   "code": "005380",
-   "name": "현대차",
-   "date": "20261201",
-   "title": "영업(잠정)실적(공정공시)",
-   "level": "notable",
-   "category": "실적",
-   "why": "⚠️ 분기 실적인지 월간 판매실적인지 원문 실적기간 확인(현대차는 매월 1일 같은 제목으로 판매대수만 공시 — 10/1 오독)",
-   "rcept_no": "20261201800598",
-   "filer": "현대자동차",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800598"
-  },
-  {
-   "code": "005380",
-   "name": "현대차",
-   "date": "20261130",
-   "title": "주식등의대량보유상황보고서(일반)",
-   "level": "notable",
-   "category": "5%보고",
-   "why": "대주주 매매",
-   "rcept_no": "20261130001504",
-   "filer": "현대모비스",
-   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001504"
-  }
- ],
+ "items": [],
  "insider": [
   {
    "code": "005930",
    "name": "삼성전자",
    "n": 70,
-   "net": 51631,
+   "net": 50570,
    "n_buy": 66,
    "n_sell": 4,
    "top": [
@@ -112,36 +87,11 @@
   {
    "code": "035420",
    "name": "NAVER",
-   "n": 3,
-   "net": -2754,
+   "n": 0,
+   "net": 0,
    "n_buy": 0,
-   "n_sell": 3,
-   "top": [
-    {
-     "who": "이종주",
-     "ofcps": "리더",
-     "regist": "비등기임원",
-     "delta": -1396,
-     "held": 1000,
-     "date": "2026-11-27"
-    },
-    {
-     "who": "박우성",
-     "ofcps": "리더",
-     "regist": "비등기임원",
-     "delta": -1053,
-     "held": 0,
-     "date": "2026-12-02"
-    },
-    {
-     "who": "오성권",
-     "ofcps": "리더",
-     "regist": "비등기임원",
-     "delta": -305,
-     "held": 901,
-     "date": "2026-11-27"
-    }
-   ]
+   "n_sell": 0,
+   "top": []
   }
  ],
  "major": [

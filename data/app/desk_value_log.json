@@ -33,6 +33,16 @@
    "trade_days": 24,
    "system_cost_pct": 2.72,
    "desk_value_net_pct": -8.86
+  },
+  "2026-12": {
+   "to": "2026-12-04",
+   "days": 124,
+   "desk_value_pct": -4.03,
+   "actual_pct": -29.03,
+   "hold_pct": -25.0,
+   "trade_days": 24,
+   "system_cost_pct": 2.86,
+   "desk_value_net_pct": -6.89
   }
  }
 }

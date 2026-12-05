@@ -1,32 +1,32 @@
 {
- "generated_at": "2026-11-28 00:19",
+ "generated_at": "2026-12-05 00:12",
  "from": "2026-06-15",
- "to": "2026-11-27",
- "days": 119,
+ "to": "2026-12-04",
+ "days": 124,
  "method": "주식=일별 Modified Dietz 기하연결(원장 재생 수량) · 계좌=주식손익+달러현금 환평가 / (주식+스냅샷 현금)",
  "actual": {
-  "stocks_twr_pct": -28.34,
-  "account_twr_pct": -27.81,
+  "stocks_twr_pct": -29.03,
+  "account_twr_pct": -28.46,
   "stocks_mdd_pct": -32.92,
   "account_mdd_pct": -32.0
  },
  "hold": {
-  "stocks_twr_pct": -22.21,
+  "stocks_twr_pct": -25.0,
   "stocks_mdd_pct": -28.03,
   "note": "2026-06-15 수량을 그대로 들고 아무 매매도 안 했다면"
  },
- "desk_value_pct": -6.14,
+ "desk_value_pct": -4.03,
  "benchmarks": {
   "코스피": {
-   "twr_pct": -42.48,
+   "twr_pct": -38.67,
    "mdd_pct": -48.46
   },
   "S&P500(원화)": {
-   "twr_pct": -14.06,
+   "twr_pct": -15.17,
    "mdd_pct": -20.57
   },
   "혼합(시작 국내비중)": {
-   "twr_pct": -20.58,
+   "twr_pct": -20.09,
    "mdd_pct": -26.12
   }
  },
@@ -35,14 +35,14 @@
  "net_into_stocks_krw": 74612,
  "cash": {
   "avg_weight_pct": 6.9,
-  "vs_spx_krw": 34939,
-  "vs_kospi": -175540,
+  "vs_spx_krw": 28868,
+  "vs_kospi": -135229,
   "note": "현금을 S&P500(원화)·코스피에 넣어뒀다면의 손익. 음수 = 현금이 손실을 피했다"
  },
  "trades": {
   "by_side_krw": {
-   "buy": -527423,
-   "sell": -39206
+   "buy": -437868,
+   "sell": 38752
   },
   "n": 40,
   "worst": [
@@ -53,9 +53,9 @@
     "side": "buy",
     "shares": 1.0,
     "price": 295500.0,
-    "end_price": 179100.0,
-    "krw": -116400,
-    "move_pct": -39.4
+    "end_price": 188800.0,
+    "krw": -106700,
+    "move_pct": -36.1
    },
    {
     "date": "2026-07-17",
@@ -64,31 +64,9 @@
     "side": "buy",
     "shares": 1.0,
     "price": 345.0,
-    "end_price": 274.96,
-    "krw": -94062,
-    "move_pct": -20.3
-   },
-   {
-    "date": "2026-07-20",
-    "ticker": "005930.KS",
-    "label": "삼성전자",
-    "side": "buy",
-    "shares": 1.0,
-    "price": 248500.0,
-    "end_price": 179100.0,
-    "krw": -69400,
-    "move_pct": -27.9
-   },
-   {
-    "date": "2026-08-19",
-    "ticker": "AAPL",
-    "label": "애플",
-    "side": "sell",
-    "shares": 1.0,
-    "price": 309.25,
-    "end_price": 358.54,
-    "krw": -66195,
-    "move_pct": 15.9
+    "end_price": 285.39,
+    "krw": -79018,
+    "move_pct": -17.3
    },
    {
     "date": "2026-08-27",
@@ -97,9 +75,31 @@
     "side": "sell",
     "shares": 1.0,
     "price": 580.0,
-    "end_price": 628.96,
-    "krw": -65752,
-    "move_pct": 8.4
+    "end_price": 625.7,
+    "krw": -60579,
+    "move_pct": 7.9
+   },
+   {
+    "date": "2026-07-20",
+    "ticker": "005930.KS",
+    "label": "삼성전자",
+    "side": "buy",
+    "shares": 1.0,
+    "price": 248500.0,
+    "end_price": 188800.0,
+    "krw": -59700,
+    "move_pct": -24.0
+   },
+   {
+    "date": "2026-08-19",
+    "ticker": "AAPL",
+    "label": "애플",
+    "side": "sell",
+    "shares": 1.0,
+    "price": 309.25,
+    "end_price": 345.87,
+    "krw": -48543,
+    "move_pct": 11.8
    }
   ],
   "best": [
@@ -110,20 +110,9 @@
     "side": "sell",
     "shares": 1.0,
     "price": 541.77,
-    "end_price": 492.85,
-    "krw": 65698,
-    "move_pct": -9.0
-   },
-   {
-    "date": "2026-11-13",
-    "ticker": "ANET",
-    "label": "Arista",
-    "side": "sell",
-    "shares": 1.0,
-    "price": 205.51,
-    "end_price": 174.73,
-    "krw": 41337,
-    "move_pct": -15.0
+    "end_price": 450.0,
+    "krw": 121648,
+    "move_pct": -16.9
    },
    {
     "date": "2026-11-10",
@@ -132,9 +121,20 @@
     "side": "sell",
     "shares": 0.443,
     "price": 543.33,
-    "end_price": 492.85,
-    "krw": 30032,
-    "move_pct": -9.3
+    "end_price": 450.0,
+    "krw": 54806,
+    "move_pct": -17.2
+   },
+   {
+    "date": "2026-10-22",
+    "ticker": "ANET",
+    "label": "Arista",
+    "side": "buy",
+    "shares": 1.0,
+    "price": 177.0,
+    "end_price": 196.05,
+    "krw": 25252,
+    "move_pct": 10.8
    },
    {
     "date": "2026-09-23",
@@ -143,31 +143,31 @@
     "side": "sell",
     "shares": 0.129111,
     "price": 741.742299,
-    "end_price": 628.96,
-    "krw": 19556,
-    "move_pct": -15.2
+    "end_price": 625.7,
+    "krw": 19860,
+    "move_pct": -15.6
    },
    {
-    "date": "2026-06-24",
-    "ticker": "MU",
-    "label": "MU",
+    "date": "2026-11-13",
+    "ticker": "ANET",
+    "label": "Arista",
     "side": "sell",
-    "shares": 0.019999,
-    "price": 1075.759987,
-    "end_price": 646.95,
-    "krw": 11517,
-    "move_pct": -39.9
+    "shares": 1.0,
+    "price": 205.51,
+    "end_price": 196.05,
+    "krw": 12540,
+    "move_pct": -4.6
    }
   ],
   "note": "체결가→기간 말 종가 · 매도는 '팔지 않았다면'의 반대 부호 · 사후확신이지 판정이 아니다"
  },
  "reconcile": {
-  "n": 124,
+  "n": 130,
   "worst": [
    "2026-08-28",
    -10.41
   ],
-  "within_1pct": 97,
+  "within_1pct": 103,
   "snapshot_lag": 27,
   "unexplained": [],
   "ok": true
@@ -1129,11 +1129,51 @@
   },
   {
    "d": "2026-11-27",
-   "act": 0.71658,
-   "hold": 0.77793,
-   "acct": 0.7219,
+   "act": 0.71684,
+   "hold": 0.77821,
+   "acct": 0.72214,
    "ks": 0.5752,
-   "spx": 0.85944
+   "spx": 0.85979
+  },
+  {
+   "d": "2026-11-30",
+   "act": 0.73837,
+   "hold": 0.78163,
+   "acct": 0.74167,
+   "ks": 0.61095,
+   "spx": 0.85759
+  },
+  {
+   "d": "2026-12-01",
+   "act": 0.74705,
+   "hold": 0.78344,
+   "acct": 0.74952,
+   "ks": 0.61837,
+   "spx": 0.85967
+  },
+  {
+   "d": "2026-12-02",
+   "act": 0.7393,
+   "hold": 0.77999,
+   "acct": 0.74248,
+   "ks": 0.62589,
+   "spx": 0.8616
+  },
+  {
+   "d": "2026-12-03",
+   "act": 0.74256,
+   "hold": 0.77592,
+   "acct": 0.74544,
+   "ks": 0.64572,
+   "spx": 0.86092
+  },
+  {
+   "d": "2026-12-04",
+   "act": 0.70969,
+   "hold": 0.75001,
+   "acct": 0.71542,
+   "ks": 0.61334,
+   "spx": 0.84826
   }
  ]
 }

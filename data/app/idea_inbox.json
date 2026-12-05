@@ -1,6 +1,6 @@
 {
  "_comment": "유니버스 밖 신규 아이디어 수신함 — 정본 도구 idea_inbox.py (손으로 고치지 말 것)",
- "updated": "2026-11-18",
+ "updated": "2026-12-05",
  "ideas": [
   {
    "ticker": "BRUN",
@@ -1044,6 +1044,182 @@
      "note": "AI·전력·피지컬AI 축 밖 · 룰6 국내 0원 · 상한가 당일 룰3"
     }
    ]
+  },
+  {
+   "ticker": "NTSK",
+   "name": "Netskope",
+   "market": "US",
+   "first_seen": "2026-12-05",
+   "updated": "2026-12-05",
+   "status": "new",
+   "sources": [
+    {
+     "date": "2026-12-05",
+     "type": "scan",
+     "ref": "scan:2026-12-05",
+     "claim": "[시장 스캔] 모멘텀(LEADER+GAP+HIGH · RS 99.9) · 3M 164.8% · 12M 101.4% · Technology Computer Software: Prepackaged Software",
+     "verdict": "미확인(스캔 = 가격 신호만 · 펀더 미검토)"
+    }
+   ],
+   "link_to_holdings": [],
+   "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
+   "note": null,
+   "next_check": null,
+   "history": []
+  },
+  {
+   "ticker": "BIIB",
+   "name": "Biogen",
+   "market": "US",
+   "first_seen": "2026-12-05",
+   "updated": "2026-12-05",
+   "status": "new",
+   "sources": [
+    {
+     "date": "2026-12-05",
+     "type": "scan",
+     "ref": "scan:2026-12-05",
+     "claim": "[시장 스캔] 모멘텀(LEADER+GAP+HIGH · RS 97.7) · 3M 36.5% · 12M 66.8% · Health Care Biotechnology: Biological Products (No Diagnostic Substances)",
+     "verdict": "미확인(스캔 = 가격 신호만 · 펀더 미검토)"
+    }
+   ],
+   "link_to_holdings": [],
+   "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
+   "note": null,
+   "next_check": null,
+   "history": []
+  },
+  {
+   "ticker": "ARGX",
+   "name": "argenx SE",
+   "market": "US",
+   "first_seen": "2026-12-05",
+   "updated": "2026-12-05",
+   "status": "new",
+   "sources": [
+    {
+     "date": "2026-12-05",
+     "type": "scan",
+     "ref": "scan:2026-12-05",
+     "claim": "[시장 스캔] 모멘텀(LEADER+GAP+HIGH · RS 92.5) · 3M 15.0% · 12M 28.8% · Health Care Biotechnology: Biological Products (No Diagnostic Substances)",
+     "verdict": "미확인(스캔 = 가격 신호만 · 펀더 미검토)"
+    }
+   ],
+   "link_to_holdings": [],
+   "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
+   "note": null,
+   "next_check": null,
+   "history": []
+  },
+  {
+   "ticker": "DLTR",
+   "name": "Dollar Tree",
+   "market": "US",
+   "first_seen": "2026-12-05",
+   "updated": "2026-12-05",
+   "status": "new",
+   "sources": [
+    {
+     "date": "2026-12-05",
+     "type": "scan",
+     "ref": "scan:2026-12-05",
+     "claim": "[시장 스캔] 모멘텀(LEADER+GAP+HIGH · RS 90.2) · 3M 16.3% · 12M 35.3% · Consumer Discretionary Department/Specialty Retail Stores",
+     "verdict": "미확인(스캔 = 가격 신호만 · 펀더 미검토)"
+    }
+   ],
+   "link_to_holdings": [],
+   "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
+   "note": null,
+   "next_check": null,
+   "history": []
+  },
+  {
+   "ticker": "AMAT",
+   "name": "Applied Materials",
+   "market": "US",
+   "first_seen": "2026-12-05",
+   "updated": "2026-12-05",
+   "status": "new",
+   "sources": [
+    {
+     "date": "2026-12-05",
+     "type": "scan",
+     "ref": "scan:2026-12-05",
+     "claim": "[시장 스캔] 역발상(고점 대비 -56.5%) · 3M -29.3% · 12M 19.7% · Technology Semiconductors",
+     "verdict": "미확인(스캔 = 가격 신호만 · 펀더 미검토)"
+    }
+   ],
+   "link_to_holdings": [],
+   "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
+   "note": null,
+   "next_check": null,
+   "history": []
+  },
+  {
+   "ticker": "356680.KQ",
+   "name": "엑스게이트",
+   "market": "KR",
+   "first_seen": "2026-12-05",
+   "updated": "2026-12-05",
+   "status": "new",
+   "sources": [
+    {
+     "date": "2026-12-05",
+     "type": "scan",
+     "ref": "scan:2026-12-05",
+     "claim": "[시장 스캔] 모멘텀(LEADER+GAP+HOLDUP · RS 100.0) · 3M 184.3% · 12M 312.8% · KOSDAQ",
+     "verdict": "미확인(스캔 = 가격 신호만 · 펀더 미검토)"
+    }
+   ],
+   "link_to_holdings": [],
+   "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
+   "note": null,
+   "next_check": null,
+   "history": []
+  },
+  {
+   "ticker": "092870.KQ",
+   "name": "엑시콘",
+   "market": "KR",
+   "first_seen": "2026-12-05",
+   "updated": "2026-12-05",
+   "status": "new",
+   "sources": [
+    {
+     "date": "2026-12-05",
+     "type": "scan",
+     "ref": "scan:2026-12-05",
+     "claim": "[시장 스캔] 모멘텀(LEADER+HOLDUP · RS 97.5) · 3M 106.1% · 12M 357.8% · KOSDAQ",
+     "verdict": "미확인(스캔 = 가격 신호만 · 펀더 미검토)"
+    }
+   ],
+   "link_to_holdings": [],
+   "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
+   "note": null,
+   "next_check": null,
+   "history": []
+  },
+  {
+   "ticker": "402340.KS",
+   "name": "SK스퀘어",
+   "market": "KR",
+   "first_seen": "2026-12-05",
+   "updated": "2026-12-05",
+   "status": "new",
+   "sources": [
+    {
+     "date": "2026-12-05",
+     "type": "scan",
+     "ref": "scan:2026-12-05",
+     "claim": "[시장 스캔] 역발상(고점 대비 -63.8%) · 3M -19.2% · 12M 187.3% · KOSPI",
+     "verdict": "미확인(스캔 = 가격 신호만 · 펀더 미검토)"
+    }
+   ],
+   "link_to_holdings": [],
+   "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
+   "note": null,
+   "next_check": null,
+   "history": []
   }
  ]
 }

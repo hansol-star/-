@@ -1878,6 +1878,38 @@
    "how": "`decisions.py`(❓ 정훈 판단 필요 목록)에서 위 id의 ask·current를 그대로 옮긴다(수치 포함). 정훈 답이 오면 decisions.py close로 같은 행에 종결하고 관련 오더(o-googl-trim-1120·o-nvda-cap-cond-0920·o-kr-band-trim-plan-0903·o-anet-p3-0917)를 그 결정대로 정리한다. 답 전엔 이 카드들의 가격·대상·종결을 임의로 바꾸지 않는다 — 이 블록은 질문을 올리는 것이지 기존 승인·카드를 멈추는 것이 아니다.",
    "done_at": "2026-11-26 17:3x",
    "done_note": "✅[v143] d286·d287·d288을 TL;DR 앞 '정훈 결정 대기' 블록에 전문으로, 나머지 8건은 목록으로 올렸다. 기존 오더(o-googl-trim-1120 등) 가격·상태는 결정 전까지 그대로 유지."
+  },
+  {
+   "id": "pre-1205-exit-recheck",
+   "added": "2026-12-05",
+   "done": false,
+   "text": "룰8 재점검 3종 표를 보고서에 적는다 — 매수가 -20% 이하 = 삼성전자 -29.4% · NVDA -29.6% · ORCL -29.8%. 룰8 문언이 '그 보고서에서 3조건 판정을 표로 적는다'로 요구한다(자동 매도 아님 · 12/5 R3 판정은 3종 전부 0~1/3 = 보유).",
+   "how": "exit_rules.py --save 재실행 후 A(EPS90)·B(분기마진 최신→)·C(룰2) 3칸을 종목별로 표기 · 2개 이상이면 매도 오더 의무(사유 논지무효) · check_exit_rules WARN 확인",
+   "why": "12/5 R3(23회차) §5 — 세 종목 다 원가 -20%를 넘겼는데 재점검 표가 아직 어느 보고서에도 없다"
+  },
+  {
+   "id": "pre-1205-guru",
+   "added": "2026-12-05",
+   "done": false,
+   "text": "대가 서술 ↔ 13F 팩트 불일치 11건 정정 — berkshire GOOGL(13F=HOLD인데 서술 '+83.2% 순증') · duquesne GOOGL(13F=EXIT인데 '재진입 NEW') · pershing MSFT·META(13F=TRIM인데 '증액'). 재수집 후 문장이 이전 분기 것으로 남은 것으로 보인다.",
+   "how": "guru_flows.json 현재 분기 팩트 기준으로 서술 교체 · check_guru_consistency WARN 0 확인",
+   "why": "12/5 R3 §8 — check_guru_consistency가 11건 WARN. 팩트와 반대 방향 서술은 사실오류 클래스다"
+  },
+  {
+   "id": "pre-1205-rate-gauge",
+   "added": "2026-12-05",
+   "done": false,
+   "text": "금리 계기판 3항목(실질금리 TIPS 10Y · 미 10Y · FOMC 인상/인하 확률) 매크로 표에 복원 — d217 고정 항목인데 v149에서 누락.",
+   "how": "macro_data.py DFII10·DGS10 + CME FedWatch(교차축 = macro_data.py --polymarket fed · 두 값 병기 = 결손 #21) → check_rate_gauge WARN 해소",
+   "why": "12/5 R3 §8 — check_rate_gauge가 3건 누락 WARN(측정 전용이지만 고정 항목)"
+  },
+  {
+   "id": "pre-1205-ktg-rescore",
+   "added": "2026-12-05",
+   "done": false,
+   "text": "워치 4종 펀더 서브스코어가 주간 재무 갱신으로 움직였다 — KT&G(033780) 46.7 → 69.6(+22.9p · ⭐1밴드→⭐4밴드) · SK하이닉스 93.0 → 86.0 · 한국조선해양(009150) 81.1 → 78.7 · TSM 90.2 → 89.8. 사본은 12/5 R3가 동기화했고, 스코어·별점 재판정은 보고서 몫이다.",
+   "how": "financials.py --tickers 033780.KS,000660.KS,009150.KS,TSM --score + eps_revisions + signal_score → stocks.json watchlist score/stars/score_rationale 갱신 · 밴드(85~100=⭐5/70~84=⭐4/55~69=⭐3/40~54=⭐2/<40=⭐1) 재판정",
+   "why": "12/5 R3 — KT&G는 +22.9p로 밴드가 세 칸 움직일 크기다. 근거값만 고치고 별점을 그대로 두면 풀표의 ⭐가 낡은 근거로 나간다"
   }
  ],
  "memo": "수요일 v138(대화형·9일 공백 메움): 정훈 직접 매매 9건 원장 반영(MSFT·ANET 전량 매도·SPCX 편입) · NAVER 3Q 영업마진 13.0% → 정리 191,100 등록 · NVDA CEO 사임(11/12) → 이벤트형 훼손 검토 · 22:30 NVDA·TSLA $50 미체결 결정",

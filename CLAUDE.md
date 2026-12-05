@@ -288,6 +288,7 @@
 | 자막 유실 | `check_transcript_persistence` |
 | 의미검색 인덱스 stale | `check_memory_index` |
 | 워치 별점이 채점에서 새는 것 | `check_watch_calls`(9/14 — 3개월간 매일 22건 만들어 매일 버리고 있었다) |
+| 워치 펀더 서브스코어 사본이 낡음(가드가 보유만 돌았다) | `check_score_basis` 워치 루프(12/5 — 주간 재무 갱신 뒤 KT&G 46.7→69.6 **+22.9p**·SK하이닉스·한국조선해양·TSM 4종이 조용히 낡았다 · 보유 FAIL / **워치 WARN** · 밴드 재판정은 보고서 몫) |
 | 종목 산문이 낡거나 폐기 룰을 현행처럼 적음 | `check_watch_prose`(9/22 — 워치 11종이 한 달 방치, as_of만 신선했다) |
 | 이월 작업을 건너뛰고 보고서를 냄 | `check_pre_report`(9/22 — tasks.json `pre_report` → r2_brief 맨 위 🔔, 보고서 전 "이거 먼저 해야 됩니다") |
 | 미국 트랙 원장이 깨져도 '사이클 없음'으로 읽힘(알림 꺼짐·덮어쓰기) · 나눠 산 회차가 닫힌 회차로 보임 | `check_us_ledger` + `tranche_rules.py --selftest`(10/22 d251 리뷰 — 깨진 원장 = `status error`·매수 판단 보류 · 체결 세션 = 美 동부시각+4h(주간거래 = 다음 거래일) · 새 회차 첫 체결 = `--budget`(나눠 살 때) 또는 `--close`(전부) 필수 — 현금 추정 금지 · 매수 차단 = 종목별 · `--filled-at` 필수) |

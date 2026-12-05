@@ -1584,6 +1584,26 @@ def check_score_basis():
                  f"({cur - rec:+.1f}p stale) — financials.py 실행 후 stocks.json 동기화 누락. "
                  "이 값이 틀리면 아래 괴리 검사 전체가 오판한다")
 
+    # ★[12/5 신설·R3 23회차] 위 루프는 **보유(stocks)만** 돈다 — 워치 사본은 구조적으로 안 봤다.
+    # 실측: 주간 `financials --with-peers --save` 뒤 워치 4종이 조용히 낡아 있었다
+    # (KT&G 46.7→69.6 = **22.9p** · SK하이닉스 93.0→86.0 · 한국조선해양 81.1→78.7 · TSM 90.2→89.8).
+    # 9/14 `check_watch_calls`(워치 별점이 채점에서 새던 것)와 **같은 클래스**다 — 워치는 매 보고서
+    # 풀표에 별점이 나가는데 그 근거값만 갱신 경로 밖에 있었다.
+    # ⚠️ 보유는 FAIL, 워치는 **WARN**이다 — 워치 사본 하나로 보고서를 막는 건 과하고(포지션이 아니다),
+    #    묻는 것은 *"워치 근거값이 최신 재무와 같은가"*까지다.
+    wl = d.get("watchlist")
+    if isinstance(wl, dict):
+        for tk, v in wl.items():
+            if not isinstance(v, dict):
+                continue
+            rec, cur = v.get("fund_subscore"), (fstocks.get(tk) or {}).get("fund_subscore")
+            if not isinstance(rec, (int, float)) or not isinstance(cur, (int, float)):
+                continue
+            if abs(rec - cur) >= 1.0:
+                warn(f"[워치] {tk}: fund_subscore {rec} ≠ financials.json {cur:.1f} "
+                     f"({cur - rec:+.1f}p stale) — 주간 financials 갱신 후 stocks.json watchlist 동기화 누락. "
+                     "워치 별점·스코어의 근거값이 낡았다(밴드 재판정 후보)")
+
     for tk, v in (d.get("stocks") or {}).items():
         s, f = v.get("score"), v.get("fund_subscore")
         if s is None or f is None:

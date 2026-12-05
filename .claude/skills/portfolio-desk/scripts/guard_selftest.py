@@ -1491,6 +1491,25 @@ INJECTION_TESTS = [
         "args": (),
     },
     {
+        "name": "check_score_basis",
+        "desc": "**워치** 종목의 펀더 서브스코어 사본이 낡으면 잡는가(보유만 보던 사각)",
+        "why": "12/5 실사고 — 주간 `financials --with-peers --save` 뒤 워치 4종이 조용히 낡았다"
+               "(KT&G 46.7→69.6 = 22.9p · SK하이닉스 93.0→86.0 · 한국조선해양 81.1→78.7 · TSM 90.2→89.8). "
+               "0단계 루프가 d['stocks']만 돌아 워치 사본은 구조적으로 안 봤다 — 9/14 check_watch_calls와 같은 클래스",
+        "pattern": "\\[워치\\] 033780.KS: fund_subscore",
+        "violate": {
+            "data/app/stocks.json": json.dumps({"stocks": {},
+                                                "watchlist": {"033780.KS": {"score": 60, "fund_subscore": 46.7}}}),
+            "data/app/financials.json": json.dumps({"stocks": {"033780.KS": {"fund_subscore": 69.6}}}),
+        },
+        "clean": {
+            "data/app/stocks.json": json.dumps({"stocks": {},
+                                                "watchlist": {"033780.KS": {"score": 60, "fund_subscore": 69.6}}}),
+            "data/app/financials.json": json.dumps({"stocks": {"033780.KS": {"fund_subscore": 69.6}}}),
+        },
+        "args": (),
+    },
+    {
         "name": "check_target_basis",
         "desc": "목표가 근거가 60일 넘게 낡으면 잡는가",
         "why": "8/8 실사고 — ORCL 목표가 $225~268이 한 달간 'stale 의심' 딱지만 달린 채 재산정되지 "

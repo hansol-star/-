@@ -1,8 +1,188 @@
 {
   "_comment": "경제사냥꾼 전체 영상 아카이브(데이터화) — docs/research/hunter_log.md를 종목·테마·판정으로 구조화한 정본. 첫 영상(6/13)부터 시계열. 앱 #archive 뷰가 이 데이터를 종목·테마 필터로 보여준다. 신규 영상 분석 시 hunter.json latest_videos와 함께 여기 videos에도 1줄 추가(date·title·theme·tickers[보유/워치 연결용]·verdict·takeaway·views). verdict는 트랙레코드와 정합. 모든 절대수치는 단일출처면 takeaway에 [미확인] 표기.",
-  "updated": "2026-11-26 자동 롤오버 +9편 (build_app_data)",
+  "updated": "2026-12-06 자동 롤오버 +14편 (build_app_data)",
   "source": "docs/reports/report_v36_2026-07-01.md + 7/1 낮 hunter 최신화(ad-hoc)",
   "videos": [
+    {
+      "date": "2026-12-06",
+      "title": "연준 '금리 인상'의 진짜 의미",
+      "theme": null,
+      "tickers": [
+        "^GSPC"
+      ],
+      "verdict": "대립·미결(인상 확률 — 결과 대기 · 매크로 데스크 Polymarket 96.8%) · 미확인(현 금리 수준 라이브)",
+      "takeaway": "12/10 새벽(KST) FOMC 0.25%p 인상(3.75~4.00%→4.00~4.25%) 확률 90%+ 선반영 · 변수는 1월 연속 인상과 점도표 · 원화 약세 때 외인 환차손 예시.",
+      "views": null,
+      "id": "wyPDGxugYag"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "삼전·하이닉스 앞으로 2년 돈 버는 방식",
+      "theme": null,
+      "tickers": [
+        "005930",
+        "000660"
+      ],
+      "verdict": "검증(3Q 영업익 107.4조) · 미확인(계약부채 24.1조 — DART 미대조) · 대립·미결(선수금이 사이클을 없앤다는 해석)",
+      "takeaway": "선수금·장기계약(삼성 계약부채 24.1조)이 사이클 변동을 줄인다는 논지 · 삼성 3Q 영업익 107.4조.",
+      "views": null,
+      "id": "bu1ycl70goA"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "회복 시작 때 조심할 3가지",
+      "theme": null,
+      "tickers": [
+        "^KS11"
+      ],
+      "verdict": "검증(5,518 — 12/4 5,241.55 -5.01%와 정합) · 미확인(6월 고점 -39%)",
+      "takeaway": "코스피 11/25 저점 뒤 6거래일 +17%, 12/3 5,518 · 급등일 종가 매수 6/8이 손실이었다는 사례.",
+      "views": null,
+      "id": "0vjRxWo_5rc"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "다음주(12/7~11) 포인트",
+      "theme": null,
+      "tickers": [
+        "MU",
+        "^KS11"
+      ],
+      "verdict": "대립·미결(FOMC 인상 확률) · 미확인(경상흑자 615억$)",
+      "takeaway": "12/10 FOMC · 마이크론 현금예치금 320억$ · 12/10~11 선물옵션 동시만기·코스피200 리밸런싱.",
+      "views": null,
+      "id": "nXp-CsttZq0"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "7일째 오르던 코스피가 폭락한 이유",
+      "theme": null,
+      "tickers": [
+        "^KS11",
+        "000660",
+        "005930"
+      ],
+      "verdict": "검증(코스피 6일 +17% · 12/4 -5.01% · 정규장 외인 -9,265억 마감 대사) · 미확인(쇼크의 정체 — 2차 보도는 WSJ OpenAI 매출 정체 · 원문 미확보)",
+      "takeaway": "오전 +3~4% → 美 회사 매출 쇼크 보도로 나스닥 선물 급락 → 11:43 하락 전환 · 외인 오전 +6,800억 → 오후 순매도.",
+      "views": null,
+      "id": "NJUqwT2r9IA"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "테슬라·스페이스X 합병 D-21",
+      "theme": null,
+      "tickers": [
+        "SPCX",
+        "TSLA"
+      ],
+      "verdict": "미확인(합병 일정 — 공시 미대조)",
+      "takeaway": "두 회사 합산 5천조 원 · 합병 소식에 TSLA·SPCX 반대로 움직임 · 삼성-테슬라 22조 계약.",
+      "views": null,
+      "id": "o_KuWJI3jCE"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "폭등 '양자주'",
+      "theme": null,
+      "tickers": [
+        "IONQ",
+        "IBM"
+      ],
+      "verdict": "검증(방향 — 수페TV 12/5도 양자·보안 급등 언급) · 미확인(수치)",
+      "takeaway": "美 정부 PQC(양자내성암호) 전환 권고 + 빅테크 8곳 동참 → IonQ +20%·IBM +8%.",
+      "views": null,
+      "id": "zoH1ki0rvYg"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "'제2의 반도체 동맹'",
+      "theme": null,
+      "tickers": [
+        "000660",
+        "005930",
+        "MU"
+      ],
+      "verdict": "검증(MU 12/17 실적 = KST 12/18 새벽) · 미확인(골드만 목표 유지)",
+      "takeaway": "세레브라스 HBM-less 신제품 보도에 하이닉스 -9.7%·삼성 -7.7% · 삼전+닉스 내년 영업익 전망 10월 955조 → 1,073조.",
+      "views": null,
+      "id": "03s85MnZOVo"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "젠슨황 '영구 퇴출' 위기",
+      "theme": null,
+      "tickers": [
+        "NVDA",
+        "000660"
+      ],
+      "verdict": "검증(11/11 사임·11/22 복귀 — EDGAR 8-K 원문) · 대립·미결(복귀 지속성) · '영구 퇴출'은 과장 · 미확인(청문 결과)",
+      "takeaway": "황 사임(11/11) 때 외인 하이닉스 -8,600억 · 상원 청문(KST 12/3 0시) · 복귀 후 +30%.",
+      "views": null,
+      "id": "MB6F4XkfFmQ"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "버핏이 구글을 산 이유",
+      "theme": null,
+      "tickers": [
+        "GOOGL",
+        "BRK-B"
+      ],
+      "verdict": "검증(별세 — 다출처) · 미확인(48조)",
+      "takeaway": "12/1 버핏 96세 별세 · 버크셔 알파벳 보유 약 48조 원(3위).",
+      "views": null,
+      "id": "fxEsvyq4L2Q"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "회복 시작한 전력주",
+      "theme": null,
+      "tickers": [
+        "GEV"
+      ],
+      "verdict": "미확인(입법 단계 — 원문 미대조)",
+      "takeaway": "美 하원 에너지 인프라 개혁법 통과(12/1)·상원 11/19 → 서명 대기 · 효성중공업 급락 후 4일 +20%.",
+      "views": null,
+      "id": "l0zctFpUaRo"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "12/1 데일리",
+      "theme": null,
+      "tickers": [
+        "MU",
+        "000660",
+        "005930"
+      ],
+      "verdict": "검증(DRAMeXchange 11월: PC DRAM $28 +1.8% · 128Gb MLC $28.20 -8% · NAND 23개월 만 하락) · 검증(11/30 외인 정규장 +28,850억 ≈ 2.9조 — flows 대사)",
+      "takeaway": "11/30 외인 3조 순매수(8월 중순 이후 최대) · 11월 DRAM +1.8%·NAND -8%.",
+      "views": null,
+      "id": "rc0N6KaGwOQ"
+    },
+    {
+      "date": "2026-11-26",
+      "title": "한은, 코스피 폭락 외면",
+      "theme": null,
+      "tickers": [
+        "^KS11"
+      ],
+      "verdict": "검증(3.25% · 5-2 표결 · 성장률 상향 — Korea Times)",
+      "takeaway": "한은 3.00→3.25% 인상 · 성장률 3.9%/4.1% 상향 · 3개월 뒤 15/21명 3.5% 이상.",
+      "views": null,
+      "id": "89enSOPiGvE"
+    },
+    {
+      "date": "2026-11-26",
+      "title": "버리 '상승 베팅'",
+      "theme": null,
+      "tickers": [
+        "NVDA"
+      ],
+      "verdict": "정정(웹 3건: 나스닥100 풋 절반 정리·NVDA 풋 축소 = 하락 베팅 청산이지 롱 전환 아님 · PLTR·MetLife 하락 베팅 유지) · 검증(AVGO 12/9 장후 = KST 12/10 새벽)",
+      "takeaway": "버리가 나스닥 하락 베팅을 상승 쪽으로 전환했다는 서사 · NVDA $200 근처면 재공매도.",
+      "views": null,
+      "id": "QmtcQdKeDe4"
+    },
     {
       "date": "2026-11-25",
       "title": "11월 26일 오늘 코스피 오를 수 있을까?",

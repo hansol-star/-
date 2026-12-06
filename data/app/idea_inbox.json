@@ -1,6 +1,6 @@
 {
  "_comment": "유니버스 밖 신규 아이디어 수신함 — 정본 도구 idea_inbox.py (손으로 고치지 말 것)",
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "ideas": [
   {
    "ticker": "BRUN",
@@ -118,7 +118,7 @@
    "name": "CrowdStrike",
    "market": "US",
    "first_seen": "2026-11-04",
-   "updated": "2026-11-04",
+   "updated": "2026-12-06",
    "status": "screening",
    "sources": [
     {
@@ -136,13 +136,18 @@
     }
    ],
    "first_take": "고성장 구독형이지만 GAAP 영업손실, 시총 약 2,500억 달러라 밸류 부담. 12월 초 실적에서 ARR 25% 유지 확인 후 판단.",
-   "note": "GAAP 영업손실·시총 약 2,500억 달러 밸류 부담 · 12월 초 실적 ARR 25% 유지 확인",
-   "next_check": "2026-12-05",
+   "note": "[12/6] 12월 초 실적(ARR 25% 유지) 확인 미완 — 보안 바구니(NTSK·PANW·FTNT·NET) 딥다이브 1건으로 통합 · 재량 칸 6.7% > 5%라 담을 자리 없음",
+   "next_check": "2027-01-15",
    "history": [
     {
      "date": "2026-11-04",
      "status": "screening",
      "note": "GAAP 영업손실·시총 약 2,500억 달러 밸류 부담 · 12월 초 실적 ARR 25% 유지 확인"
+    },
+    {
+     "date": "2026-12-06",
+     "status": "screening",
+     "note": "[12/6] 12월 초 실적(ARR 25% 유지) 확인 미완 — 보안 바구니(NTSK·PANW·FTNT·NET) 딥다이브 1건으로 통합 · 재량 칸 6.7% > 5%라 담을 자리 없음"
     }
    ]
   },
@@ -416,7 +421,7 @@
    "name": "IonQ",
    "market": "US",
    "first_seen": "2026-11-04",
-   "updated": "2026-11-04",
+   "updated": "2026-12-06",
    "status": "rejected",
    "sources": [
     {
@@ -425,17 +430,29 @@
      "ref": "QVJep1EljxQ",
      "claim": "양자주 급락, 공매도 증가, 몸값 대비 매출 부족",
      "verdict": "미확인(미시도)"
+    },
+    {
+     "date": "2026-12-06",
+     "type": "hunter",
+     "ref": "zoH1ki0rvYg",
+     "claim": "美 정부 PQC(양자내성암호) 전환 권고·빅테크 8곳 동참 → IonQ +20%",
+     "verdict": "검증(방향 — 수페TV 12/5 교차) · 미확인(수치)"
     }
    ],
    "link_to_holdings": [],
    "first_take": "고점 -66%지만 공매도 증가·매출 대비 밸류 과열로 투기성. 코어 장기 철학과 거리 큼, 관찰만.",
-   "note": "펀더<20 모멘텀 · 매출 대비 밸류 과열 · 공매도 증가 · GOOGL(Willow)·NVDA(CUDA-Q) 옵션으로 간접 노출",
+   "note": "[12/6] PQC 권고 뒤 +20% — 촉매는 생겼지만 11/4 기각 사유(펀더<20 모멘텀·매출 대비 밸류 과열) 불변 · 간접 노출 = GOOGL(Willow)·NVDA(CUDA-Q)",
    "next_check": "2027-02-28",
    "history": [
     {
      "date": "2026-11-04",
      "status": "rejected",
      "note": "펀더<20 모멘텀 · 매출 대비 밸류 과열 · 공매도 증가 · GOOGL(Willow)·NVDA(CUDA-Q) 옵션으로 간접 노출"
+    },
+    {
+     "date": "2026-12-06",
+     "status": "rejected",
+     "note": "[12/6] PQC 권고 뒤 +20% — 촉매는 생겼지만 11/4 기각 사유(펀더<20 모멘텀·매출 대비 밸류 과열) 불변 · 간접 노출 = GOOGL(Willow)·NVDA(CUDA-Q)"
     }
    ]
   },
@@ -1050,8 +1067,8 @@
    "name": "Netskope",
    "market": "US",
    "first_seen": "2026-12-05",
-   "updated": "2026-12-05",
-   "status": "new",
+   "updated": "2026-12-06",
+   "status": "screening",
    "sources": [
     {
      "date": "2026-12-05",
@@ -1063,17 +1080,23 @@
    ],
    "link_to_holdings": [],
    "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
-   "note": null,
-   "next_check": null,
-   "history": []
+   "note": "[12/6] 보안 바구니(PANW·CRWD·FTNT·NET 11/4~ screening)에 합류 — 美 스캔 NTSK·PANW·NET + 국내 엑스게이트·안랩이 같은 주에 잡힘(PQC 권고 동반) · 3M +165% = 룰3 추격 구간 · 소액 칸 6.7%로 이미 5% 초과 → 담을 자리 없음 · 바구니 단위 딥다이브 1건으로 비교",
+   "next_check": "2027-01-15",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "status": "screening",
+     "note": "[12/6] 보안 바구니(PANW·CRWD·FTNT·NET 11/4~ screening)에 합류 — 美 스캔 NTSK·PANW·NET + 국내 엑스게이트·안랩이 같은 주에 잡힘(PQC 권고 동반) · 3M +165% = 룰3 추격 구간 · 소액 칸 6.7%로 이미 5% 초과 → 담을 자리 없음 · 바구니 단위 딥다이브 1건으로 비교"
+    }
+   ]
   },
   {
    "ticker": "BIIB",
    "name": "Biogen",
    "market": "US",
    "first_seen": "2026-12-05",
-   "updated": "2026-12-05",
-   "status": "new",
+   "updated": "2026-12-06",
+   "status": "rejected",
    "sources": [
     {
      "date": "2026-12-05",
@@ -1085,17 +1108,23 @@
    ],
    "link_to_holdings": [],
    "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
-   "note": null,
-   "next_check": null,
-   "history": []
+   "note": "[12/6] 헬스케어 위성 자리는 LLY(존 $1,156)가 차지 · 촉매 미확인 바이오 개별주는 위성 기준(확신 + 매수존) 미달 · 3M +36.5% 추격 구간",
+   "next_check": "2027-03-01",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "status": "rejected",
+     "note": "[12/6] 헬스케어 위성 자리는 LLY(존 $1,156)가 차지 · 촉매 미확인 바이오 개별주는 위성 기준(확신 + 매수존) 미달 · 3M +36.5% 추격 구간"
+    }
+   ]
   },
   {
    "ticker": "ARGX",
    "name": "argenx SE",
    "market": "US",
    "first_seen": "2026-12-05",
-   "updated": "2026-12-05",
-   "status": "new",
+   "updated": "2026-12-06",
+   "status": "rejected",
    "sources": [
     {
      "date": "2026-12-05",
@@ -1107,17 +1136,23 @@
    ],
    "link_to_holdings": [],
    "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
-   "note": null,
-   "next_check": null,
-   "history": []
+   "note": "[12/6] BIIB와 같은 판정 — 헬스케어 위성 = LLY · 바이오 개별주 위성 기준 미달",
+   "next_check": "2027-03-01",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "status": "rejected",
+     "note": "[12/6] BIIB와 같은 판정 — 헬스케어 위성 = LLY · 바이오 개별주 위성 기준 미달"
+    }
+   ]
   },
   {
    "ticker": "DLTR",
    "name": "Dollar Tree",
    "market": "US",
    "first_seen": "2026-12-05",
-   "updated": "2026-12-05",
-   "status": "new",
+   "updated": "2026-12-06",
+   "status": "rejected",
    "sources": [
     {
      "date": "2026-12-05",
@@ -1129,17 +1164,23 @@
    ],
    "link_to_holdings": [],
    "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
-   "note": null,
-   "next_check": null,
-   "history": []
+   "note": "[12/6] 분산은 VOO 코어(안 C 45%)가 맡는다 — 개별 방어 소매주는 위성 목적(확신 종목)과 맞지 않음",
+   "next_check": "2027-03-01",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "status": "rejected",
+     "note": "[12/6] 분산은 VOO 코어(안 C 45%)가 맡는다 — 개별 방어 소매주는 위성 목적(확신 종목)과 맞지 않음"
+    }
+   ]
   },
   {
    "ticker": "AMAT",
    "name": "Applied Materials",
    "market": "US",
    "first_seen": "2026-12-05",
-   "updated": "2026-12-05",
-   "status": "new",
+   "updated": "2026-12-06",
+   "status": "rejected",
    "sources": [
     {
      "date": "2026-12-05",
@@ -1151,17 +1192,23 @@
    ],
    "link_to_holdings": [],
    "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
-   "note": null,
-   "next_check": null,
-   "history": []
+   "note": "[12/6] 장비 축 대표 = LRCX(워치 ⭐4/80) — 중복 · 반도체 32.1%로 35% 상한 근접 · 역발상(-56.5%)은 FQ1 실적(2월) 뒤 재점검",
+   "next_check": "2027-02-20",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "status": "rejected",
+     "note": "[12/6] 장비 축 대표 = LRCX(워치 ⭐4/80) — 중복 · 반도체 32.1%로 35% 상한 근접 · 역발상(-56.5%)은 FQ1 실적(2월) 뒤 재점검"
+    }
+   ]
   },
   {
    "ticker": "356680.KQ",
    "name": "엑스게이트",
    "market": "KR",
    "first_seen": "2026-12-05",
-   "updated": "2026-12-05",
-   "status": "new",
+   "updated": "2026-12-06",
+   "status": "rejected",
    "sources": [
     {
      "date": "2026-12-05",
@@ -1173,17 +1220,23 @@
    ],
    "link_to_holdings": [],
    "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
-   "note": null,
-   "next_check": null,
-   "history": []
+   "note": "[12/6] 국내 트랙 0원(d284 안 C) = 국내 신규 매수 경로 없음 · 3M +184% 추격 구간 · 보안 테마(PQC) 동반 신호로만 기록",
+   "next_check": "2027-03-01",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "status": "rejected",
+     "note": "[12/6] 국내 트랙 0원(d284 안 C) = 국내 신규 매수 경로 없음 · 3M +184% 추격 구간 · 보안 테마(PQC) 동반 신호로만 기록"
+    }
+   ]
   },
   {
    "ticker": "092870.KQ",
    "name": "엑시콘",
    "market": "KR",
    "first_seen": "2026-12-05",
-   "updated": "2026-12-05",
-   "status": "new",
+   "updated": "2026-12-06",
+   "status": "rejected",
    "sources": [
     {
      "date": "2026-12-05",
@@ -1195,17 +1248,23 @@
    ],
    "link_to_holdings": [],
    "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
-   "note": null,
-   "next_check": null,
-   "history": []
+   "note": "[12/6] 국내 트랙 0원(d284 안 C) · 3M +106% 추격 구간 · 반도체 검사장비(메모리 사이클 연결) — 관찰만",
+   "next_check": "2027-03-01",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "status": "rejected",
+     "note": "[12/6] 국내 트랙 0원(d284 안 C) · 3M +106% 추격 구간 · 반도체 검사장비(메모리 사이클 연결) — 관찰만"
+    }
+   ]
   },
   {
    "ticker": "402340.KS",
    "name": "SK스퀘어",
    "market": "KR",
    "first_seen": "2026-12-05",
-   "updated": "2026-12-05",
-   "status": "new",
+   "updated": "2026-12-06",
+   "status": "rejected",
    "sources": [
     {
      "date": "2026-12-05",
@@ -1217,9 +1276,81 @@
    ],
    "link_to_holdings": [],
    "first_take": "스캔 적중 — 펀더·밸류·보유 연결 미검토. 모멘텀이면 룰3, 국내면 룰6이 먼저 막는다.",
-   "note": null,
-   "next_check": null,
-   "history": []
+   "note": "[12/6] 하이닉스 지주 — 노출이 필요하면 워치 SK하이닉스(⭐5/88)로 직접 · 국내 트랙 0원(d284 안 C)",
+   "next_check": "2027-03-01",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "status": "rejected",
+     "note": "[12/6] 하이닉스 지주 — 노출이 필요하면 워치 SK하이닉스(⭐5/88)로 직접 · 국내 트랙 0원(d284 안 C)"
+    }
+   ]
+  },
+  {
+   "ticker": "PLTR",
+   "name": "Palantir",
+   "market": "US",
+   "first_seen": "2026-12-06",
+   "updated": "2026-12-06",
+   "status": "screening",
+   "sources": [
+    {
+     "date": "2026-12-06",
+     "type": "feeds",
+     "ref": "Ra-qF3LVTyo",
+     "claim": "피터 틸 85만 주 매수(Form 4 850,100주·평균 $143.81) — 美 증시 저점 신호?",
+     "verdict": "검증(Form 4) · 단 10b5-1 사전약정(8/19 채택) = 체결 시점 재량 아님"
+    }
+   ],
+   "link_to_holdings": [
+    {
+     "ticker": "NVDA",
+     "relation": "AI 소프트웨어 수요축"
+    }
+   ],
+   "first_take": "9/29 d218 워치 제외 종목. 틸 매수는 사전약정이라 재량 신호 아님 · 버리 PLTR 하락 베팅 유지(대립). 재편입은 딥다이브+정훈 승인.",
+   "note": "[12/6] 틸 매수 = 10b5-1 사전약정(재량 아님) · 버리 하락 베팅 유지(대립) · 9/29 제외 사유 재점검 대상 — 4Q 실적 후 재판정",
+   "next_check": "2027-02-10",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "status": "screening",
+     "note": "[12/6] 틸 매수 = 10b5-1 사전약정(재량 아님) · 버리 하락 베팅 유지(대립) · 9/29 제외 사유 재점검 대상 — 4Q 실적 후 재판정"
+    }
+   ]
+  },
+  {
+   "ticker": "MP",
+   "name": "MP Materials",
+   "market": "US",
+   "first_seen": "2026-12-06",
+   "updated": "2026-12-06",
+   "status": "rejected",
+   "sources": [
+    {
+     "date": "2026-12-06",
+     "type": "feeds",
+     "ref": "acEpQxqp484",
+     "claim": "희토류 90% 중국 — 공급망 재편 수혜(지식인 EP.194 강정수)",
+     "verdict": "미확인(점유율 수치 원문 미대조)"
+    }
+   ],
+   "link_to_holdings": [
+    {
+     "ticker": "GEV",
+     "relation": "전력기기 공급망(희토류 자석)"
+    }
+   ],
+   "first_take": "정책 주도 테마주 — 보유 연결 약함 · 펀더 미검토.",
+   "note": "[12/6] 정책 주도 테마주 — 보유 연결 약함 · 위성 기준(확신 + 매수존) 미달 · 관찰만",
+   "next_check": "2027-03-01",
+   "history": [
+    {
+     "date": "2026-12-06",
+     "status": "rejected",
+     "note": "[12/6] 정책 주도 테마주 — 보유 연결 약함 · 위성 기준(확신 + 매수존) 미달 · 관찰만"
+    }
+   ]
   }
  ]
 }

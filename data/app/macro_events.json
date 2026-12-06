@@ -1,111 +1,46 @@
 {
- "_note": "매크로 이벤트 큐레이션 정본. event_calendar.py가 실적일(earnings.py)과 병합해 D-day 캘린더 생성. macro-desk가 매주 WebSearch로 검증·확장(지나간 이벤트는 제거, 새 분기 일정 추가). confidence: 확정=공식 캘린더 교차확인 / 미확인=추정.",
- "_verified": "2026-09-28",
- "_sources": [
-  "federalreserve.gov/monetarypolicy/fomccalendars.htm",
-  "bls.gov/schedule/news_release/cpi.htm",
-  "bok.or.kr 금통위 일정"
- ],
- "events": [
-  {
-   "date": "2026-07-29",
-   "name": "FOMC 금리결정",
-   "kind": "FOMC",
-   "confidence": "확정",
-   "kst_note": "결정 발표 익일 03:00 KST — 폰창 밖(밤 트리거 금지, 다음날 17:30 대응)",
-   "source": "Fed"
-  },
-  {
-   "date": "2026-08-12",
-   "name": "美 7월 CPI",
-   "kind": "CPI",
-   "confidence": "확정",
-   "kst_note": "21:30 KST — 폰창 밖(사전 조건부 룰·예약주문 베이킹)",
-   "source": "BLS"
-  },
-  {
-   "date": "2026-08-27",
-   "name": "한은 금통위 금리결정",
-   "kind": "BOK",
-   "confidence": "확정",
-   "kst_note": "오전 발표 — 폰창 밖이나 KRX 장중 반영, 다음 폰창 대응",
-   "source": "BOK"
-  },
-  {
-   "date": "2026-09-16",
-   "name": "FOMC 금리결정 + 점도표(SEP)",
-   "kind": "FOMC",
-   "confidence": "확정",
-   "kst_note": "익일 03:00 KST — 점도표 동반, 변동성 큼",
-   "source": "Fed"
-  },
-  {
-   "date": "2026-09-23",
-   "name": "국내 예약오더 추석 전 마지막 등록일",
-   "kind": "운영",
-   "confidence": "확정",
-   "kst_note": "두산로보·현대차 매일 등록 트림은 9/23분이 연휴 전 마지막 — 9/28 재개",
-   "tag": "마지막 등록",
-   "source": "v97 이슈④"
-  },
-  {
-   "date": "2026-09-24",
-   "end": "2026-09-25",
-   "name": "추석 휴장 · 미국은 정상",
-   "kind": "휴장",
-   "confidence": "확정",
-   "kst_note": "KRX 9/24~25 휴장 · 9/28(월) 정상 개장",
-   "tag": "국내 공백",
-   "source": "master §9 (v96 ⑥확정)"
-  },
-  {
-   "date": "2026-09-30",
-   "name": "美 8월 PCE·근원PCE",
-   "kind": "PCE",
-   "confidence": "추정",
-   "kst_note": "21:30 KST — 사전 조건부 룰로 베이킹",
-   "tag": "사전 조건부",
-   "source": "v97 macro-desk"
-  },
-  {
-   "date": "2026-10-02",
-   "name": "美 9월 고용(Employment Situation)",
-   "kind": "고용",
-   "confidence": "확정",
-   "kst_note": "21:30 KST — 밤 발표(당일 밤 트리거 금지, 사전 조건부 룰)",
-   "source": "BLS 10_sched_list.htm (9/28 확인)"
-  },
-  {
-   "date": "2026-10-14",
-   "name": "美 9월 CPI",
-   "kind": "CPI",
-   "confidence": "확정",
-   "kst_note": "21:30 KST — 밤 발표(사전 조건부 룰)",
-   "source": "BLS 10_sched_list.htm (9/28 확인)"
-  },
-  {
-   "date": "2026-10-22",
-   "name": "한은 금통위 금리결정",
-   "kind": "BOK",
-   "confidence": "확정",
-   "kst_note": "오전 발표",
-   "source": "BOK"
-  },
-  {
-   "date": "2026-10-28",
-   "name": "FOMC 금리결정",
-   "kind": "FOMC",
-   "confidence": "확정",
-   "kst_note": "익일 03:00 KST — 폰창 밖",
-   "source": "Fed"
-  },
-  {
-   "date": "2026-12-09",
-   "name": "FOMC 금리결정 + 점도표(SEP)",
-   "kind": "FOMC",
-   "confidence": "확정",
-   "kst_note": "익일 03:00 KST — 올해 마지막, 점도표 동반",
-   "source": "Fed"
-  }
- ]
+  "_note": "매크로 이벤트 큐레이션 정본. event_calendar.py가 실적일(earnings.py)과 병합해 D-day 캘린더 생성. macro-desk가 매주 WebSearch로 검증·확장(지나간 이벤트는 제거, 새 분기 일정 추가). confidence: 확정=공식 캘린더 교차확인 / 미확인=추정. ★12/6: 美 발표는 et_time(HH:MM ET)만 적는다 — KST는 event_calendar.py가 서머타임을 계산해 붙인다(kst_note에 시각 금지 · 12/9 FOMC 03:00 오표기 재발방지).",
+  "_verified": "2026-12-06",
+  "_sources": [
+    "federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "bls.gov/schedule/news_release/cpi.htm",
+    "bok.or.kr 금통위 일정"
+  ],
+  "events": [
+    {
+      "date": "2026-12-09",
+      "name": "FOMC 금리결정 + 점도표(SEP)",
+      "kind": "FOMC",
+      "confidence": "확정",
+      "kst_note": "올해 마지막 · 점도표(SEP)·의장 회견 동반 · 25bp 인상 확률 Polymarket 96.8%/CME 94~98% — 새벽 발표라 사전 베이킹",
+      "source": "Fed fomccalendars (12/8~9) · KST는 et_time 자동 환산(12/6 v150 — 舊 03:00 표기는 여름 환산 오류)",
+      "et_time": "14:00"
+    },
+    {
+      "date": "2026-12-10",
+      "name": "美 11월 CPI",
+      "kind": "CPI",
+      "confidence": "확정",
+      "et_time": "08:30",
+      "kst_note": "美 정규장 개장 1시간 전 — 당일 밤 트리거 금지, 사전 조건부 룰",
+      "source": "BLS 2026/12_sched.htm (macro-desk 12/6 확인)"
+    },
+    {
+      "date": "2026-12-11",
+      "name": "한국 12월 1~10일 수출",
+      "kind": "수출",
+      "confidence": "추정",
+      "kst_note": "09:00경 관세청 — 반도체 수출 증가율이 국장 반도체 심리 축",
+      "source": "관례 추정(macro-desk 12/6 · 3회 검색 미확인)"
+    },
+    {
+      "date": "2026-12-15",
+      "name": "美 11월 PPI",
+      "kind": "PPI",
+      "confidence": "추정",
+      "et_time": "08:30",
+      "kst_note": "평일 밤",
+      "source": "macro-desk 12/6 표(BLS 원화면 미대조)"
+    }
+  ]
 }

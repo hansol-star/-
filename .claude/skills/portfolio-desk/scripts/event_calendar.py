@@ -33,6 +33,43 @@ def today_kst() -> dt.date:
     return dt.datetime.now(KST).date()
 
 
+def us_dst(d: dt.date) -> bool:
+    """美 서머타임 여부 — 3월 둘째 일요일 ~ 11월 첫째 일요일(2007~ 규칙).
+
+    ★[12/6 v150] tzdata 없이 계산한다(윈도우 Python엔 zoneinfo DB가 없다).
+    舊 macro_events.json은 KST 시각을 손으로 적어 겨울에도 여름 환산(FOMC 03:00)이 남았다 —
+    12/9 FOMC를 '익일 03:00 KST'로 표기(정답 04:00 · EST).
+    """
+    m1 = dt.date(d.year, 3, 1)
+    start = m1 + dt.timedelta(days=(6 - m1.weekday()) % 7 + 7)
+    n1 = dt.date(d.year, 11, 1)
+    end = n1 + dt.timedelta(days=(6 - n1.weekday()) % 7)
+    return start <= d < end
+
+
+def et_to_kst(date_s: str, et_time: str) -> str:
+    """美 동부 현지 시각(HH:MM) → 'KST m/d HH:MM(美 HH:MM EDT|EST)'."""
+    d = dt.date.fromisoformat(date_s)
+    h, m = (int(x) for x in et_time.split(":"))
+    dst = us_dst(d)
+    k = dt.datetime.combine(d, dt.time(h, m)) + dt.timedelta(hours=13 if dst else 14)
+    return f"KST {k.month}/{k.day} {k:%H:%M}(美 {et_time} {'EDT' if dst else 'EST'})"
+
+
+def _selftest() -> int:
+    cases = [("2026-12-09", "14:00", "KST 12/10 04:00"),   # 겨울 FOMC
+             ("2026-10-28", "14:00", "KST 10/29 03:00"),   # 여름 FOMC
+             ("2026-12-10", "08:30", "KST 12/10 22:30"),   # 겨울 CPI
+             ("2026-08-12", "08:30", "KST 8/12 21:30"),    # 여름 CPI
+             ("2026-03-08", "08:30", "KST 3/8 21:30"),     # DST 시작일(둘째 일요일)
+             ("2026-11-01", "08:30", "KST 11/1 22:30")]    # DST 종료일(첫째 일요일)
+    bad = [(c, et_to_kst(c[0], c[1])) for c in cases if not et_to_kst(c[0], c[1]).startswith(c[2])]
+    for c, got in bad:
+        print(f"FAIL {c} -> {got}")
+    print("selftest", "PASS" if not bad else f"FAIL {len(bad)}/{len(cases)}")
+    return 1 if bad else 0
+
+
 def load_macro(today: dt.date) -> list[dict]:
     if not os.path.exists(MACRO):
         return []
@@ -50,7 +87,10 @@ def load_macro(today: dt.date) -> list[dict]:
         out.append({
             "date": e["date"], "days_until": (d - today).days,
             "kind": e.get("kind", "매크로"), "label": e.get("name", "?"),
-            "note": e.get("kst_note", ""), "confidence": e.get("confidence", "미확인"),
+            # et_time이 있으면 KST는 코드가 환산한다(서머타임 자동) — kst_note에 시각을 손으로 적지 말 것
+            "note": " — ".join(x for x in ((et_to_kst(e["date"], e["et_time"]) if e.get("et_time") else ""),
+                                            e.get("kst_note", "")) if x),
+            "confidence": e.get("confidence", "미확인"),
             "type": "macro",
         })
     return out
@@ -125,7 +165,10 @@ def main() -> int:
     ap.add_argument("--within", type=int, default=45, help="N일 이내 (기본 45)")
     ap.add_argument("--no-earnings", action="store_true", help="실적 생략(매크로만)")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true", help="ET→KST 서머타임 환산 자가검증")
     args = ap.parse_args()
+    if args.selftest:
+        return _selftest()
 
     today = today_kst()
     events = load_macro(today)

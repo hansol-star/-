@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-06",
  "reports": {
   "651264": {
    "date": "2026-07-30",
@@ -2443,7 +2443,7 @@
    "analyst": "김선우,우서현",
    "broker": "메리츠증권",
    "name": "삼성전자",
-   "held": true
+   "held": false
   },
   "652741": {
    "date": "2026-10-07",
@@ -2456,7 +2456,7 @@
    "analyst": "정의훈",
    "broker": "유진투자증권",
    "name": "NAVER",
-   "held": true
+   "held": false
   },
   "652842": {
    "date": "2026-10-08",
@@ -2482,7 +2482,7 @@
    "analyst": "고선영, 임석민",
    "broker": "유안타증권",
    "name": "LG전자",
-   "held": true
+   "held": false
   },
   "652810": {
    "date": "2026-10-08",
@@ -2495,7 +2495,7 @@
    "analyst": "김성래",
    "broker": "한화투자증권",
    "name": "현대차",
-   "held": true
+   "held": false
   },
   "652804": {
    "date": "2026-10-08",
@@ -2508,7 +2508,7 @@
    "analyst": "이효진,김수민",
    "broker": "메리츠증권",
    "name": "NAVER",
-   "held": true
+   "held": false
   },
   "652802": {
    "date": "2026-10-08",
@@ -2521,7 +2521,7 @@
    "analyst": "양승수",
    "broker": "메리츠증권",
    "name": "LG전자",
-   "held": true
+   "held": false
   },
   "652870": {
    "date": "2026-10-12",
@@ -2612,7 +2612,7 @@
    "analyst": "이병근",
    "broker": "LS증권",
    "name": "현대차",
-   "held": true
+   "held": false
   },
   "653013": {
    "date": "2026-10-16",
@@ -2625,7 +2625,7 @@
    "analyst": "이병근",
    "broker": "LS증권",
    "name": "현대차",
-   "held": true
+   "held": false
   },
   "653356": {
    "date": "2026-10-28",
@@ -2651,7 +2651,7 @@
    "analyst": "선유진",
    "broker": "LS증권",
    "name": "NAVER",
-   "held": true
+   "held": false
   },
   "653349": {
    "date": "2026-10-28",
@@ -2742,7 +2742,7 @@
    "analyst": "이상수",
    "broker": "iM증권",
    "name": "현대차",
-   "held": true
+   "held": false
   },
   "653518": {
    "date": "2026-10-30",
@@ -2755,7 +2755,7 @@
    "analyst": "이현욱",
    "broker": "IBK투자증권",
    "name": "현대차",
-   "held": true
+   "held": false
   },
   "653517": {
    "date": "2026-10-30",
@@ -2768,7 +2768,7 @@
    "analyst": "김운호",
    "broker": "IBK투자증권",
    "name": "삼성전자",
-   "held": true
+   "held": false
   },
   "653514": {
    "date": "2026-10-30",
@@ -2794,7 +2794,7 @@
    "analyst": "김용민",
    "broker": "유안타증권",
    "name": "현대차",
-   "held": true
+   "held": false
   },
   "653498": {
    "date": "2026-10-30",
@@ -2807,7 +2807,7 @@
    "analyst": "김성래",
    "broker": "한화투자증권",
    "name": "현대차",
-   "held": true
+   "held": false
   },
   "653487": {
    "date": "2026-10-30",
@@ -2846,7 +2846,7 @@
    "analyst": "류형근",
    "broker": "대신증권",
    "name": "삼성전자",
-   "held": true
+   "held": false
   },
   "653480": {
    "date": "2026-10-30",
@@ -2859,7 +2859,7 @@
    "analyst": "김귀연,박서영",
    "broker": "대신증권",
    "name": "현대차",
-   "held": true
+   "held": false
   },
   "653477": {
    "date": "2026-10-30",
@@ -2937,7 +2937,7 @@
    "analyst": "이재일",
    "broker": "유진투자증권",
    "name": "현대차",
-   "held": true
+   "held": false
   },
   "653456": {
    "date": "2026-10-29",
@@ -2950,7 +2950,7 @@
    "analyst": "고의영,박정하",
    "broker": "iM증권",
    "name": "LG전자",
-   "held": true
+   "held": false
   },
   "653454": {
    "date": "2026-10-29",
@@ -3002,7 +3002,7 @@
    "analyst": "김운호",
    "broker": "IBK투자증권",
    "name": "LG전자",
-   "held": true
+   "held": false
   },
   "653440": {
    "date": "2026-10-29",
@@ -3041,7 +3041,7 @@
    "analyst": "박형우,정영환",
    "broker": "SK증권",
    "name": "LG전자",
-   "held": true
+   "held": false
   },
   "653423": {
    "date": "2026-10-29",
@@ -3132,7 +3132,7 @@
    "analyst": "고의영",
    "broker": "iM증권",
    "name": "삼성전자",
-   "held": true
+   "held": false
   },
   "654379": {
    "date": "2026-11-19",
@@ -3158,7 +3158,7 @@
    "analyst": "선유진",
    "broker": "LS증권",
    "name": "NAVER",
-   "held": true
+   "held": false
   },
   "654159": {
    "date": "2026-11-13",
@@ -3171,7 +3171,7 @@
    "analyst": "남효지",
    "broker": "SK증권",
    "name": "NAVER",
-   "held": true
+   "held": false
   },
   "654143": {
    "date": "2026-11-13",
@@ -3184,7 +3184,7 @@
    "analyst": "이효진,김수민",
    "broker": "메리츠증권",
    "name": "NAVER",
-   "held": true
+   "held": false
   },
   "654133": {
    "date": "2026-11-13",
@@ -3197,7 +3197,7 @@
    "analyst": "정의훈",
    "broker": "유진투자증권",
    "name": "NAVER",
-   "held": true
+   "held": false
   },
   "654125": {
    "date": "2026-11-12",
@@ -3288,7 +3288,7 @@
    "analyst": "이상수",
    "broker": "iM증권",
    "name": "두산로보틱스",
-   "held": true
+   "held": false
   },
   "654617": {
    "date": "2026-11-27",
@@ -3301,7 +3301,7 @@
    "analyst": "리서치센터",
    "broker": "iM증권",
    "name": "현대차",
-   "held": true
+   "held": false
   },
   "654615": {
    "date": "2026-11-27",
@@ -3327,7 +3327,7 @@
    "analyst": "권순우",
    "broker": "SK증권",
    "name": "현대차",
-   "held": true
+   "held": false
   },
   "654702": {
    "date": "2026-12-02",
@@ -3340,6 +3340,110 @@
    "analyst": "채운샘",
    "broker": "한화투자증권",
    "name": "한화에어로스페이스",
+   "held": false
+  },
+  "654760": {
+   "date": "2026-12-04",
+   "report_idx": "654760",
+   "title": "셀트리온",
+   "full_title": "셀트리온(068270) 이제는 미국 알레르기 시장도 접수 셀트리온(068270) 이제는 미국 알레르기 시장도 접수 이제는 미국 알레르기 시장도 접수",
+   "code": "068270",
+   "target_price": 280000.0,
+   "rating": "매수",
+   "analyst": "정이수, 민지윤",
+   "broker": "IBK투자증권",
+   "name": "셀트리온",
+   "held": false
+  },
+  "653700": {
+   "date": "2026-11-03",
+   "report_idx": "653700",
+   "title": "셀트리온",
+   "full_title": "셀트리온(068270) 신규 시밀러 견인 성장 확인 셀트리온(068270) 신규 시밀러 견인 성장 확인 신규 시밀러 견인 성장 확인",
+   "code": "068270",
+   "target_price": 320000.0,
+   "rating": "Buy",
+   "analyst": "하현수",
+   "broker": "유안타증권",
+   "name": "셀트리온",
+   "held": false
+  },
+  "653401": {
+   "date": "2026-10-28",
+   "report_idx": "653401",
+   "title": "셀트리온",
+   "full_title": "셀트리온(068270) 신제품이 이끄는 성장의 가속화 셀트리온(068270) 신제품이 이끄는 성장의 가속화 신제품이 이끄는 성장의 가속화",
+   "code": "068270",
+   "target_price": 310000.0,
+   "rating": "Buy",
+   "analyst": "이달미",
+   "broker": "상상인증권",
+   "name": "셀트리온",
+   "held": false
+  },
+  "653376": {
+   "date": "2026-10-28",
+   "report_idx": "653376",
+   "title": "셀트리온",
+   "full_title": "셀트리온(068270) 3Q26 Re: 신제품 성장이 이끄는 이익 레버리지 셀트리온(068270) 3Q26 Re: 신제품 성장이 이끄는 이익 레버리지 3Q26 Re: 신제품 성장이 이끄는 이익 레버리지",
+   "code": "068270",
+   "target_price": 0.0,
+   "rating": "투자의견없음",
+   "analyst": "김준영,김현비",
+   "broker": "메리츠증권",
+   "name": "셀트리온",
+   "held": false
+  },
+  "653367": {
+   "date": "2026-10-28",
+   "report_idx": "653367",
+   "title": "셀트리온",
+   "full_title": "셀트리온(068270) 신제품 성장 가속화, 높아지는 2027년 기대감 셀트리온(068270) 신제품 성장 가속화, 높아지는 2027년 기대감 신제품 성장 가속화, 높아지는 2027년 기대감",
+   "code": "068270",
+   "target_price": 290000.0,
+   "rating": "Buy",
+   "analyst": "홍가혜,성하원",
+   "broker": "대신증권",
+   "name": "셀트리온",
+   "held": false
+  },
+  "653354": {
+   "date": "2026-10-28",
+   "report_idx": "653354",
+   "title": "셀트리온",
+   "full_title": "셀트리온(068270) 실적으로 증명한 성장성 셀트리온(068270) 실적으로 증명한 성장성 실적으로 증명한 성장성",
+   "code": "068270",
+   "target_price": 280000.0,
+   "rating": "매수",
+   "analyst": "정이수",
+   "broker": "IBK투자증권",
+   "name": "셀트리온",
+   "held": false
+  },
+  "653255": {
+   "date": "2026-10-23",
+   "report_idx": "653255",
+   "title": "셀트리온",
+   "full_title": "셀트리온(068270) WAC 2026 참관 후기: 꽃가루 휘날리며 셀트리온(068270) WAC 2026 참관 후기: 꽃가루 휘날리며 WAC 2026 참관 후기: 꽃가루 휘날리며",
+   "code": "068270",
+   "target_price": 260000.0,
+   "rating": "Buy",
+   "analyst": "정재원",
+   "broker": "iM증권",
+   "name": "셀트리온",
+   "held": false
+  },
+  "653237": {
+   "date": "2026-10-23",
+   "report_idx": "653237",
+   "title": "셀트리온",
+   "full_title": "셀트리온(068270) 옴리클로, 3대시장 First-mover의 완성 셀트리온(068270) 옴리클로, 3대시장 First-mover의 완성 옴리클로, 3대시장 First-mover의 완성",
+   "code": "068270",
+   "target_price": 280000.0,
+   "rating": "매수",
+   "analyst": "이선경",
+   "broker": "SK증권",
+   "name": "셀트리온",
    "held": false
   }
  }

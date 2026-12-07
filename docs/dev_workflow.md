@@ -56,7 +56,7 @@ python3 .claude/skills/portfolio-desk/scripts/selfcheck.py --quiet
 ⇒ **초록불은 "위반이 없다"가 아니라 "탐지기가 그 형태를 안 본다"는 뜻일 수 있다.**
 
 **필수 3단계:**
-1. **위반을 되돌려 넣어 잡히는지 확인한다.** 실제로 존재했던 사례가 있으면 그걸 쓴다(`git stash`도 가능).
+1. **위반을 되돌려 넣어 잡히는지 확인한다.** 실제로 존재했던 사례가 있으면 그걸 쓴다 — **임시 디렉터리·합성 픽스처에서**(공유 워킹트리에서 `git stash`·되돌리기 금지 — 아래 §3).
    잡히지 않으면 가드가 아니라 장식이다.
 2. **정상 데이터로도 돌려 오탐이 없는지 확인한다.** 무조건 잡는 가드는 무조건 통과하는 가드만큼 쓸모없다.
 3. **그 확인을 `guard_selftest.py`에 픽스처로 등록한다.** ⚠️ 이 단계가 핵심이다 —
@@ -156,18 +156,40 @@ selfcheck는 "깨졌나"(문법·임포트·정본 규칙)를 본다. **동작�
   - 예: `market_data.py --group holdings`가 실제 시세를 뽑는지, `event_calendar.py`가 D-day를 맞게 정렬하는지.
 - 테스트만 고쳤거나 문서만 바꿨으면 이 단계 생략 가능.
 
-## 3) 연속성 — main ff 머지 (CLAUDE.md 표준 절차)
+## 3) 연속성 — main 반영 (공유 워킹트리 규칙)
 
-dev 작업도 정훈 상시 승인분(7/19) — 완료 시 자동 반영. feature 브랜치에만 두면 다음 세션(main 클론)이 못 본다.
+dev 작업도 정훈 상시 승인분(7/19) — 완료 시 자동 반영. 브랜치에만 두면 다음 세션이 못 본다.
+
+★[2026-11-22 감사 K1·C1·C7] **로컬 체크아웃은 공유 워킹트리다** — 다른 대화형 세션·스케줄러(price_watch·close_reconcile·
+R1/R2)가 같은 파일을 동시에 쓴다. 舊 절차(`git add -A && git commit` → `merge-base` → `push HEAD:main` · ff 불가면
+`git rebase`)는 남의 미완 파일까지 담고, 옛 판 위 수정을 그대로 올려 업스트림을 되돌렸다(5a12e8de·502640af 등 — `lessons.md` 11/22).
 
 ```bash
-git add -A && git commit -m "..."
-git fetch origin main
-git merge-base --is-ancestor origin/main HEAD   # ff 가능 확인
-git push origin HEAD:main HEAD:claude/<작업브랜치>
+# 내 파일만 경로로 지정해 origin/main 위 커밋 하나로 올린다(= main 반영·푸시 · 로컬 체크아웃도 따라간다)
+python3 .claude/skills/portfolio-desk/scripts/git_sync.py -m "메시지" path/a.py docs/b.md
+# 또는: 먼저 체크아웃을 따라가게 한 뒤 → 내 파일만 add → commit → push
+python3 .claude/skills/portfolio-desk/scripts/git_sync.py --ff-only
+git add path/a.py docs/b.md && git commit -m "메시지" && git push origin HEAD:main
 ```
 
-로컬 `main` 브랜치는 건드리지 않는다(체크아웃 금지). ff 불가면 `git rebase origin/main` 후 재시도.
+- **금지**: `git add -A`/`-u`/`.`/디렉터리/글롭 · `commit -a` · `stash`(list·show 제외) · `switch`/`checkout <브랜치>` · `rebase` ·
+  `reset --hard` · `restore .`. git-write-guard 훅(`.claude/hooks/git-write-guard.sh`)이 공유 체크아웃에서 이 중 대부분을 exit 2로 막는다
+  (⚠️ `rebase`·`pull`은 `--autostash`가 아니면 훅이 안 막는다 — dirty 공유 트리에선 실패하거나 남의 파일을 엉키게 하니 쓰지 않는다).
+  `git_sync.py`도 디렉터리 경로를 거부한다 — **파일 경로만**.
+- **보존 파일(kept)은 `git add` 하지 않는다** — `.git/git_sync_kept.json`에 적힌 파일은 *옛 판 위 수정*이다(ff 때 업스트림과 충돌해
+  덮지 않고 남겨 둔 것). 그대로 add·commit하면 업스트림이 되돌아간다(훅이 막는다). ⇒ `git_sync.py -m … <파일>`로 올리면 기록된
+  기반 판으로 3-way 병합하고, 충돌이면 아무것도 올리지 않고 `stale_conflict`로 멈춘다. 손으로 합쳤으면 `git_sync.py --resolved <파일>`.
+- **`kept_corrupt`**(보존 기록 파일 손상)면 ff·publish가 **멈춘다** — `.git/git_sync_kept.json`을 확인·복구하기 전엔 진행하지 않는다
+  (손상을 `{}`로 읽으면 옛 판 위 수정이 무경고로 올라간다).
+- **fetch 실패는 분류로 보고된다**(시간 초과·DNS·연결·인증·경합) — 마지막 **성공** 시각 정본 = `.git/git_sync_last_fetch.json`.
+  `FETCH_HEAD` mtime은 실패한 fetch도 갱신해서 거짓 신선도를 만든다 — 신선도 판단에 쓰지 말 것. 읽기 전용 상태 = `git_sync.py --status`.
+- **훅의 사각(장치가 못 보는 것 — 사람이 지킨다)**: ①저장소 설정에 **이미 있는** 별칭(`git x`) — 훅은 `-c alias.*`만 본다
+  ②변수로 만든 명령(`$G reset --hard`) ③스크립트 안의 `subprocess` git(훅은 Bash 도구만 본다 — 스크립트가 git을 쓰면 그 스크립트가
+  같은 규칙을 지켜야 한다: 경로 한정·임시 인덱스·`git_sync` 경유).
+- **부분 실행(테스트)**: `GIT_SYNC_SELFTEST_ONLY=<케이스 이름 일부,…> python3 …/git_sync.py --selftest` · 훅 회귀 =
+  `HOOKS_SELFTEST_DIR=<다른 훅 사본 폴더> python3 .claude/hooks/hooks_selftest.py`(같은 케이스를 그 사본으로 돌린다 — 옛 훅이 실제로
+  뚫렸는지 확인할 때). 전체 = `python3 .claude/hooks/hooks_selftest.py` · `python3 …/git_sync.py --selftest`.
+- 클라우드 루틴(C2·C3·R3)은 새 클론에서 돈다 — 공유 체크아웃 규칙은 로컬에서만 훅이 강제하지만, 같은 명령을 써도 문제없다.
 
 ## 체크리스트 (완료 선언 전)
 
@@ -180,4 +202,4 @@ git push origin HEAD:main HEAD:claude/<작업브랜치>
       레지스트리에 등록해야 다음 세션부터 기계가 잔존을 잡는다. **레지스트리 갱신을 잊는 것은
       이 검사가 못 잡는다** — 그래서 체크리스트에 있다.
 - [ ] `dev_handoff.md`에 완료 항목 append (다음 세션 인수인계)
-- [ ] main ff 머지·푸시
+- [ ] main 반영 — `git_sync.py -m "…" <내 파일들>`(디렉터리·`add -A`·stash 금지 · 위 §3)

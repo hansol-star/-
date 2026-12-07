@@ -1,59 +1,55 @@
 {
- "date": "2026-12-03",
- "run_at": "2026-12-03 20:10",
+ "date": "2026-12-07",
+ "run_at": "2026-12-07 16:10",
  "status": "ok",
  "notes": [
-  "정규장 캡처 없음(16:10 실행 누락) — 게이트②는 이날 |외인| ≥ 3,000억일 때만 부호를 인정하고 아니면 '판정 보류' · 매체 마감시황(정규장)으로 수기 보충하면 basis=regular로 적는다",
-  "일봉 캐시 날짜 불일치(개정창 밖) — 캐시 구멍 0건 · 캐시에만 있는 날짜 1건 (예: ^BSESN 2026-11-08) · `history_backfill.py --audit-yahoo 30`로 확인",
+  "일봉 캐시 날짜 불일치(개정창 밖) — 캐시 구멍 0건 · 캐시에만 있는 날짜 5건 (예: CL=F 2026-11-26, BZ=F 2026-11-26, DX-Y.NYB 2026-11-26) · `history_backfill.py --audit-yahoo 30`로 확인",
   "Yahoo 감사: 1심볼 응답 없음(^MERV) — 못 본 것이지 일치가 아니다"
  ],
  "kospi": {
-  "close": 5518.27,
-  "pct": 3.17,
+  "close": 5223.94,
+  "pct": -0.34,
   "peak": 9114.55,
   "peak_date": "2026-06-22",
-  "dd_pct": -39.46
+  "dd_pct": -42.69
  },
  "kosdaq": {
-  "close": 756.13,
-  "pct": 3.27
+  "close": 707.27,
+  "pct": -0.58
  },
  "first": {
-  "foreign": 6572,
-  "inst": 6814,
-  "indiv": -22751,
-  "at": "20:10",
-  "final": true,
-  "src": "네이버 시장수급 20:10 — 정규장+애프터마켓 통합(애프터 종료 뒤 최종) · KRX 원본 미대조"
+  "foreign": -5844,
+  "inst": -3038,
+  "indiv": -35,
+  "at": "16:10",
+  "src": "네이버 시장수급 16:10 — 정규장 근사(16:00 애프터마켓 시작 뒤 수 분이 섞일 수 있다) · KRX 원본 미대조"
  },
  "flows": {
-  "foreign": 6572,
-  "inst": 6814,
-  "indiv": -22751,
-  "at": "20:10",
-  "final": true,
-  "src": "네이버 시장수급 20:10 — 정규장+애프터마켓 통합(애프터 종료 뒤 최종) · KRX 원본 미대조"
+  "foreign": -5844,
+  "inst": -3038,
+  "indiv": -35,
+  "at": "16:10",
+  "src": "네이버 시장수급 16:10 — 정규장 근사(16:00 애프터마켓 시작 뒤 수 분이 섞일 수 있다) · KRX 원본 미대조"
  },
- "regular": null,
- "integrated": {
-  "foreign": 6572,
-  "inst": 6814,
-  "indiv": -22751,
-  "at": "20:10",
-  "final": true,
-  "src": "네이버 시장수급 20:10 — 정규장+애프터마켓 통합(애프터 종료 뒤 최종) · KRX 원본 미대조"
+ "regular": {
+  "foreign": -5844,
+  "inst": -3038,
+  "indiv": -35,
+  "at": "16:10",
+  "src": "네이버 시장수급 16:10 — 정규장 근사(16:00 애프터마켓 시작 뒤 수 분이 섞일 수 있다) · KRX 원본 미대조"
  },
- "basis": "integrated",
- "grade": "통합만(정규장 캡처 없음)",
- "flows_action": "updated",
+ "integrated": null,
+ "basis": "regular",
+ "grade": "잠정(1차)",
+ "flows_action": "added",
  "streak": {
-  "days": 5,
-  "side": "매수",
-  "cum_eok": 65942,
+  "days": 2,
+  "side": "매도",
+  "cum_eok": -15109,
   "lower_bound": false,
-  "gate2": true,
-  "basis": "sign_safe",
-  "reason": "5거래일 연속 순매수"
+  "gate2": false,
+  "basis": "regular",
+  "reason": "2026-12-07 정규장 기준 순매도"
  },
  "pending_nulls": [
   "2026-10-26"
@@ -71,15 +67,15 @@
  "yahoo_audit": {
   "days": 30,
   "symbols": 54,
-  "checked": 1162,
-  "pending": 0,
+  "checked": 1051,
+  "pending": 1,
   "unverifiable": 0,
   "error": null,
   "stuck": [],
   "recent_mismatch": 0,
   "rescaled": [],
   "missing_old": 0,
-  "extra_old": 1,
+  "extra_old": 5,
   "errors": [
    "^MERV"
   ],

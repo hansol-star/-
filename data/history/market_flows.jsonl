@@ -168,5 +168,5 @@
 {"date": "2026-12-03", "index": "KOSDAQ", "foreign": 1890, "inst": 1569, "indiv": -3619, "src": "naver", "basis": "integrated"}
 {"date": "2026-12-03", "index": "KOSPI", "foreign": 6572, "inst": 6814, "indiv": -22751, "src": "naver", "basis": "integrated"}
 {"date": "2026-12-04", "index": "KOSPI", "foreign": -9265, "inst": 4633, "indiv": -4442, "src": "flows.json(확정)"}
-{"date": "2026-12-07", "index": "KOSDAQ", "foreign": -869, "inst": -1429, "indiv": 2285, "src": "naver", "basis": "regular"}
-{"date": "2026-12-07", "index": "KOSPI", "foreign": -5844, "inst": -3038, "indiv": -35, "src": "naver", "basis": "regular"}
+{"date": "2026-12-07", "index": "KOSDAQ", "foreign": -869, "inst": -1429, "indiv": 2285, "src": "naver", "basis": "regular", "integrated": {"foreign": -909, "inst": -1486, "indiv": 2388}}
+{"date": "2026-12-07", "index": "KOSPI", "foreign": -5844, "inst": -3038, "indiv": -35, "src": "naver", "basis": "regular", "integrated": {"foreign": -5946, "inst": -3034, "indiv": 81}}

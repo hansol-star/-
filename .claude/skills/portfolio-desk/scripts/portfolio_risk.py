@@ -58,6 +58,10 @@ WEIGHTS = {
 #   **측정 축의 개선이지 룰 변경이 아니다** — 어떤 매수·매도 판정도 이 점수를 참조하지 않는다.
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tranche_rules import US_NAME_CAP  # noqa: E402
+
+
 def _band(v, lo, hi):
     """lo 이하=0, hi 이상=100 사이 선형."""
     if v is None:
@@ -140,13 +144,13 @@ def compute(holdings, totals, safety=None, fx=None, trades=None, orders=None, st
     def add(lv, cat, title, detail):
         ins.append({"level": lv, "category": cat, "title": title, "detail": detail})
 
-    if top and top_w > 40:
-        add("danger", "concentration", "단일 종목 집중 — 최우선 점검",
-            f"{top['label']} 비중 {top_w:.1f}%. 권장 상한 40% 초과. 트림을 **오더북에 가격·수량으로** 올릴지 검토"
-            f"(8/2 원칙: 산문에 남은 판단은 증발한다).")
-    elif top and top_w > 25:
-        add("warning", "concentration", "비중 집중 주의",
-            f"최대 보유 {top['label']} {top_w:.1f}%. 추가 노출은 분할로만 — 룰3 추격매수 금지.")
+    # d284 ⓓ(12/8 d201 25% 트림 대체) — 상한은 VOO 뺀 한 종목 18% · 넘으면 추가만 안 한다, 팔지 않는다
+    named = next((h for h in by_w if h.get("ticker") != "VOO"), None)
+    named_w = float(named["value_krw"]) / stock_total * 100 if named else 0.0
+    if named and named_w > US_NAME_CAP * 100:
+        add("warning", "concentration", "한 종목 상한 초과",
+            f"{named['label']} {named_w:.1f}% > {US_NAME_CAP * 100:.0f}%(VOO 제외). 추가 매수 없음 — "
+            f"팔지 않고 새 돈으로 희석한다(룰6 ⓸).")
 
     if usd_w >= 70:
         # [9/21 r2] 룰6 ⓶ — 통화 판정은 5년 %ile 밴드. 舊 문구는 1년 창만 인용했고(룰6 '1y 단독 인용 금지' 위반)

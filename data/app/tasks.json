@@ -124,8 +124,8 @@
    },
    {
     "id": "t1207-nvdacap",
-    "text": "[정훈 결정] NVDA 25% 초과분 트림 카드(o-nvda-cap-cond-0920) — d284ⓓ·d210과 충돌 · PM 권고 종결",
-    "done": false
+    "text": "[종결 12/8] NVDA 25% 초과분 트림 카드 — 폐기 · d284 ⓓ로 일원화",
+    "done": true
    }
   ],
   "week": [
@@ -701,7 +701,7 @@
    "label": "[조건부·위임결정] NVDA 단일종목 상한 25% 초과분 트림",
    "ticker": "NVDA",
    "action": "트림(소수점·시장가)",
-   "status": "계획",
+   "status": "🚫 폐기(12/8 정훈 \"종결해\") — 25% 초과분 트림(d201)은 d284 ⓓ(18% 넘으면 추가만 안 한다·팔지 않는다 · 새 돈으로 희석)로 대체",
    "price": null,
    "shares": null,
    "amount_krw": null,

@@ -1,26 +1,52 @@
 {
- "updated": "2026-11-09",
+ "updated": "2026-12-07",
  "note": "SEC 8-K Item 2.02 보도자료 가이던스. 어닝콜 Q&A 전문은 미포함.",
  "rows": [
   {
    "ticker": "NVDA",
-   "filed": "2026-08-26",
-   "accession": "0001045810-26-000073",
-   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm",
+   "filed": "2026-11-17",
+   "accession": "0001045810-26-000088",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
    "sources": [
-    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm",
-    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27cfocommentary.htm"
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm",
+    "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm"
    ],
-   "chars": 42071,
-   "outlook": "outlook for the third quarter of fiscal 2027 is as follows: • Revenue is expected to be $108.0 billion, plus or minus 2%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook. • GAAP and non-GAAP gross margins are expected to be 74.0%, plus or minus 50 basis points. • GAAP and non-GAAP operating expenses are expected to be approximately $9.2 billion and $9.0 billion, respectively. For the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be between 16.0% and 18.0%, excluding any discrete items and material changes to NVIDIA's tax environment. Highlights Data Center • Second-quarter revenue was $89.0 billion, up 18% from the previous quarter and up 117% from a year ago. • Announced the NVIDIA Vera Rubin platform is ramping into full production with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius. • Revealed that NVIDIA Spectrum™-6 switch systems - supporting both pluggable and co-packaged optics as part of the NVIDIA Vera Rubin platform - are arriving across the world's gigascale AI factories. • Unveiled NVIDIA Vera, the first CPU built for AI agents, with broad adoption planned across the world's leading technology providers. • Announced that NVIDIA Groq 3 LPX, the interactive AI inference accelerator, is now in full production. • Introduced new security innovatio",
+   "chars": 58537,
+   "outlook": "outlook for the fourth quarter of fiscal 2027, which includes an additional week, is as follows: • Revenue is expected to be $130.0 billion, plus or minus 3%. NVIDIA is not assuming any Data Center compute revenue from China in its outlook. • GAAP and non-GAAP gross margins are expected to be between 71.0% and 72.0%. • GAAP and non-GAAP operating expenses are expected to be approximately $11.0 billion and $10.7 billion, respectively. • For the full year fiscal 2027, NVIDIA expects GAAP and non-GAAP tax rates to be between 16.0% and 18.0%, excluding any discrete items and material changes to NVIDIA's tax environment. Highlights Data Center • Third-quarter revenue was $107.6 billion, up 21% from the previous quarter and up 110% from a year ago. • Ramped production and began shipping NVIDIA Vera Rubin NVL72 - the fastest product ramp in the company's history - with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI. • Expanded the Vera Rubin cloud ecosystem, announcing general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure, general availability of Google Cloud's Vera Rubin-powered A5X instances and the continued buildout of SpaceXSI's infrastructure. • Announced Vera Rubin open architecture advances to help the industry scale faster, and reve",
    "metrics": {
-    "매출": "$108.0 billion, plus or minus 2%",
-    "매출총이익률": "74.0%, plus or minus 50 basis points",
-    "영업비용": "$9.2 billion"
+    "매출": "$130.0 billion, plus or minus 3%",
+    "영업비용": "$11.0 billion"
    },
    "commentary": [
-    "Jensen Huang: “AI has reached its inflection point. It's doing useful work. Its tokens are productive and profitable. Now, compute is revenue,”"
+    "Colette Kress: “Our momentum is real. NVIDIA is an exceptional technology leader, powered by the relentless innovation of our people,”"
    ]
+  },
+  {
+   "ticker": "GOOGL",
+   "filed": "2026-10-28",
+   "accession": "0001652044-26-000080",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"
+   ],
+   "chars": 24499,
+   "outlook": "",
+   "metrics": {},
+   "commentary": []
+  },
+  {
+   "ticker": "ORCL",
+   "filed": "2026-09-10",
+   "accession": "0001193125-26-387905",
+   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm"
+   ],
+   "chars": 29061,
+   "outlook": "",
+   "metrics": {},
+   "commentary": []
   },
   {
    "ticker": "MU",
@@ -43,53 +69,6 @@
    ]
   },
   {
-   "ticker": "AAPL",
-   "filed": "2026-11-02",
-   "accession": "0000320193-26-000024",
-   "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
-   "sources": [
-    "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm"
-   ],
-   "chars": 11062,
-   "outlook": "",
-   "metrics": {},
-   "commentary": [
-    "John Ternus: “Today, Apple is proud to report a September quarter revenue record of $114.5 billion, up 12 percent from a year ago, with iPhone reaching a September quarter record and Services reaching an all-time high, capping off our best fiscal year ever,”",
-    "Kevan Parekh: “Apple delivered September quarter records for net income and EPS. Our record September quarter capped off a strong fiscal 2026, with all-time record revenue of $479 billion and double-digit EPS growth,”"
-   ]
-  },
-  {
-   "ticker": "MSFT",
-   "filed": "2026-10-28",
-   "accession": "0001193125-26-436122",
-   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm",
-   "sources": [
-    "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm"
-   ],
-   "chars": 19706,
-   "outlook": "Business Outlook Microsoft will provide forward-looking guidance in connection with this quarterly earnings announcement on its earnings",
-   "metrics": {},
-   "commentary": [
-    "Satya Nadella: “We are delivering greater capability, choice, control, and cost efficiency for customers across our entire stack,”",
-    "Amy Hood: “We delivered a strong start to the fiscal year with Microsoft Cloud revenue of $63.9 billion, with growth accelerating to 30% (up 31% in constant currency) year-over-year,”"
-   ]
-  },
-  {
-   "ticker": "ANET",
-   "filed": "2026-11-03",
-   "accession": "0001596532-26-000252",
-   "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000252/ex991q326-earningsrelease.htm",
-   "sources": [
-    "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000252/ex991q326-earningsrelease.htm"
-   ],
-   "chars": 19547,
-   "outlook": "Financial Outlook For the fourth quarter of 2026, we expect: • Revenue of $3.9 - $4.0 billion; • Non-GAAP operating margin of 48 - 49%; and • Non-GAAP diluted net income per share of $1.26 - $1.30. Guidance for",
-   "metrics": {
-    "매출": "$3.9 - $4.0 billion"
-   },
-   "commentary": []
-  },
-  {
    "ticker": "AVGO",
    "filed": "2026-09-02",
    "accession": "0001730168-26-000076",
@@ -108,49 +87,33 @@
    ]
   },
   {
-   "ticker": "GOOGL",
-   "filed": "2026-10-28",
-   "accession": "0001652044-26-000080",
-   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+   "ticker": "SPCX",
+   "filed": "2026-10-20",
+   "accession": "0001628280-26-066482",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm",
    "sources": [
-    "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm"
+    "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm"
    ],
-   "chars": 24499,
-   "outlook": "",
+   "chars": 40684,
+   "outlook": "business outlook, in a live webcast beginning at 3:30 p.m. CT / 4:30 p.m. ET on October 20, 2026 . The webcast will be livestreamed on X @SpaceX. A replay and a transcript of the webcast will also be available at ir.spacex.com. Notes Note 1.",
    "metrics": {},
    "commentary": []
   },
   {
-   "ticker": "META",
-   "filed": "2026-10-21",
-   "accession": "0001628280-26-066700",
-   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm",
+   "ticker": "AAPL",
+   "filed": "2026-11-02",
+   "accession": "0000320193-26-000024",
+   "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
    "sources": [
-    "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm",
-    "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta10202026-ex101.htm"
+    "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm"
    ],
-   "chars": 90681,
-   "outlook": "CFO Outlook Commentary We expect fourth quarter 2026 total revenue to be in the range of $73-76 billion. Our guidance assumes foreign currency is an approximately 1% headwind to year-over-year total revenue growth, based on current exchange rates. We are raising our expense outlook to incorporate the $9.9 billion charge related to legal proceedings recognized in the third quarter. We now expect full year 2026 total expenses to be in the range of $175-179 billion. Excluding the third quarter legal charge, we continue to expect 2026 operating income to be above 2025 operating income. At a segment level, we now expect Reality Labs losses to decline compared to 2025 to a range of $18-19 billion. We anticipate 2026 capital expenditures, including principal payments on finance leases, to be in the range of $135-145 billion, narrowed from our prior outlook of $130-145 billion. Absent any changes to our tax landscape, we expect our fourth quarter 2026 tax rate to be between 15-17%. Additionally, we continue to monitor active legal and regulatory matters that could significantly impact our business and financial results. For example, we continue to see scrutiny on youth-related issues in several markets and have a number of youth-related trials scheduled in the coming months in the U.S. Looking beyond 2026, we are still developing our budget and capacity plans for next year, but we expe",
-   "metrics": {
-    "매출": "$73-76 billion",
-    "총비용": "$175-179 billion"
-   },
+   "chars": 11062,
+   "outlook": "",
+   "metrics": {},
    "commentary": [
-    "Mark Zuckerberg: “We hit major milestones this quarter toward delivering personal superintelligence for everyone - including launching Muse and Muse Wonder, our first frontier model,”"
+    "John Ternus: “Today, Apple is proud to report a September quarter revenue record of $114.5 billion, up 12 percent from a year ago, with iPhone reaching a September quarter record and Services reaching an all-time high, capping off our best fiscal year ever,”",
+    "Kevan Parekh: “Apple delivered September quarter records for net income and EPS. Our record September quarter capped off a strong fiscal 2026, with all-time record revenue of $479 billion and double-digit EPS growth,”"
    ]
-  },
-  {
-   "ticker": "ORCL",
-   "filed": "2026-09-10",
-   "accession": "0001193125-26-387905",
-   "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm",
-   "sources": [
-    "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm"
-   ],
-   "chars": 29061,
-   "outlook": "",
-   "metrics": {},
-   "commentary": []
   }
  ]
 }

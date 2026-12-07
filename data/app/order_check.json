@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-06 13:35",
+ "checked_at": "2026-12-07 17:33",
  "source": "toss",
  "open": [],
  "findings": [
@@ -16,10 +16,10 @@
   "info": 1
  },
  "context": {
-  "kr_weight_pct": 16.0,
+  "kr_weight_pct": 0.0,
   "ladder_allowed_krw": 0.0,
   "us_allowed_usd": 0.0,
-  "waiting_plans": 4
+  "waiting_plans": 2
  },
  "pushed_fps": []
 }

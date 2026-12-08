@@ -121,7 +121,7 @@
     "id": "t1207-login",
     "added": "2026-12-06",
     "done": false,
-    "text": "[정훈] 무인 루틴 OAuth 만료 — PC 터미널 claude 실행 후 /login(R1·R2 정지 2일째)"
+    "text": "[정훈] PC 터미널에서 claude 실행 → /login (R1 12/2·3·7·8 로그인 만료 · 안 하면 10:00 또 실패)"
    }
   ],
   "week": [

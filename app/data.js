@@ -1,22 +1,22 @@
 // 자동 생성 — build_app_data.py. 직접 수정 금지.
 window.APP_DATA = {
-  "generated_at": "2026-12-08 20:12 KST",
+  "generated_at": "2026-12-08 23:14 KST",
   "as_of": "2026-12-08 18:12",
   "source_report": "docs/reports/report_v152_2026-12-08-r2.md",
   "offline": false,
   "fx": {
-    "usdkrw": 1320.81
+    "usdkrw": 1320.05
   },
   "totals": {
-    "assets_krw": 5373174,
-    "stocks_value_krw": 5052715,
+    "assets_krw": 5370082,
+    "stocks_value_krw": 5049808,
     "cash_krw": 17,
     "cash_usd": 242.61,
-    "cash_usd_krw": 320442,
-    "day_change_krw": -88522,
+    "cash_usd_krw": 320257,
+    "day_change_krw": -88471,
     "day_change_pct": -1.72,
-    "total_pnl_krw": -1546484,
-    "total_pnl_pct": -23.43
+    "total_pnl_krw": -1549392,
+    "total_pnl_pct": -23.48
   },
   "safety": {
     "price": 5328.41,
@@ -133,7 +133,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[급락 TF] 유가 쇼크 전 수준(7/11 종가 71.41) 복귀 = 조건③ 프록시 점등(crash_tf.md §5) — 이란 헤드라인 완화 여부 PM 판단 병기 후 게이트 판정",
-      "price": 82.44,
+      "price": 81.95,
       "fired": false
     },
     {
@@ -351,9 +351,9 @@ window.APP_DATA = {
       "cost": 192.341441,
       "price": 130.87,
       "change_pct": -5.72,
-      "value_krw": 1115239,
+      "value_krw": 1114598,
       "pnl_pct": -31.96,
-      "pnl_krw": -697690,
+      "pnl_krw": -698332,
       "outlook": "core",
       "stars": 4,
       "score": 76,
@@ -524,9 +524,9 @@ window.APP_DATA = {
       "cost": 668.357145,
       "price": 662.89,
       "change_pct": -0.97,
-      "value_krw": 1569365,
+      "value_krw": 1568462,
       "pnl_pct": -0.82,
-      "pnl_krw": -180769,
+      "pnl_krw": -181672,
       "outlook": "core",
       "stars": 4,
       "score": null,
@@ -640,9 +640,9 @@ window.APP_DATA = {
       "cost": 329.362571,
       "price": 287.75,
       "change_pct": 0.83,
-      "value_krw": 1572547,
+      "value_krw": 1571642,
       "pnl_pct": -12.63,
-      "pnl_krw": -418322,
+      "pnl_krw": -419227,
       "outlook": "core",
       "stars": 3,
       "score": 64,
@@ -793,9 +793,9 @@ window.APP_DATA = {
       "cost": 138.924697,
       "price": 94.8,
       "change_pct": -2.79,
-      "value_krw": 152157,
+      "value_krw": 152070,
       "pnl_pct": -31.76,
-      "pnl_krw": -94472,
+      "pnl_krw": -94559,
       "outlook": "hold",
       "stars": 2,
       "score": 52,
@@ -941,9 +941,9 @@ window.APP_DATA = {
       "cost": 749.239988,
       "price": 678.12,
       "change_pct": -6.73,
-      "value_krw": 17914,
+      "value_krw": 17904,
       "pnl_pct": -9.49,
-      "pnl_krw": -3978,
+      "pnl_krw": -3988,
       "outlook": "core",
       "stars": 5,
       "score": 85,
@@ -1069,9 +1069,9 @@ window.APP_DATA = {
       "cost": 356.4675,
       "price": 310.22,
       "change_pct": -2.19,
-      "value_krw": 438906,
+      "value_krw": 438653,
       "pnl_pct": -12.97,
-      "pnl_krw": -118924,
+      "pnl_krw": -119176,
       "outlook": "hold",
       "stars": 4,
       "score": 72,
@@ -1197,9 +1197,9 @@ window.APP_DATA = {
       "cost": 140.18,
       "price": 128.2,
       "change_pct": -2.89,
-      "value_krw": 120672,
+      "value_krw": 120603,
       "pnl_pct": -8.55,
-      "pnl_krw": -25272,
+      "pnl_krw": -25341,
       "outlook": "momentum",
       "stars": 2,
       "score": 48,
@@ -1268,9 +1268,9 @@ window.APP_DATA = {
       "cost": 349.779999,
       "price": 349.46,
       "change_pct": 1.04,
-      "value_krw": 65914,
+      "value_krw": 65876,
       "pnl_pct": -0.09,
-      "pnl_krw": -7058,
+      "pnl_krw": -7096,
       "outlook": "core",
       "stars": 3,
       "score": 60,
@@ -2078,7 +2078,7 @@ window.APP_DATA = {
       1325.58,
       1316.39,
       1315.91,
-      1320.28
+      1319.93
     ]
   },
   "kospi_history": {
@@ -33551,28 +33551,6 @@ window.APP_DATA = {
         "ask": "①데스크별 턴 수·토큰을 2주 잰 뒤 maxTurns 상한(+ effort: medium 명시)을 넣을지 ②research-feed 태깅 서브스텝만 Haiku 5.5로 분리해 2주 A/B(정정·미확인 누락률 대조)할지 ③Workflow fan-out은 보류(CLI 2.1.271+ 업그레이드 뒤 대화형 4데스크 파일럿만 재검토)로 둘지 — 셋 각각 예/아니오"
       },
       {
-        "id": "d290",
-        "date": "2026-11-25",
-        "topic": "코스피 7,747 국내 22% 트림 계획의 대상 재결정 — 1순위 현대차는 11/20 매도 완료(감사 A6)",
-        "decision": "안건 상정만 — 미적용. o-kr-band-trim-plan-0903(9/3 위임결정 · portfolio.json alert '룰6 국내 트림 착수선 7,747')의 순서는 '①현대차 1주 → ②부족분 삼성전자 1주'인데 현대차는 11/20 d280으로 1주 전량 매도(254,500원 · 보유 0주). 국내 보유 = 삼성전자 4·LG전자 1뿐이라 1순위 대상이 없다. d253 C①('C 통과면 7,747 순서를 재결정 안건으로')이 열어 둔 안건을 이 행으로 옮긴다. 계획은 원래도 도달 시 price_watch 알림 → PM 재판정 → 정훈 결정을 거친다(자동 집행 없음) · 오더 카드에는 '①현대차 = 매도 완료 · 재결정 대기' 사실만 표기했다.",
-        "rationale": "감사 2026-11-22 A6(검증 partial · P2로 하향 — 코스피 5,006.03(11/24 · 고점 9,114.55 대비 -45.08%)에서 7,747까지 +54.8% 필요라 가까운 발동 가능성 낮음). v142(11/23) 국내 비중 15.5~15.9%(22% 상한 이내 · d284 안 C로 하한 폐지). 국내 2종목이 코스피와 같이 +54.8% 오르고 미국이 보합이면 국내 약 22.1~22.6%(단순 계산 · 미확인) — 발동 시점에 22%를 밑돌면 계획 자체가 불필요할 수 있다. 대상·순서는 포지션 판단이라 정훈 승인 사안.",
-        "rejected": "",
-        "status": "open",
-        "tags": [
-          "룰6",
-          "국내비중",
-          "7747",
-          "현대차",
-          "LG전자",
-          "삼성전자",
-          "감사"
-        ],
-        "refs": "감사 2026-11-22 A6 · tasks.json o-kr-band-trim-plan-0903 · portfolio.json alert ^KS11 7747 · decisions d253 C① · trades.jsonl 2026-11-20 005380.KS sell",
-        "current": "12/6 v150: 국내 보유 0주(11/23 정훈 삼성 4·LG 1 전량 매도) — 트림 대상이 없다 = 전제 소멸 → PM 종결 제안",
-        "current_as_of": "2026-12-06",
-        "ask": "d290 종결해도 될까?(전제 소멸)"
-      },
-      {
         "id": "d291",
         "date": "2026-12-05",
         "topic": "d143 재검증 — 룰4 이후 손익비 판정에서 '정책 정리'와 '재량 익절' 분리",
@@ -33644,6 +33622,29 @@ window.APP_DATA = {
           "d284"
         ],
         "refs": "report_v150_2026-12-06.md"
+      },
+      {
+        "id": "d290",
+        "date": "2026-11-25",
+        "topic": "코스피 7,747 국내 22% 트림 계획의 대상 재결정 — 1순위 현대차는 11/20 매도 완료(감사 A6)",
+        "decision": "안건 상정만 — 미적용. o-kr-band-trim-plan-0903(9/3 위임결정 · portfolio.json alert '룰6 국내 트림 착수선 7,747')의 순서는 '①현대차 1주 → ②부족분 삼성전자 1주'인데 현대차는 11/20 d280으로 1주 전량 매도(254,500원 · 보유 0주). 국내 보유 = 삼성전자 4·LG전자 1뿐이라 1순위 대상이 없다. d253 C①('C 통과면 7,747 순서를 재결정 안건으로')이 열어 둔 안건을 이 행으로 옮긴다. 계획은 원래도 도달 시 price_watch 알림 → PM 재판정 → 정훈 결정을 거친다(자동 집행 없음) · 오더 카드에는 '①현대차 = 매도 완료 · 재결정 대기' 사실만 표기했다.",
+        "rationale": "감사 2026-11-22 A6(검증 partial · P2로 하향 — 코스피 5,006.03(11/24 · 고점 9,114.55 대비 -45.08%)에서 7,747까지 +54.8% 필요라 가까운 발동 가능성 낮음). v142(11/23) 국내 비중 15.5~15.9%(22% 상한 이내 · d284 안 C로 하한 폐지). 국내 2종목이 코스피와 같이 +54.8% 오르고 미국이 보합이면 국내 약 22.1~22.6%(단순 계산 · 미확인) — 발동 시점에 22%를 밑돌면 계획 자체가 불필요할 수 있다. 대상·순서는 포지션 판단이라 정훈 승인 사안.",
+        "rejected": "",
+        "status": "closed",
+        "tags": [
+          "룰6",
+          "국내비중",
+          "7747",
+          "현대차",
+          "LG전자",
+          "삼성전자",
+          "감사"
+        ],
+        "refs": "감사 2026-11-22 A6 · tasks.json o-kr-band-trim-plan-0903 · portfolio.json alert ^KS11 7747 · decisions d253 C① · trades.jsonl 2026-11-20 005380.KS sell",
+        "current": "12/6 v150: 국내 보유 0주(11/23 정훈 삼성 4·LG 1 전량 매도) — 트림 대상이 없다 = 전제 소멸 → PM 종결 제안",
+        "current_as_of": "2026-12-06",
+        "closed": "2026-12-08",
+        "resolution": "정훈 '종결' — 국내 보유 0주(11/23 전량 매도)로 트림 대상이 없다(전제 소멸). 오더 o-kr-band-trim-plan-0903·7,747 알림은 12/6에 이미 보관. 룰6 국내 상한 22%는 그대로."
       },
       {
         "id": "d286",
@@ -33885,30 +33886,9 @@ window.APP_DATA = {
           "d271"
         ],
         "refs": "docs/research/gev_zone_2026-11-09.md · trials gev_zone_limit_result · portfolio.json alerts"
-      },
-      {
-        "id": "d268",
-        "date": "2026-11-06",
-        "topic": "VOO 미체결 주문 d251 위반 체결(하드플로어 중)",
-        "decision": "11/3 미국 트랙 2회차 잔액($90.80) 예약주문이 11/4 하드플로어(S&P 폭풍≥70%ile) 발동 후에도 취소되지 않고 토스에 남아있다가 11/6 23:30:21 KST에 체결됨(0.13428주 @$675.45). 사전에 보고서·tasks.json·채팅으로 취소를 2회 권고했으나 정훈 확인 전 체결. 이미 일어난 체결이므로 취소·역거래는 하지 않고 원장(trades.jsonl)에 사실대로 기록 + us_track.json 회차2를 이 체결로 종료 처리. 다음 美 트랙 회차는 d251 규정상 이 체결 세션(11/6)+1개월 = 2026-12-06 이후.",
-        "rationale": "토스 조회 전용 API라 PM이 직접 취소 불가 — 정훈만 취소 가능한데 실행 창(토스 앱)과 보고 창(채팅) 사이에 지연이 생기면 반영 전에 체결될 수 있음을 보여준 사례. 체결 자체를 되돌릴 수는 없으니 사후 조치는 '정확한 기록'뿐.",
-        "rejected": "체결을 장부에서 누락·은폐하거나 '없었던 일'로 취급(룰5 실행후검토 위반) / 역거래로 즉시 매도 처리(정훈 지시 없이 PM이 매매 판단하는 것 금지)",
-        "status": "closed",
-        "tags": [
-          "하드플로어",
-          "룰1",
-          "미국트랙",
-          "VOO",
-          "d251",
-          "체결사고"
-        ],
-        "refs": "data/app/trades.jsonl,data/app/us_track.json,docs/reports/report_v135_2026-11-06-r2.md",
-        "closed": "2026-11-07",
-        "resolution": "기록 완료 — trades.jsonl 체결 기록·us_track 회차2 종료(e951ec12). 다음 회차 = 12/6 이후(d251). 재발 방지 = 위반 주문 카톡 푸시(24f9f250 · 11/7 시스템 점검). 열린 질문 없음",
-        "superseded_by": "e951ec12·24f9f250"
       }
     ],
-    "open_count": 25,
+    "open_count": 24,
     "total": 311
   },
   "reports": [
@@ -36154,8 +36134,9 @@ window.APP_DATA = {
       {
         "id": "t1207-cash",
         "added": "2026-12-06",
-        "done": false,
-        "text": "[정훈] 11/23 국내 매도대금 중 약 64만원 계좌 밖 이동 — 인출이면 알려주면 원장 기록(이월)"
+        "done": true,
+        "text": "[정훈] 11/23 국내 매도대금 중 약 64만원 계좌 밖 이동 — 인출이면 알려주면 원장 기록(이월)",
+        "done_note": "12/8 정훈 확인 = 인출 · o-withdraw-1208 · portfolio.json _cash_comment 기록"
       },
       {
         "id": "t1207-login",
@@ -36695,7 +36676,7 @@ window.APP_DATA = {
   },
   "task_counts": {
     "today": {
-      "done": 1,
+      "done": 2,
       "total": 6
     },
     "week": {
@@ -36944,6 +36925,19 @@ window.APP_DATA = {
       "amount_krw": 327970,
       "date": "2026-08-03",
       "note": "8/3 09:21 이체출금(수취인 염정훈, 스크린샷 확인) — 개인 용처(투자 무관). 원화 주문가능금액 512,700→184,028원. 이 인출로 MSFT 2차·MU 3차 신규자금 재원이 소진돼 두 오더 모두 미체결(취소) 처리.",
+      "setup_id": null
+    },
+    {
+      "id": "o-withdraw-1208",
+      "label": "[기록] 정훈 개인 원화 인출 약 64만원",
+      "ticker": "KRW",
+      "action": "인출(이체출금)",
+      "status": "체결(정훈 직접)",
+      "price": null,
+      "shares": null,
+      "amount_krw": 640000,
+      "date": "2026-12-08",
+      "note": "date = 정훈 확인일(실제 인출일은 11/23~12/6 사이 · 미확인). 금액은 토스 잔고 대사로 역산한 근사값이며 이체 내역과 대조하지 않았다. 11/23 국내 매도대금 중 환전분을 뺀 나머지. 성과는 시간가중이라 영향 없음.",
       "setup_id": null
     },
     {
@@ -42625,16 +42619,16 @@ window.APP_DATA = {
     "reconcile": []
   },
   "fx_exposure": {
-    "fx_rate": 1320.81,
+    "fx_rate": 1320.05,
     "fx_cost_basis": 1460.9,
-    "total_krw": 5373173,
+    "total_krw": 5370082,
     "buckets": [
       {
         "currency": "USD",
-        "value_krw": 5373156,
+        "value_krw": 5370065,
         "weight": 100.0,
-        "stock_krw": 5052714,
-        "cash_krw": 320442
+        "stock_krw": 5049808,
+        "cash_krw": 320257
       },
       {
         "currency": "KRW",
@@ -42644,78 +42638,78 @@ window.APP_DATA = {
         "cash_krw": 17
       }
     ],
-    "sensitivity_1pct_krw": 53732,
+    "sensitivity_1pct_krw": 53701,
     "attribution": {
       "price_krw": -1010575,
-      "fx_krw": -632817,
-      "cross_krw": 96907,
-      "total_krw": -1546484,
+      "fx_krw": -636250,
+      "cross_krw": 97433,
+      "total_krw": -1549392,
       "note": "미국주만 분해 · F₀=us_avg_fx_cost(체결 실측·시장종가 기준)라 환 기여 절대액에 잔여 오차"
     },
     "by_stock": [
       {
         "label": "GOOGL",
         "ticker": "GOOGL",
-        "total_krw": -418322,
+        "total_krw": -419227,
         "price_krw": -251532,
-        "fx_krw": -190910,
-        "cross_krw": 24120
+        "fx_krw": -191946,
+        "cross_krw": 24251
       },
       {
         "label": "NVDA",
         "ticker": "NVDA",
-        "total_krw": -697690,
+        "total_krw": -698332,
         "price_krw": -579404,
-        "fx_krw": -173847,
-        "cross_krw": 55561
+        "fx_krw": -174790,
+        "cross_krw": 55862
       },
       {
         "label": "VOO",
         "ticker": "VOO",
-        "total_krw": -180769,
+        "total_krw": -181672,
         "price_krw": -14316,
-        "fx_krw": -167825,
-        "cross_krw": 1373
+        "fx_krw": -168736,
+        "cross_krw": 1380
       },
       {
         "label": "AVGO",
         "ticker": "AVGO",
-        "total_krw": -118924,
+        "total_krw": -119176,
         "price_krw": -72372,
-        "fx_krw": -53492,
-        "cross_krw": 6940
+        "fx_krw": -53782,
+        "cross_krw": 6978
       },
       {
         "label": "ORCL",
         "ticker": "ORCL",
-        "total_krw": -94472,
+        "total_krw": -94559,
         "price_krw": -78333,
-        "fx_krw": -23650,
-        "cross_krw": 7512
+        "fx_krw": -23778,
+        "cross_krw": 7552
       },
       {
         "label": "SpaceX",
         "ticker": "SPCX",
-        "total_krw": -25272,
+        "total_krw": -25341,
         "price_krw": -12473,
-        "fx_krw": -13995,
-        "cross_krw": 1196
+        "fx_krw": -14071,
+        "cross_krw": 1203
       },
       {
         "label": "AAPL",
         "ticker": "AAPL",
-        "total_krw": -7058,
+        "total_krw": -7096,
         "price_krw": -67,
-        "fx_krw": -6997,
+        "fx_krw": -7035,
         "cross_krw": 6
       },
       {
         "label": "MU",
         "ticker": "MU",
-        "total_krw": -3978,
+        "total_krw": -3988,
         "price_krw": -2078,
-        "fx_krw": -2099,
-        "cross_krw": 199
+        "fx_krw": -2111,
+        "cross_krw": 200
       }
     ],
     "percentile": {
@@ -42734,15 +42728,15 @@ window.APP_DATA = {
           "n": 756
         },
         "5y": {
-          "percentile": 28.7,
+          "percentile": 28.5,
           "low": 1192.4,
           "high": 1554.48,
           "n": 1260
         }
       },
       "status": "live",
-      "current": 1320.88,
-      "chg_3m_pct": -1.84
+      "current": 1319.93,
+      "chg_3m_pct": -1.91
     },
     "status": "live"
   },
@@ -43062,7 +43056,7 @@ window.APP_DATA = {
         "level": "warning",
         "category": "currency",
         "title": "통화 쏠림 — 달러 편중",
-        "detail": "달러 자산 100.0% · 원/달러 5년 28.7%ile 저평가. 환율 1% 변동 = 총자산 +53,732원. 룰6 통화 판정 = 저평가 — 조정 경로 검토."
+        "detail": "달러 자산 100.0% · 원/달러 5년 28.5%ile 저평가. 환율 1% 변동 = 총자산 +53,701원. 룰6 통화 판정 = 저평가 — 조정 경로 검토."
       },
       {
         "level": "warning",
@@ -43092,7 +43086,7 @@ window.APP_DATA = {
         "level": "info",
         "category": "currency",
         "title": "환손익이 종목손익을 잠식 중",
-        "detail": "미국주 종목 기여 -1,010,575원인데 환 기여 -632,817원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +96,907원)."
+        "detail": "미국주 종목 기여 -1,010,575원인데 환 기여 -636,250원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +97,433원)."
       },
       {
         "level": "info",
@@ -43106,7 +43100,7 @@ window.APP_DATA = {
     "status": "live"
   },
   "performance": {
-    "generated_at": "2026-12-08 20:12",
+    "generated_at": "2026-12-08 23:14",
     "from": "2026-06-15",
     "to": "2026-12-08",
     "days": 126,

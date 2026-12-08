@@ -29,7 +29,7 @@
      capex·FCF가 2·3분기에 비어 있었다. 누적 차분으로 **빈 분기만** 채운다(직접 신고가 우선).
 
 사용:
-  python3 edgar_facts.py                          # 미국 보유 전 종목
+  python3 edgar_facts.py                          # portfolio.json 미국 보유+워치(ETF 제외)
   python3 edgar_facts.py --tickers MU,ANET
   python3 edgar_facts.py --tickers NVDA --json
   python3 edgar_facts.py --save                   # data/financials/{TICKER}.json 캐시
@@ -58,8 +58,116 @@ CIK_MAP = os.path.join(CACHE_DIR, "_cik_map.json")
 UA = "Jeonghun Portfolio Desk (contact: dpm5bfb6k9@privaterelay.appleid.com)"
 SEC_PACE = 0.15  # SEC 권고 10 req/s 이하
 
-# 미국 보유 10종목 (VOO=ETF는 SEC 재무제표 신고 대상 아님 → 제외)
-US_HOLDINGS = ["NVDA", "MU", "AAPL", "MSFT", "ANET", "AVGO", "GOOGL", "META", "ORCL"]
+# ★[2026-11-22 감사 A3] 舊 `US_HOLDINGS`는 손으로 박은 9종목(AAPL·MSFT·ANET·META = 매도 · SPCX 없음)이
+#   기본 유니버스였다. ⇒ 유니버스는 `us_universe()`가 market_data(portfolio.json 정본)에서 만들고,
+#   이 목록은 **market_data를 못 읽을 때의 폴백**일 뿐이다(11/24 보유 기준 · VOO=ETF 제외).
+US_HOLDINGS = ["NVDA", "GOOGL", "ORCL", "MU", "AVGO", "SPCX", "AAPL"]
+KR_HOLDINGS_FALLBACK = [("삼성전자", "005930.KS"), ("LG전자", "066570.KS")]   # 11/24 보유 기준 폴백
+_ETF_FALLBACK = {"VOO", "SPY", "QQQ", "IVV", "VTI"}   # SEC 종목 신고(재무·8-K·Form 4)가 없는 운용사 상품
+# 체결 원장의 label은 국내가 6자리 코드다 — 판 종목(portfolio.json 밖) 표시명만 여기서 보충한다(유니버스 아님).
+_KNOWN_LABELS = {"454910.KS": "두산로보틱스", "005380.KS": "현대차", "035420.KS": "NAVER"}
+
+
+def collect_universe(region: str = "us", md=None, keep_etf: bool = False) -> dict:
+    """★[2026-11-22 감사 A3·A4] 수집 유니버스 정본 — 국내·미국 수집기 13개가 같이 쓴다.
+
+    舊엔 수집기마다 손으로 박은 '보유 5 + 보유 9' 목록이 유니버스였다 — 11/20 정리한 종목(두산로보·현대차·
+    NAVER·AAPL·MSFT·ANET·META)이 '보유'로 매일 수집되고, 실보유 SPCX·워치 셀트리온은 빠졌다.
+    ⇒ market_data(portfolio.json 정본 미러)에서 만든다. 반환 (순서 보존 · 구간 간 중복 없음):
+      held    = 보유(region) — keep_etf=False면 ETF(desk: null·알려진 ETF) 제외
+      watch   = 워치(region)
+      sold    = 데스크 기간 체결 이력(market_data.traded_tickers) − held − watch = **판 종목(추적 전용)**
+      retired = 퇴역 워치(track_until 남음 · market_data.RETIRED_WATCH) − 위 셋
+      track   = sold + retired  ·  labels = {티커: 표시명}  ·  fallback = 폴백 여부
+    region = 'us' | 'kr' (국내 티커는 접미사 포함 '005930.KS' — 6자리는 호출 쪽에서 벗긴다).
+    market_data를 못 읽으면 하드코딩 폴백 + stderr 경고(조용한 폴백 금지 — 메타 성공≠생존).
+    ⚠️ 임시 거처 — market_data(다른 그룹 소유)에 옮길 후보다(edgar_facts는 이미 SEC 수집기 공통 의존)."""
+    is_kr = region == "kr"
+
+    def mine(t):
+        return str(t).upper().endswith((".KS", ".KQ")) == is_kr
+
+    if md is None:
+        try:
+            import market_data as md  # noqa: PLW0621 — portfolio.json 정본 미러
+        except Exception as e:        # noqa: BLE001
+            print(f"⚠️ [collect_universe] market_data 임포트 실패 → 하드코딩 폴백(낡았을 수 있다): {e}",
+                  file=sys.stderr)
+            fb = KR_HOLDINGS_FALLBACK if is_kr else [(t, t) for t in US_HOLDINGS]
+            return {"held": [t for _, t in fb], "watch": [], "sold": [], "retired": [], "track": [],
+                    "labels": {t: lab for lab, t in fb}, "fallback": True}
+    etf = set() if keep_etf else set(_ETF_FALLBACK)
+    if not keep_etf:
+        try:
+            etf |= {str(t).upper() for t, d in md.desk_map().items() if d is None}   # desk: null = ETF(명시)
+        except Exception:         # noqa: BLE001 — desk_map이 없거나 깨져도 폴백 집합으로 충분
+            pass
+    labels: dict[str, str] = {}
+
+    def pairs(items):
+        out = []
+        for lab, t in items or []:
+            if mine(t):
+                labels.setdefault(str(t).upper(), lab)
+                out.append(t)
+        return out
+
+    held = pairs(md.HOLDINGS_KR if is_kr else md.HOLDINGS_US)
+    watch = pairs(md.WATCHLIST)
+    sold: list = []
+    tt = getattr(md, "traded_tickers", None)
+    if callable(tt):
+        try:
+            sold = [t for t in tt() if mine(t)]
+        except Exception as e:    # noqa: BLE001
+            print(f"⚠️ [collect_universe] traded_tickers 실패 — 판 종목 추적 빠짐: {e}", file=sys.stderr)
+    retired = pairs(getattr(md, "RETIRED_WATCH", []))
+    try:
+        for t, lab in (md.labels() if callable(getattr(md, "labels", None)) else {}).items():
+            labels.setdefault(str(t).upper(), lab)
+    except Exception:             # noqa: BLE001 — 표시명은 보조 정보
+        pass
+    out, seen = {}, set(etf)
+    for k, lst in (("held", held), ("watch", watch), ("sold", sold), ("retired", retired)):
+        out[k] = []
+        for t in lst:
+            t = str(t).upper()
+            if t not in seen:
+                seen.add(t)
+                out[k].append(t)
+    out["track"] = out["sold"] + out["retired"]
+    out["labels"] = {t: labels.get(t) or _KNOWN_LABELS.get(t, t)
+                     for k in ("held", "watch", "sold", "retired") for t in out[k]}
+    out["fallback"] = False
+    return out
+
+
+def us_universe(md=None, keep_etf: bool = False) -> dict:
+    """★[2026-11-22 감사 A3] 미국 수집 유니버스 — collect_universe('us'). held·watch·sold·retired·track."""
+    return collect_universe("us", md, keep_etf)
+
+
+def kr_universe(md=None) -> dict:
+    """★[2026-11-22 감사 A4] 국내 수집 유니버스 — collect_universe('kr'). 티커는 접미사 포함(.KS/.KQ)."""
+    return collect_universe("kr", md)
+
+
+def kr_code_universe(md=None) -> dict:
+    """★[2026-11-22 감사 A4] 국내 수집기(DART·네이버·증권사 리포트·토스)용 — 6자리 코드 → 표시명.
+
+    반환 {held, watch, sold, retired: {코드: 표시명}, suffix: {코드: '.KS'|'.KQ'}, fallback}.
+    접미사는 .KS·.KQ 둘 다 벗긴다(원익IPS·테스 = .KQ). 순서 = portfolio.json 순서(보유 먼저).
+    판 종목(sold)은 **추적 전용** — 수집기는 '보유'로 표기하지 않는다."""
+    u = kr_universe(md)
+    out: dict = {"suffix": {}, "fallback": bool(u.get("fallback"))}
+    for k in ("held", "watch", "sold", "retired"):
+        out[k] = {}
+        for t in u.get(k) or []:
+            code = t[:-3] if t.endswith((".KS", ".KQ")) else t
+            out[k][code] = u["labels"].get(t) or _KNOWN_LABELS.get(t, code)
+            if t.endswith((".KS", ".KQ")):
+                out["suffix"][code] = t[-3:]
+    return out
 
 # 항목별 us-gaap 태그 폴백 체인 — 앞에서부터 시도해 먼저 잡히는 것을 쓴다.
 TAGS: dict[str, list[str]] = {
@@ -871,6 +979,58 @@ def _fixture_instance() -> bytes:
             f'{ctx}{units}{body}</xbrl>').encode()
 
 
+def _universe_checks(check) -> None:
+    """★[2026-11-22 감사 A3] us_universe 검증 — ① 실제 portfolio.json 미국 보유(ETF 제외) = held 정확히
+    ② 심은 픽스처: ETF·국내 제외, 판 종목·퇴역 워치는 track으로만, 중복 없음. 다른 SEC 수집기 selftest도 이걸 부른다."""
+    import types
+    pf = os.path.join(HERE, "..", "portfolio.json")
+    with open(pf, encoding="utf-8") as f:
+        cfg = json.load(f)
+
+    def is_etf(h):
+        return ("desk" in h and h["desk"] is None) or str(h["ticker"]).upper() in _ETF_FALLBACK
+
+    us_h = [h["ticker"].upper() for h in cfg["holdings"]["us"] if h.get("ticker") and not is_etf(h)]
+    u = us_universe()
+    check(not u["fallback"], "유니버스: market_data(portfolio.json)에서 읽었다(폴백 아님)")
+    check(set(us_h) <= set(u["held"]), "유니버스: 현재 미국 보유(ETF 제외)가 전부 held에 있다",
+          f"빠짐 {sorted(set(us_h) - set(u['held']))}")
+    check(set(u["held"]) == set(us_h), "유니버스: held = 정확히 현재 보유(판 종목이 '보유'로 안 섞인다)",
+          f"held {u['held']} vs 보유 {us_h}")
+    kr_h = [h["ticker"].upper() for h in cfg["holdings"]["kr"] if h.get("ticker")]
+    k = kr_universe()
+    check(not k["fallback"] and k["held"] == kr_h, "유니버스(국내): held = 정확히 현재 국내 보유",
+          f"held {k['held']} vs 보유 {kr_h}")
+    kr_w = [w["ticker"].upper() for w in cfg.get("watchlist") or []
+            if str(w.get("ticker", "")).upper().endswith((".KS", ".KQ"))]
+    check(set(kr_w) <= set(k["watch"]), "유니버스(국내): 국내 워치 전부(셀트리온 등) 수집",
+          f"빠짐 {sorted(set(kr_w) - set(k['watch']))}")
+    fake = types.SimpleNamespace(
+        HOLDINGS_US=[("NVDA", "NVDA"), ("VOO", "VOO"), ("SpaceX", "SPCX")],
+        HOLDINGS_KR=[("삼성전자", "005930.KS")],
+        WATCHLIST=[("GEV", "GEV"), ("삼성전기", "009150.KS"), ("MSFT", "MSFT")],
+        RETIRED_WATCH=[("메타", "META"), ("두산E", "034020.KS")],
+        traded_tickers=lambda: ["AAPL", "NVDA", "MSFT", "005380.KS", "SPCX", "VOO", "005930.KS"],
+        desk_map=lambda: {"VOO": None, "NVDA": "semi-ai"})
+    fu = us_universe(fake)
+    check(fu["held"] == ["NVDA", "SPCX"], "픽스처: held = 보유(ETF 제외)", str(fu["held"]))
+    check(us_universe(fake, keep_etf=True)["held"] == ["NVDA", "VOO", "SPCX"], "픽스처: keep_etf면 ETF 보유 유지")
+    check(fu["watch"] == ["GEV", "MSFT"], "픽스처: watch = 미국 워치만(국내 제외)", str(fu["watch"]))
+    check(fu["sold"] == ["AAPL"] and fu["retired"] == ["META"] and fu["track"] == ["AAPL", "META"],
+          "픽스처: 판 종목·퇴역 워치는 track으로만(보유·워치와 중복 없음)", str(fu))
+    fk = kr_universe(fake)
+    check(fk["held"] == ["005930.KS"] and fk["watch"] == ["009150.KS"]
+          and fk["sold"] == ["005380.KS"] and fk["retired"] == ["034020.KS"]
+          and fk["labels"]["005380.KS"] == "현대차",
+          "픽스처(국내): 판 현대차는 sold(추적)로만 · 표시명 보충", str(fk))
+    fc = kr_code_universe(fake)
+    check(fc["held"] == {"005930": "삼성전자"} and fc["watch"] == {"009150": "삼성전기"}
+          and fc["sold"] == {"005380": "현대차"} and fc["suffix"].get("005380") == ".KS",
+          "픽스처(국내 6자리): 접미사 벗김 · 판 종목은 sold로만", str(fc))
+    fq = types.SimpleNamespace(**{**vars(fake), "WATCHLIST": [("원익IPS", "240810.KQ")]})
+    check(kr_code_universe(fq)["watch"] == {"240810": "원익IPS"}, "픽스처(국내 6자리): .KQ 접미사도 벗긴다")
+
+
 def selftest() -> int:
     """4분기 역산이 **맞는 값을 만들고, 만들면 안 될 때 안 만드는지** 본다(오프라인).
 
@@ -1015,6 +1175,9 @@ def selftest() -> int:
     check(abs(dq.get("2026-08-31", 0) - 125.33e9) < 1e6,
           "ORCL형 — 분기 차입금 = 장기 노트 + 단기 노트", str(dq))
 
+    # ⑪ ★[2026-11-22 감사 A3] 유니버스 = portfolio.json 정본 — 현재 보유를 다 덮고, 판 종목은 track으로만
+    _universe_checks(check)
+
     print("-" * 78)
     print("✅ 통과 — 역산이 맞고, 만들면 안 될 때 안 만든다" if ok else "❌ 실패")
     return 0 if ok else 1
@@ -1030,7 +1193,7 @@ def _fmt(v, unit=1e6):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="SEC EDGAR 재무제표 3표 수집")
-    ap.add_argument("--tickers", help="쉼표·공백 구분 (기본: 미국 보유 전 종목)")
+    ap.add_argument("--tickers", help="쉼표·공백 구분 (기본: portfolio.json 미국 보유+워치 · ETF 제외)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--save", action="store_true", help="data/financials/ 에 캐시")
     ap.add_argument("--quarters", type=int, default=8)
@@ -1041,7 +1204,11 @@ def main() -> int:
     if a.selftest:
         return selftest()
 
-    tickers =[t.strip().upper() for t in cli_common.split_tickers(a.tickers)] if a.tickers else US_HOLDINGS
+    if a.tickers:
+        tickers = [t.strip().upper() for t in cli_common.split_tickers(a.tickers)]
+    else:   # ★[2026-11-22 감사 A3] 기본 = portfolio.json 미국 보유 + 워치(ETF 제외)
+        _u = us_universe()
+        tickers = _u["held"] + _u["watch"]
     cmap = cik_map()
     out = []
     for i, t in enumerate(tickers):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """dart_facts.py — 국내 보유종목 재무제표 3표 (DART OpenAPI, 1차 출처·stdlib)
 
-정훈 지시(2026-07-29). 국내 5종목의 **1차 출처** — 금융감독원 전자공시(DART)에 회사가 직접
+정훈 지시(2026-07-29). 국내 보유종목의 **1차 출처** — 금융감독원 전자공시(DART)에 회사가 직접
 신고한 재무제표다. Yahoo(yahoo_facts.py)가 무키 백본으로 이미 3표를 채우지만 Yahoo는 2차
 가공이고 **최대 4~5기**만 준다. DART는 1차 신고 원문 + 장기 시계열을 준다.
 
@@ -24,7 +24,8 @@
    음수로 나온다. [7/29 검증] 삼성 2025 4개 분기 전부 Yahoo와 일치 확인.
 
 사용:
-  DART_API_KEY=xxx python3 dart_facts.py                  # 국내 보유 5
+  DART_API_KEY=xxx python3 dart_facts.py                  # 국내 보유(portfolio.json)
+  python3 dart_facts.py --selftest                        # 오프라인 — 유니버스 = 현재 보유 [11/22 감사 A4]
   DART_API_KEY=xxx python3 dart_facts.py --code 005930
   DART_API_KEY=xxx python3 dart_facts.py --years 2023,2024,2025 --json
 """
@@ -49,13 +50,37 @@ CORP_CACHE = os.path.join(CACHE_DIR, "_dart_corp.json")
 BASE = "https://opendart.fss.or.kr/api"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
 
-# 국내 보유 5 — Yahoo 티커와 상호 변환
-KR = {"005930": "삼성전자", "066570": "LG전자", "454910": "두산로보틱스",
-      "005380": "현대차", "035420": "NAVER"}
-# 보유 국내 5종목은 **전부 코스피(.KS)** — 두산로보틱스(454910)도 2023년 코스피 상장이다.
+# ★[2026-11-22 감사 A4] 舊 KR은 손으로 박은 '국내 보유 5'(두산로보·현대차·NAVER = 11/20 정리)였고, 접미사도
+#   "KR에 있으면 .KS"로 추측했다. ⇒ 유니버스·접미사 = portfolio.json 정본(edgar_facts.kr_code_universe —
+#   market_data 미러 · 접미사는 정본에서만, 7/30 원칙). KR = 기본 조회 대상 = **현재 국내 보유**.
+#   NAMES = 표시명(보유·워치·판 종목·퇴역 워치) · SUFFIX = 정본 접미사. 폴백이면 stderr 경고.
 # [7/30 실측] 454910.KS=Doosan Robotics(KSE) / 454910.KQ=코스닥의 다른 종목(83,900원).
 # 여기 "두산로보틱스만 코스닥" 오기가 financials/yahoo_facts로 번져 재무제표에 남의 회사가 들어갔다.
-YAHOO_SUFFIX = {}   # 예외 없음 — 접미사가 다르면 다른 회사다
+_KR_FALLBACK = {"005930": "삼성전자", "066570": "LG전자"}   # 11/24 보유 기준 — 폴백 전용
+
+
+def kr_universe() -> dict:
+    """국내 유니버스 {held, watch, sold, retired: {6자리: 표시명}, suffix: {6자리: 접미사}, fallback}."""
+    try:
+        import edgar_facts as _E
+        return _E.kr_code_universe()
+    except Exception as e:      # noqa: BLE001
+        print(f"⚠️ [dart_facts] 유니버스 로드 실패 → 폴백(낡았을 수 있다): {e}", file=sys.stderr)
+        return {"held": dict(_KR_FALLBACK), "watch": {}, "sold": {}, "retired": {},
+                "suffix": {c: ".KS" for c in _KR_FALLBACK}, "fallback": True}
+
+
+def build_universe(u: dict) -> tuple[dict, dict, dict]:
+    """(KR = 보유, NAMES = 보유·워치·판 종목·퇴역 워치 표시명, SUFFIX)."""
+    names: dict = {}
+    for k in ("held", "watch", "sold", "retired"):
+        for c, n in (u.get(k) or {}).items():
+            names.setdefault(c, n)
+    return dict(u.get("held") or {}), names, dict(u.get("suffix") or {})
+
+
+KR, NAMES, SUFFIX = build_universe(kr_universe())
+YAHOO_SUFFIX = {}   # 수동 예외 — 비어 있다(접미사가 다르면 다른 회사다 · 정본 SUFFIX가 먼저)
 
 # 보고서 코드 → (분기순번, 누적개월)
 REPORTS = [("11013", 1, 3), ("11012", 2, 6), ("11014", 3, 9), ("11011", 4, 12)]
@@ -285,7 +310,7 @@ def fetch(ticker: str, years: list[int] | None = None) -> dict:
     # ⚠️ DART는 KOSPI/KOSDAQ 구분을 안 준다 → 접미사를 추측하면 남의 회사가 된다(7/30 사고).
     #    호출자가 준 접미사를 그대로 보존하고, 없으면 보유 유니버스에서만 채운다.
     given_sfx = ("." + ticker.split(".", 1)[1]) if "." in str(ticker) else None
-    sfx = given_sfx or YAHOO_SUFFIX.get(code) or (".KS" if code in KR else "")
+    sfx = given_sfx or YAHOO_SUFFIX.get(code) or SUFFIX.get(code) or ""
 
     this_year = dt.date.today().year
     years = years or list(range(this_year - 3, this_year + 1))
@@ -336,7 +361,7 @@ def fetch(ticker: str, years: list[int] | None = None) -> dict:
 
     return {
         "ticker": code + sfx,
-        "name": KR.get(code) or dart_name or code,
+        "name": NAMES.get(code) or dart_name or code,
         "region": "KR",
         "currency": "KRW",
         "source": "DART OpenAPI fnlttSinglAcntAll (1차 출처)",
@@ -361,12 +386,41 @@ def _row(end: str, period: str, vals: dict) -> dict:
     return r
 
 
+def _selftest() -> int:
+    """★[2026-11-22 감사 A4] 오프라인 — ① 실제 portfolio.json: KR(기본 대상) = 정확히 현재 국내 보유,
+    접미사 = 정본 ② 심은 위반: 판 종목(현대차)·.KQ 워치가 들어온 유니버스에서 KR엔 보유만, 표시명·접미사는 정본대로."""
+    ok = True
+
+    def check(cond, msg, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"  {'✅' if cond else '❌'} {msg}" + ("" if cond or not detail else f" — {detail}"))
+
+    print("dart_facts --selftest")
+    with open(os.path.join(HERE, "..", "portfolio.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    kr_h = {h["ticker"][:-3]: h["ticker"][-3:] for h in cfg["holdings"]["kr"]}
+    check(list(KR) == list(kr_h), "KR(기본 대상) = 정확히 현재 국내 보유", f"{list(KR)} vs {list(kr_h)}")
+    check(all(SUFFIX.get(c) == s for c, s in kr_h.items()), "보유 접미사 = portfolio.json 정본", str(SUFFIX))
+    kr, names, sfx = build_universe({"held": {"005930": "삼성전자"}, "watch": {"240810": "원익IPS"},
+                                     "sold": {"005380": "현대차"}, "retired": {},
+                                     "suffix": {"005930": ".KS", "240810": ".KQ", "005380": ".KS"}})
+    check(kr == {"005930": "삼성전자"} and names.get("005380") == "현대차" and sfx.get("240810") == ".KQ",
+          "픽스처: 판 종목은 기본 대상 밖(표시명만) · .KQ 접미사 보존", f"{kr} / {names} / {sfx}")
+    print("✅ 통과" if ok else "❌ 실패")
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="DART 국내 재무제표 3표 (1차 출처)")
     ap.add_argument("--code", "--tickers", help="6자리 종목코드 또는 야후 티커")
     ap.add_argument("--years", help="쉼표·공백 구분 사업연도 (기본: 최근 4개년)")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 자가검증 — 기본 대상 = 현재 국내 보유 · 접미사 = 정본 [11/22 감사 A4]")
     a = ap.parse_args()
+    if a.selftest:
+        return _selftest()
 
     if not _key():
         print("❌ DART_API_KEY 없음 — 환경변수로 지정하세요(파일 저장 금지).")

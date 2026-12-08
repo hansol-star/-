@@ -32,6 +32,7 @@ WebSearch로 기사에 인용된 목표가 숫자만 주웠다 — 기사는 리
   python3 broker_reports.py --days 7 --fetch            # 본문까지 다운로드·추출·누적
   python3 broker_reports.py --targets                   # 종목별 목표가 컨센 레인지
   python3 broker_reports.py --show 651278               # 저장된 본문 보기
+  python3 broker_reports.py --selftest                  # 오프라인 — 유니버스·'●보유' 판정 [11/22 감사 A4]
 """
 from __future__ import annotations
 
@@ -59,12 +60,32 @@ HOST = "https://consensus.hankyung.com"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 
-# 보유 국내 5 + 국내 워치(반도체·전력 테마) — 6자리 코드로 필터
-HOLDINGS = {"005930": "삼성전자", "066570": "LG전자", "454910": "두산로보틱스",
-            "005380": "현대차", "035420": "NAVER"}
-WATCH = {"000660": "SK하이닉스", "009150": "삼성전기", "034020": "두산에너빌리티",
-         "096770": "SK이노베이션", "012450": "한화에어로스페이스", "042660": "한화오션",
-         "033780": "KT&G"}   # [9/29 워치 개편 d218] 삼성바이오 제외
+# ★[2026-11-22 감사 A4] 舊 HOLDINGS/WATCH는 손으로 박은 '보유 5 + 워치 7'이었다 — 11/20 정리한 두산로보·현대차·
+#   NAVER를 `held = c in HOLDINGS`로 '●보유' 표기했고, d276에 뺀 두산E·SK이노·한화에어로·한화오션이 남고
+#   셀트리온은 없었다. ⇒ 유니버스 = portfolio.json 정본(edgar_facts.kr_code_universe — market_data 미러):
+#   HOLDINGS = 현재 국내 보유('●') · WATCH = 국내 워치 + 판 종목(체결 이력 추적 — '○'). 6자리 코드로 필터.
+#   폴백(임포트 실패)은 stderr 경고를 남긴다(조용한 폴백 금지).
+_HOLD_FALLBACK = {"005930": "삼성전자", "066570": "LG전자"}   # 11/24 보유 기준 — 폴백 전용
+
+
+def kr_universe() -> dict:
+    """국내 유니버스 {held, watch, sold, retired: {6자리: 표시명}, fallback}."""
+    try:
+        import edgar_facts as _E
+        return _E.kr_code_universe()
+    except Exception as e:      # noqa: BLE001
+        print(f"⚠️ [broker_reports] 유니버스 로드 실패 → 폴백(낡았을 수 있다): {e}", file=sys.stderr)
+        return {"held": dict(_HOLD_FALLBACK), "watch": {}, "sold": {}, "retired": {}, "fallback": True}
+
+
+def build_universe(u: dict) -> tuple[dict, dict]:
+    """(HOLDINGS, WATCH) — WATCH = 워치 + 판 종목(추적). 퇴역 워치(가격 채점 꼬리)는 리포트를 안 모은다."""
+    hold = dict(u.get("held") or {})
+    watch = {c: n for c, n in {**(u.get("watch") or {}), **(u.get("sold") or {})}.items() if c not in hold}
+    return hold, watch
+
+
+HOLDINGS, WATCH = build_universe(kr_universe())
 TRACKED = {**HOLDINGS, **WATCH}
 
 
@@ -306,6 +327,33 @@ def consensus_gap() -> list[dict]:
     return rows
 
 
+def _selftest() -> int:
+    """★[2026-11-22 감사 A4] 오프라인 — ① 실제 portfolio.json: HOLDINGS('●') = 정확히 현재 국내 보유 · 국내 워치 전부
+    추적 ② 심은 위반: 판 종목(현대차)이 들어온 유니버스에서도 '●보유'가 아니라 WATCH(○)로만 간다."""
+    ok = True
+
+    def check(cond, msg, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"  {'✅' if cond else '❌'} {msg}" + ("" if cond or not detail else f" — {detail}"))
+
+    print("broker_reports --selftest")
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "portfolio.json"),
+              encoding="utf-8") as f:
+        cfg = json.load(f)
+    kr_h = [h["ticker"][:-3] for h in cfg["holdings"]["kr"]]
+    kr_w = [w["ticker"][:-3] for w in cfg.get("watchlist") or []
+            if str(w.get("ticker", "")).endswith((".KS", ".KQ"))]
+    check(list(HOLDINGS) == kr_h, "HOLDINGS('●보유') = 정확히 현재 국내 보유", f"{list(HOLDINGS)} vs {kr_h}")
+    check(set(kr_w) <= set(TRACKED), "국내 워치 전부(셀트리온 등) 추적", f"빠짐 {sorted(set(kr_w) - set(TRACKED))}")
+    h, w = build_universe({"held": {"005930": "삼성전자"}, "watch": {"068270": "셀트리온"},
+                           "sold": {"005380": "현대차"}, "retired": {"034020": "두산E"}})
+    check("005380" not in h and w.get("005380") == "현대차" and "034020" not in w,
+          "픽스처: 판 종목은 ○(추적)로만 · 퇴역 워치 제외", f"{h} / {w}")
+    print("✅ 통과" if ok else "❌ 실패")
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="증권사 리포트 수집·본문추출·누적")
     ap.add_argument("--days", type=int, default=7)
@@ -318,7 +366,11 @@ def main() -> int:
     ap.add_argument("--show", help="저장된 본문 출력 (report_idx)")
     ap.add_argument("--limit", type=int, default=12, help="--fetch 시 최대 건수")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 자가검증 — '●보유' = 현재 국내 보유 · 판 종목은 추적(○)으로만 [11/22 감사 A4]")
     a = ap.parse_args()
+    if a.selftest:
+        return _selftest()
 
     if a.show:
         p = os.path.join(TEXT_DIR, f"{a.show}.txt")

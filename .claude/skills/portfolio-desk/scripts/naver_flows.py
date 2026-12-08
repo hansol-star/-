@@ -17,7 +17,8 @@
 조회 전용·stdlib. 값은 참고(네이버 표기), 확정 대사는 KRX 발표와 교차 권장.
 
 사용:
-  python3 naver_flows.py                      # 코스피·코스닥 당일 + 보유 국내5 종목별 최근
+  python3 naver_flows.py                      # 코스피·코스닥 당일 + 국내 보유(portfolio.json) 종목별 최근
+  python3 naver_flows.py --selftest           # 오프라인 — 유니버스 = 현재 보유 [11/22 감사 A4]
   python3 naver_flows.py --market             # 코스피·코스닥 당일 순매수(억원)만
   python3 naver_flows.py --stock 000660 --pages 4   # SK하이닉스 외인/기관 이력(240일)
   python3 naver_flows.py --stock 080520 --pages 5 --summary   # 임의 종목 구간 누적 요약
@@ -44,13 +45,38 @@ FLOW_DIR = os.path.join(_DATA, "history", "flows")          # 종목별 수급 �
 MARKET_JSONL = os.path.join(_DATA, "history", "market_flows.jsonl")  # 시장 억원 누적
 FLOWS_JSON = os.path.join(_DATA, "app", "flows.json")       # 기존 확정 시드
 
-# 보유 국내 5 (라벨·6자리코드) — market_data/portfolio.json 정본과 동일
-KR_HOLDINGS = [
-    ("삼성전자", "005930"), ("LG전자", "066570"), ("두산로보틱스", "454910"),
-    ("현대차", "005380"), ("NAVER", "035420"),
-]
+# ★[2026-11-22 감사 A4] 舊 KR_HOLDINGS는 "portfolio.json 정본과 동일"이라는 주석 아래 손으로 박은 '보유 5'였다 —
+#   11/20 정리한 두산로보·현대차·NAVER가 '보유 국내'로 매일 출력됐다(정본과 달랐다). ⇒ 유니버스 = portfolio.json
+#   정본(edgar_facts.kr_code_universe — market_data 미러):
+#     KR_HOLDINGS = 현재 국내 보유(라벨·6자리) · WATCH = SK하이닉스(하닉 매도중단 게이트 — 舊 그대로)
+#     TRACK = 국내 워치 + 판 종목(체결 이력 추적) — `--backfill` 롤링 캐시만 받는다(10/3 교훈: 명단에서 빠진
+#             종목 캐시가 조용히 얼어붙지 않게). 기본 출력(보유 판독)엔 넣지 않는다.
+#   폴백(임포트 실패)은 stderr 경고를 남긴다(조용한 폴백 금지).
+_HOLD_FALLBACK = [("삼성전자", "005930"), ("LG전자", "066570")]   # 11/24 보유 기준 — 폴백 전용
 # 수급 트리거 감시(하닉 매도중단 게이트 — CLAUDE.md foreign_hynix)
 WATCH = [("SK하이닉스", "000660")]
+
+
+def build_universe(u: dict | None) -> tuple[list, list]:
+    """(KR_HOLDINGS, TRACK) — u = edgar_facts.kr_code_universe() 모양. None이면 폴백."""
+    if not u:
+        return list(_HOLD_FALLBACK), []
+    hold = [(n, c) for c, n in (u.get("held") or {}).items()]
+    skip = {c for _, c in hold} | {c for _, c in WATCH}
+    track = [(n, c) for k in ("watch", "sold") for c, n in (u.get(k) or {}).items() if c not in skip]
+    return hold, list(dict.fromkeys(track))
+
+
+def _load_universe() -> dict | None:
+    try:
+        import edgar_facts as _E
+        return _E.kr_code_universe()
+    except Exception as e:      # noqa: BLE001
+        print(f"⚠️ [naver_flows] 유니버스 로드 실패 → 폴백(낡았을 수 있다): {e}", file=sys.stderr)
+        return None
+
+
+KR_HOLDINGS, TRACK = build_universe(_load_universe())
 
 
 def _get(url: str, tries: int = 4):
@@ -279,6 +305,34 @@ def render_summary(code: str, rows: list[dict]) -> None:
               f"저평가 해소 주체가 없다는 뜻(측정치일 뿐, 매매 신호 아님).")
 
 
+def _selftest() -> int:
+    """★[2026-11-22 감사 A4] 오프라인 — ① 실제 portfolio.json: KR_HOLDINGS = 정확히 현재 국내 보유 · 국내 워치는
+    추적 캐시(TRACK)에 ② 심은 위반: 판 종목(현대차)이 들어온 유니버스에서도 보유가 아니라 TRACK으로만 간다."""
+    ok = True
+
+    def check(cond, msg, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"  {'✅' if cond else '❌'} {msg}" + ("" if cond or not detail else f" — {detail}"))
+
+    print("naver_flows --selftest")
+    with open(os.path.join(_HERE, "..", "portfolio.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    kr_h = [h["ticker"][:-3] for h in cfg["holdings"]["kr"]]
+    kr_w = [w["ticker"][:-3] for w in cfg.get("watchlist") or []
+            if str(w.get("ticker", "")).endswith((".KS", ".KQ"))]
+    check([c for _, c in KR_HOLDINGS] == kr_h, "KR_HOLDINGS = 정확히 현재 국내 보유", f"{KR_HOLDINGS} vs {kr_h}")
+    have = {c for _, c in KR_HOLDINGS + WATCH + TRACK}
+    check(set(kr_w) <= have, "국내 워치 전부 --backfill 대상", f"빠짐 {sorted(set(kr_w) - have)}")
+    h, t = build_universe({"held": {"005930": "삼성전자"}, "watch": {"000660": "SK하이닉스", "068270": "셀트리온"},
+                           "sold": {"005380": "현대차"}, "retired": {"034020": "두산E"}})
+    check(h == [("삼성전자", "005930")] and t == [("셀트리온", "068270"), ("현대차", "005380")],
+          "픽스처: 판 종목은 TRACK으로만 · 하닉(WATCH)·퇴역 워치 중복 없음", f"{h} / {t}")
+    check(build_universe(None)[0] == _HOLD_FALLBACK, "유니버스 로드 실패 → 폴백(경고는 _load_universe가 남긴다)")
+    print("✅ 통과" if ok else "❌ 실패")
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="외인·기관·개인 수급 수집 (네이버 무키·조회전용)")
     ap.add_argument("--market", action="store_true", help="코스피·코스닥 당일 순매수(억원)만")
@@ -291,11 +345,15 @@ def main() -> int:
     ap.add_argument("--backfill", action="store_true",
                     help="종목별 롤링60일 캐시 + 시장 억원 누적(매일 실행 → 60일 너머 축적)")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 자가검증 — 보유 = 현재 국내 보유 · 판 종목은 추적 캐시로만 [11/22 감사 A4]")
     args = ap.parse_args()
+    if args.selftest:
+        return _selftest()
 
     if args.backfill:
         print("■ 수급 누적 캐시 (롤링 60일 창을 디스크에 병합 — 시간이 갈수록 60일 너머 축적)")
-        for label, code in KR_HOLDINGS + WATCH:
+        for label, code in KR_HOLDINGS + WATCH + TRACK:   # ★[11/22 감사 A4] 워치·판 종목 캐시도 잇는다
             tot, add = cache_stock(code, label)
             print(f"  {label:<12}{code}  총 {tot}일 (+{add})")
             time.sleep(0.6)

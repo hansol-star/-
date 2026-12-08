@@ -32,6 +32,7 @@
   news_archive.py --collect --query "삼성전자 HBM" "코스피 외국인"
   news_archive.py --status                  # 누적 현황
   news_archive.py --search 반도체 --days 7   # 아카이브에서 되짚기
+  news_archive.py --selftest                # 오프라인 — 유니버스가 현재 보유를 덮는지 [11/22 감사 A3]
 """
 from __future__ import annotations
 
@@ -51,11 +52,39 @@ NEWS = os.path.join(ROOT, "data", "news")
 # 매일 도는 기본 질의 — 보유·워치 축 + 매크로 축.
 # ⚠️ 늘리기 전에 생각할 것: 질의 하나가 곧 매일 N건의 누적이다.
 #    "많이 모으기"가 목적이 아니라 **나중에 되짚을 수 있는 것**이 목적이다.
-DEFAULT_QUERIES = [
-    "코스피 외국인 수급", "삼성전자", "SK하이닉스 HBM", "현대차",
-    "LG전자", "NAVER 네이버", "두산로보틱스",
-    "반도체 수출", "원달러 환율", "한국은행 금리", "국제유가",
-]
+# ★[2026-11-22 감사 A3] 舊 DEFAULT_QUERIES는 '보유 5'(두산로보·현대차·NAVER = 11/20 정리)를 손으로 박았고
+#   워치(삼성전기·KT&G·셀트리온)는 없었다. ⇒ 종목 질의는 portfolio.json 정본(edgar_facts.kr_universe)의
+#   보유 + 워치 + 판 종목(추적 — traded_tickers)에서 만든다. 퇴역 워치(track_until 꼬리)는 **가격 채점용**이라
+#   뉴스는 모으지 않는다(market_data.RETIRED_WATCH 설계 그대로 · 질의 하나 = 매일 N건 누적).
+MACRO_QUERIES = ["코스피 외국인 수급", "반도체 수출", "원달러 환율", "한국은행 금리", "국제유가"]
+QUERY_ALIAS = {"SK하이닉스": "SK하이닉스 HBM", "NAVER": "NAVER 네이버"}   # 동음이의·축 보강(舊 질의 유지)
+FALLBACK_NAMES = ["삼성전자", "LG전자", "SK하이닉스"]
+
+
+def _universe(region: str) -> dict | None:
+    try:
+        import edgar_facts as _E
+        return _E.collect_universe(region, keep_etf=(region == "us"))
+    except Exception as e:                                         # noqa: BLE001
+        print(f"  ⚠️ 유니버스 로드 실패({region}) → 폴백 목록(낡았을 수 있다): {type(e).__name__} {e}",
+              file=sys.stderr)
+        return None
+
+
+def default_queries() -> list[str]:
+    """매크로 질의 + 국내 보유·워치·판 종목 표시명(별칭 적용). 순서 보존·중복 없음."""
+    u = _universe("kr")
+    names = ([u["labels"][t] for t in u["held"] + u["watch"] + u["sold"]] if u else FALLBACK_NAMES)
+    out = MACRO_QUERIES[:1] + [QUERY_ALIAS.get(n, n) for n in names] + MACRO_QUERIES[1:]
+    return list(dict.fromkeys(out))
+
+
+def us_tickers() -> list[str]:
+    """해외 기사 대상 = 미국 보유(ETF 포함 — 舊 VOO 유지) + 워치 + 판 종목(추적). 퇴역 워치 제외."""
+    u = _universe("us")
+    if not u:
+        return list(US_TICKERS_FALLBACK)
+    return list(dict.fromkeys(u["held"] + u["watch"] + u["sold"]))
 
 
 def _kst():
@@ -120,10 +149,11 @@ def fetch(query: str, display: int = 20) -> list[dict]:
     return arts
 
 
-# 해외 기사 — 보유 미국 9종목 + 워치. Yahoo Finance RSS(무키·종목별).
+# 해외 기사 — 미국 보유 + 워치 + 판 종목(추적). Yahoo Finance RSS(무키·종목별). 대상 = us_tickers().
 # ⚠️ 국내(네이버)와 **같은 파일에 섞어 저장**하되 source로 구분한다.
 #    분리 저장하면 "그날 무슨 일이 있었나"를 두 군데서 봐야 한다 — 시점 대조가 목적이므로 한 곳에 둔다.
-US_TICKERS = ["NVDA", "MSFT", "GOOGL", "AAPL", "META", "AVGO", "MU", "ORCL", "VOO"]
+# ★[2026-11-22 감사 A3] 舊 US_TICKERS(9종 하드코딩 · SPCX 없음 · AAPL·META 매도)는 폴백으로만 남긴다.
+US_TICKERS_FALLBACK = ["NVDA", "GOOGL", "ORCL", "MU", "AVGO", "SPCX", "VOO"]
 YF_RSS = "https://feeds.finance.yahoo.com/rss/2.0/headline?s={t}&region=US&lang=en-US"
 
 
@@ -179,7 +209,7 @@ def collect(queries: list[str], display: int = 20, quiet: bool = False,
         if not quiet:
             print(f"  🇰🇷 {q:<18} {len(got):>3}건")
     if intl:
-        for t in US_TICKERS:
+        for t in us_tickers():
             got = fetch_intl(t)
             for a in got:
                 ex = by_link.get(a["link"])
@@ -237,6 +267,35 @@ def search(term: str, days: int = 14, limit: int = 20) -> int:
     return 0
 
 
+def _selftest() -> int:
+    """★[2026-11-22 감사 A3] 오프라인(네트워크 없음) — 기본 질의·해외 대상이 portfolio.json 현재 보유를 다 덮고,
+    판 종목은 '추적'으로만 들어가며, 舊 하드코딩(두산로보·현대차·NAVER를 '보유'로)이 정본이 아닌지."""
+    ok = True
+
+    def check(cond, msg, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"  {'✅' if cond else '❌'} {msg}" + ("" if cond or not detail else f" — {detail}"))
+
+    print("news_archive --selftest")
+    with open(os.path.join(HERE, "..", "portfolio.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    us_h = [h["ticker"].upper() for h in cfg["holdings"]["us"]]
+    kr_h = [QUERY_ALIAS.get(h["label"], h["label"]) for h in cfg["holdings"]["kr"]]
+    kr_w = [QUERY_ALIAS.get(w["label"], w["label"]) for w in cfg.get("watchlist") or []
+            if str(w.get("ticker", "")).upper().endswith((".KS", ".KQ"))]
+    ut, dq = us_tickers(), default_queries()
+    check(set(us_h) <= set(ut), "해외 대상이 미국 보유 전부(SPCX·VOO 포함)를 덮는다", f"빠짐 {sorted(set(us_h) - set(ut))}")
+    check(set(kr_h + kr_w) <= set(dq), "국내 질의가 보유·워치 전부를 덮는다", f"빠짐 {sorted(set(kr_h + kr_w) - set(dq))}")
+    check(set(MACRO_QUERIES) <= set(dq) and dq[0] == MACRO_QUERIES[0] and len(dq) == len(set(dq)),
+          "매크로 질의 유지 · 중복 없음", str(dq))
+    u = _universe("us")
+    check(bool(u) and not (set(u["sold"]) & set(us_h)),
+          "판 종목(sold)은 보유와 겹치지 않는다(추적 전용)", str(u and u["sold"]))
+    print("✅ 통과" if ok else "❌ 실패")
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="뉴스 기사 영구 누적 (조회 전용·저작권상 본문 미저장)")
     ap.add_argument("--collect", action="store_true", help="수집·누적")
@@ -247,13 +306,17 @@ def main() -> int:
     ap.add_argument("--days", type=int, default=14, help="--search 기간")
     ap.add_argument("--no-intl", action="store_true", help="해외(Yahoo RSS) 생략")
     ap.add_argument("-q", "--quiet", action="store_true")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 자가검증 — 기본 질의·해외 대상이 현재 보유를 다 덮는지 [11/22 감사 A3]")
     a = ap.parse_args()
+    if a.selftest:
+        return _selftest()
     if a.status:
         return status()
     if a.search:
         return search(a.search, a.days)
     if a.collect:
-        return collect(a.query or DEFAULT_QUERIES, a.display, a.quiet, not a.no_intl)
+        return collect(a.query or default_queries(), a.display, a.quiet, not a.no_intl)
     ap.error("--collect · --status · --search 중 하나가 필요하다")
 
 

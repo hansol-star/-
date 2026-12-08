@@ -27,10 +27,11 @@ CXMT·관세·리스크팩터 문구 변화 — 전부 산문이라 XBRL엔 없�
   · FTS 범위 = **2001년 이후**. 그 전 문서는 안 잡힌다.
 
 ■ 사용
-  edgar_search.py --q "HBM4"                     # 보유 미국주 전체에서 문구 검색
+  edgar_search.py --q "HBM4"                     # 미국 보유+워치+추적 전체에서 문구 검색
   edgar_search.py --q "supply agreement" --tickers MU,NVDA --forms 8-K
   edgar_search.py --q "tariff" --since 2026-01-01 --limit 20
-  edgar_search.py --events                       # 보유 미국주 최근 8-K 이벤트 스트림
+  edgar_search.py --events                       # 미국 보유+워치+추적 최근 8-K 이벤트 스트림
+  edgar_search.py --selftest                     # 오프라인 — 유니버스·CIK 해석 [11/22 감사 A3]
   edgar_search.py --events --tickers MU --days 180
   edgar_search.py --json                         # 기계 소비용
 
@@ -71,8 +72,13 @@ FTS_URL = "https://efts.sec.gov/LATEST/search-index"
 SUB_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
 DOC_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{doc}"
 
-# 보유 미국주 CIK (VOO=ETF 제외 — 운용사 공시라 종목 이벤트가 아님)
-HOLDINGS_US = {
+# ★[2026-11-22 감사 A3] 舊엔 이 9종목 dict가 **유니버스 자체**였다 — AAPL·MSFT·ANET·META(매도)는
+#   '보유 8-K'로 매일 수집되고, 실보유 SPCX는 --tickers로 줘도 'CIK 미등록'으로 버려졌다
+#   (edgar_events.json 11/20 = SPCX 없음). ⇒ 유니버스는 market_data(portfolio.json 정본)에서 받고,
+#   CIK는 data/financials/_cik_map.json(SEC company_tickers 캐시 — edgar_facts.cik_map이 만든다)에서
+#   해석한다. 아래 dict는 **CIK 오프라인 폴백**일 뿐 유니버스가 아니다.
+#   CIK를 못 찾은 티커는 조용히 빼지 않고 결과에 error로 남긴다('조회 0건'을 '이벤트 없음'으로 읽지 않게).
+CIK_FALLBACK = {
     "NVDA": "0001045810",
     "MU": "0000723125",
     "AAPL": "0000320193",
@@ -82,7 +88,45 @@ HOLDINGS_US = {
     "GOOGL": "0001652044",
     "META": "0001326801",
     "ORCL": "0001341439",
+    "SPCX": "0001181412",   # ★[2026-12-01 리뷰] 실보유 — _cik_map.json 값과 대조
 }
+# ★[2026-12-01 리뷰 A3] 폴백 유니버스는 CIK 사전과 따로 둔다 — 舊 폴백은 `list(CIK_FALLBACK)`을 held로 써서
+#   edgar_facts 임포트가 실패한 날 판 AAPL·MSFT·ANET·META를 '보유'로 되살리고 SPCX를 뺐다(감사 A3 결함의 재발).
+US_HELD_FALLBACK = ["NVDA", "GOOGL", "ORCL", "MU", "AVGO", "SPCX", "AAPL"]   # 12/6 보유 기준(ETF 제외) — 폴백 전용
+HOLDINGS_US = CIK_FALLBACK   # 舊 이름 호환(외부 참조 0건 · 11/22 grep) — 유니버스로 쓰지 말 것
+CIK_CACHE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         "..", "..", "..", "..", "data", "financials", "_cik_map.json"))
+
+
+def universe(md=None) -> dict:
+    """★[2026-11-22 감사 A3] 미국 수집 유니버스 = {held, watch, track, fallback} — 정본 = edgar_facts.us_universe
+    (portfolio.json 보유·워치 + 퇴역 워치·체결 이력 추적 · ETF 제외). 판 종목은 track으로만 남는다.
+    edgar_facts를 못 읽으면 US_HELD_FALLBACK을 held로 쓰고 stderr에 경고(조용한 폴백 금지)."""
+    try:
+        from edgar_facts import us_universe
+    except Exception as e:        # noqa: BLE001
+        print(f"⚠️ [edgar_search] edgar_facts.us_universe 임포트 실패 → 하드코딩 폴백(낡았을 수 있다): {e}",
+              file=sys.stderr)
+        return {"held": list(US_HELD_FALLBACK), "watch": [], "track": [], "fallback": True}
+    return us_universe(md)
+
+
+def resolve_ciks(tickers, cache_path: str | None = None) -> tuple[dict, list]:
+    """티커 → 10자리 CIK. 캐시(_cik_map.json) 우선 · 폴백 dict 보조. (해석된 dict, 못 찾은 목록)."""
+    cmap = {}
+    try:
+        with open(cache_path or CIK_CACHE, encoding="utf-8") as f:
+            cmap = {str(k).upper(): str(v).zfill(10) for k, v in json.load(f).items()}
+    except (OSError, ValueError, AttributeError):
+        pass
+    got, miss = {}, []
+    for t in tickers:
+        c = cmap.get(t) or cmap.get(t.replace("-", ".")) or CIK_FALLBACK.get(t)
+        if c:
+            got[t] = c
+        else:
+            miss.append(t)
+    return got, miss
 
 # 8-K item 코드 → 뜻 + 중대성. dart_disclosure.py의 3단 분류와 같은 문법을 쓴다.
 #   critical = 실적·중대계약·인수·상장폐지 등 논지를 바꿀 수 있는 것
@@ -282,6 +326,57 @@ def print_events(results, days):
         print("   기간 내 중대 8-K 없음. ※'없음'도 결론 — 사건 부재의 근거.")
 
 
+def _pf_us() -> list:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "portfolio.json"),
+              encoding="utf-8") as f:
+        return json.load(f)["holdings"]["us"]
+
+
+def _selftest() -> int:
+    """★[2026-11-22 감사 A3] 오프라인 — ① 실제 portfolio.json 보유(미국·ETF 제외)를 유니버스가 다 덮고
+    '보유'로 분류된 건 정확히 그 집합 ② 심은 픽스처: 판 종목은 track으로만·ETF·국내 제외 ③ CIK 캐시 해석."""
+    import tempfile
+    import edgar_facts
+    ok = True
+
+    def check(cond, msg, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"  {'✅' if cond else '❌'} {msg}" + ("" if cond or not detail else f" — {detail}"))
+
+    print("edgar_search --selftest")
+    edgar_facts._universe_checks(check)           # 유니버스 = 정본(보유 전부·판 종목은 track으로만)
+    u = universe()
+    spcx_held = any(h.get("ticker") == "SPCX" for h in _pf_us())
+    check((not spcx_held) or "SPCX" in u["held"], "SPCX(실보유)가 8-K 수집 대상")
+    _, miss = resolve_ciks(u["held"])
+    check(not miss, "현재 보유 전부 CIK 해석됨(_cik_map.json)", str(miss))
+
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, "cik.json")
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump({"SPCX": "0001181412", "BRK-B": "0001067983"}, f)
+        got, miss = resolve_ciks(["SPCX", "BRK-B", "NVDA", "ZZZZ"], p)
+        check(got.get("SPCX") == "0001181412" and got.get("NVDA") == CIK_FALLBACK["NVDA"]
+              and "BRK-B" in got, "CIK = 캐시 우선 · 폴백 dict 보조", str(got))
+        check(miss == ["ZZZZ"], "못 찾은 티커는 miss로 남는다(조용히 버리지 않음)", str(miss))
+
+    # ★[2026-12-01 리뷰 A3] 심은 위반: edgar_facts 임포트 실패 → 폴백이 판 종목을 '보유'로 되살리면 안 된다
+    keep_mod = sys.modules.get("edgar_facts")
+    sys.modules["edgar_facts"] = None                 # import edgar_facts → ImportError
+    try:
+        fb = universe()
+    finally:
+        sys.modules["edgar_facts"] = keep_mod
+    sold = {"AAPL", "MSFT", "ANET", "META"}
+    check(fb["fallback"] and not (set(fb["held"]) & sold) and "SPCX" in fb["held"],
+          "임포트 실패 폴백 = 현재 보유(판 AAPL·MSFT·ANET·META 없음 · SPCX 포함)", str(fb["held"]))
+    _, fmiss = resolve_ciks(fb["held"], os.path.join(os.path.dirname(CIK_CACHE), "__missing__.json"))
+    check(not fmiss, "폴백 보유 전부 CIK 오프라인 폴백으로 해석된다(캐시 없어도)", str(fmiss))
+    print("✅ 통과" if ok else "❌ 실패")
+    return 0 if ok else 1
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="SEC EDGAR 전문검색(FTS) + 8-K 이벤트 스트림 — 무키·1차 출처 탐색",
@@ -290,7 +385,7 @@ def main():
                "    edgar_search.py --events --tickers MU --days 180")
     ap.add_argument("--q", help="검색할 문구(공백 포함이면 자동으로 완전일치 처리)")
     ap.add_argument("--events", action="store_true", help="8-K item 코드 이벤트 스트림")
-    add_tickers(ap, "--tickers", help="대상 티커(기본 = 보유 미국주 9종). 쉼표·공백 구분")
+    add_tickers(ap, "--tickers", help="대상 티커(기본 = portfolio.json 미국 보유+워치+추적 · ETF 제외). 쉼표·공백 구분")
     ap.add_argument("--forms", help="공시 종류 필터 (예 8-K,10-Q,10-K)")
     ap.add_argument("--since", help="시작일 YYYY-MM-DD (FTS 전용)")
     ap.add_argument("--until", help="종료일 YYYY-MM-DD (FTS 전용)")
@@ -300,22 +395,31 @@ def main():
     ap.add_argument("--json", action="store_true", help="기계 소비용 JSON 출력")
     ap.add_argument("--save", action="store_true",
                     help="data/app/edgar_events.json 저장 — archive_daily가 날짜별로 누적 [9/4]")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 자가검증 — 유니버스가 현재 보유를 다 덮고 판 종목은 추적으로만 [11/22 감사 A3]")
     args = ap.parse_args()
 
+    if args.selftest:
+        return _selftest()
     if not args.q and not args.events:
         ap.error("--q(전문검색) 또는 --events(8-K 스트림) 중 하나는 필요하다")
 
-    picked = [t.upper() for t in split_tickers(args.tickers)] or list(HOLDINGS_US)
-    unknown = [t for t in picked if t not in HOLDINGS_US]
-    targets = {t: HOLDINGS_US[t] for t in picked if t in HOLDINGS_US}
+    picked = [t.upper() for t in split_tickers(args.tickers)]
+    uni = None
+    if not picked:
+        uni = universe()
+        picked = uni["held"] + uni["watch"] + uni["track"]
+    targets, unknown = resolve_ciks(picked)
     if unknown:
-        print(f"⚠️ CIK 미등록 티커 무시: {', '.join(unknown)} "
-              f"(보유 미국주만 지원 — 국내주는 dart_disclosure.py)", file=sys.stderr)
+        print(f"⚠️ CIK 미해석 티커: {', '.join(unknown)} — 결과에 오류로 남긴다"
+              f"(국내주는 dart_disclosure.py · SEC 미등록이면 8-K 자체가 없다)", file=sys.stderr)
     if not targets:
         print("🔴 대상 종목이 없다.", file=sys.stderr)
         return 1
 
     payload = {"as_of": datetime.now().strftime("%Y-%m-%d %H:%M"), "source": "SEC EDGAR"}
+    if uni:
+        payload["universe"] = {k: uni[k] for k in ("held", "watch", "track")}
 
     if args.q:
         forms = split_tickers(args.forms) if args.forms else None
@@ -329,6 +433,9 @@ def main():
     if args.events:
         results = [events(t, c, days=args.days, include_routine=args.routine)
                    for t, c in targets.items()]
+        # ★[2026-11-22 감사 A3] CIK를 못 찾은 티커도 행을 남긴다 — 빠지면 '이벤트 없음'과 구별이 안 된다
+        results += [{"ticker": t, "error": "CIK 미해석(_cik_map.json에 없음 · SEC 미등록일 수 있다)",
+                     "events": []} for t in unknown]
         payload["events"] = results
         if not args.json:
             print_events(results, args.days)

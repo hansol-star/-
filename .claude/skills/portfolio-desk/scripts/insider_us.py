@@ -19,7 +19,8 @@
 SEC 요구: User-Agent에 연락처. 요청 10/초 제한 → 페이싱 내장.
 
 사용:
-  python3 insider_us.py                 # 보유 미국주 최근 90일
+  python3 insider_us.py                 # 미국 보유+워치+추적(ETF 제외) 최근 90일
+  python3 insider_us.py --selftest      # 오프라인 — 유니버스·CIK 미해석 처리 [11/22 감사 A3]
   python3 insider_us.py --days 180
   python3 insider_us.py --tickers NVDA,MU
   python3 insider_us.py --save          # data/app/insider_us.json
@@ -40,14 +41,19 @@ sys.path.insert(0, HERE)
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 OUT = os.path.join(ROOT, "data", "app", "insider_us.json")
 
-# VOO(ETF)는 내부자 개념이 없다. TSLA는 7/7 매도 → 제외.
-US = ["NVDA", "MU", "AAPL", "MSFT", "ANET", "AVGO", "GOOGL", "META", "ORCL"]
-
 # ⚠️ SEC는 **연락처가 든 User-Agent**를 요구한다 — 없으면 전 요청 403.
 #    (7/30 실측: 자체 UA로 9/9종목 403 → edgar_facts의 검증된 클라이언트 재사용으로 해결.)
 #    HTTP 클라이언트를 새로 만들지 말고 이미 도는 것을 쓴다.
 import edgar_facts as _E
 import cli_common
+
+# ★[2026-11-22 감사 A3] 舊 `US`는 손으로 박은 9종목(AAPL·MSFT·ANET·META = 매도 · SPCX 없음)이었다.
+#   ⇒ 유니버스 정본 = edgar_facts.us_universe(portfolio.json 보유·워치 + 퇴역 워치·체결 이력 추적 · ETF 제외).
+#   `US` = **현재 미국 보유(ETF 제외)** — guidance.py·transcripts.py가 '보유 유니버스'로 import한다(이름 유지).
+#   Form 4 기본 수집 = 보유 + 워치 + 추적(판 종목은 추적으로만).
+UNIVERSE = _E.us_universe()
+US = list(UNIVERSE["held"])
+DEFAULT_TICKERS = UNIVERSE["held"] + UNIVERSE["watch"] + UNIVERSE["track"]
 
 _last = [0.0]
 
@@ -112,7 +118,8 @@ def parse_form4(xml: str) -> dict | None:
 def filings(ticker: str, days: int, cap: int = 40) -> list[dict]:
     cik = _E.cik_map().get(ticker.upper())
     if not cik:
-        return []
+        # ★[2026-11-22 감사 A3] 舊 = [] 반환 → '신고 0건'으로 집계됐다(못 본 것 ≠ 없는 것). 실패로 올린다.
+        raise LookupError(f"CIK 미해석({ticker} — _cik_map.json에 없음 · SEC 미등록일 수 있다)")
     sub = json.loads(_get(f"https://data.sec.gov/submissions/CIK{cik}.json").decode())
     rec = sub.get("filings", {}).get("recent", {})
     cutoff = (dt.date.today() - dt.timedelta(days=days)).isoformat()
@@ -314,17 +321,50 @@ def render_major(res: list[dict], days: int):
             print(f"         {x['url']}")
 
 
+def _selftest() -> int:
+    """★[2026-11-22 감사 A3] 오프라인 — ① 유니버스 정본 검증(edgar_facts._universe_checks)
+    ② US(guidance·transcripts가 import) = 현재 보유 · 기본 수집이 보유 전부를 덮는다 ③ CIK 미해석 = 실패(0건 아님)."""
+    ok = True
+
+    def check(cond, msg, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"  {'✅' if cond else '❌'} {msg}" + ("" if cond or not detail else f" — {detail}"))
+
+    print("insider_us --selftest")
+    _E._universe_checks(check)
+    u = _E.us_universe()
+    check(US == u["held"], "US(보유 유니버스 export) = 현재 미국 보유", f"{US} vs {u['held']}")
+    check(set(u["held"]) <= set(DEFAULT_TICKERS), "Form 4 기본 수집이 현재 보유를 전부 덮는다")
+    keep = _E.cik_map
+    try:
+        _E.cik_map = lambda refresh=False: {}          # 심은 위반: CIK를 못 찾는 상태
+        try:
+            filings("ZZZZ", 30)
+            check(False, "CIK 미해석이 예외로 올라간다(舊 = [] → '신고 0건' 오독)")
+        except LookupError:
+            check(True, "CIK 미해석이 예외로 올라간다(舊 = [] → '신고 0건' 오독)")
+    finally:
+        _E.cik_map = keep
+    print("✅ 통과" if ok else "❌ 실패")
+    return 0 if ok else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description="미국 내부자 매매 Form 4 (조회 전용·경보 전용)")
     ap.add_argument("--days", type=int, default=90)
-    ap.add_argument("--tickers", help="쉼표·공백구분(생략 시 보유 미국주)")
+    ap.add_argument("--tickers", help="쉼표·공백구분(생략 시 portfolio.json 미국 보유+워치+추적 · ETF 제외)")
     ap.add_argument("--cap", type=int, default=40, help="종목당 최대 신고서 수(SEC 부하 보호)")
     ap.add_argument("--major", action="store_true",
                     help="5%% 대량보유 13D/13G (국내 dart_disclosure.py --major와 같은 문법)")
     ap.add_argument("--save", action="store_true")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 자가검증 — 유니버스가 현재 보유를 다 덮고 CIK 미해석이 실패로 잡히는지 [11/22 감사 A3]")
     a = ap.parse_args()
 
-    tickers = [t.strip().upper() for t in cli_common.split_tickers(a.tickers)] if a.tickers else US
+    if a.selftest:
+        sys.exit(_selftest())   # main()의 반환값은 __main__에서 버려진다 — selftest만 종료코드를 낸다
+    tickers =[t.strip().upper() for t in cli_common.split_tickers(a.tickers)] if a.tickers else DEFAULT_TICKERS
 
     if a.major:
         res = []

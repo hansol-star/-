@@ -55,7 +55,7 @@ P1, P2 = 1041379200, 2000000000
 # ★[2026-11-22 감사 A7] 舊 리터럴 = 11/20 매도 두산로보·현대차·NAVER가 남은 '국내 보유 5'였고, 이름표도 그 5개뿐이라
 #   국내 워치(KT&G·셀트리온 등) 재무의 name이 티커로 찍혔다. 이제 기본 대상·이름 = portfolio.json(market_data)
 #   보유·워치·퇴역 워치이고, 아래 리터럴은 그것을 못 읽을 때만 쓰는 폴백이다(11/22 국내 보유와 같은 값).
-KR_HOLDINGS = ["005930.KS", "066570.KS"]
+KR_HOLDINGS = []   # 12/6 v150 국내 0종목 — portfolio.json을 못 읽을 때만 쓰는 폴백
 KR_NAMES = {"005930.KS": "삼성전자", "066570.KS": "LG전자", "454910.KS": "두산로보틱스",
             "005380.KS": "현대차", "035420.KS": "NAVER"}
 # FMP가 402로 막는 미국 종목 = EDGAR 교차검증 우선 대상 (★11/22 — ANET 11/13 매도로 기본 대상에서 뺐다)
@@ -71,13 +71,14 @@ def _md():
 
 
 def kr_holdings() -> list[str]:
-    """국내 보유(portfolio.json holdings) — 못 읽으면 KR_HOLDINGS 폴백."""
+    """국내 보유(portfolio.json holdings) — 못 읽으면 KR_HOLDINGS 폴백. 읽었는데 0종목이면 0종목이다."""
     m = _md()
     try:
-        tks = [t for t in m.held_tickers() if t.endswith((".KS", ".KQ"))] if m else []
+        if m:
+            return [t for t in m.held_tickers() if t.endswith((".KS", ".KQ"))]
     except Exception:                                    # noqa: BLE001
-        tks = []
-    return tks or list(KR_HOLDINGS)
+        pass
+    return list(KR_HOLDINGS)
 
 
 def name_of(ticker: str) -> str:

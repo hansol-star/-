@@ -28,7 +28,8 @@
   toss_market.py --calendar US
   toss_market.py --limits 005930        # 상·하한가
   toss_market.py --warnings 005930      # 매수 유의사항
-  toss_market.py --save                 # 전부 수집 → data/app/toss_market.json
+  toss_market.py --save                 # 전부 수집 → data/app/toss_market.json (국내 보유 + 워치)
+  toss_market.py --selftest             # 오프라인 — 유니버스 [11/22 감사 A4]
 """
 from __future__ import annotations
 
@@ -43,7 +44,57 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 sys.path.insert(0, HERE)
 OUT = os.path.join(ROOT, "data", "app", "toss_market.json")
 
-KR_HOLDINGS = ["005930", "066570", "454910", "005380", "035420"]
+# ★[2026-11-22 감사 A4] 舊 KR_HOLDINGS는 손으로 박은 '보유 5'(두산로보·현대차·NAVER = 11/20 정리)였다 — 판 종목의
+#   상·하한가를 받고, 오더가 걸릴 수 있는 국내 워치(삼성전기·하닉·KT&G·셀트리온)는 비어 있었다.
+#   ⇒ 유니버스 = portfolio.json 정본(edgar_facts.kr_code_universe — market_data 미러):
+#   KR_HOLDINGS = 현재 국내 보유 · KR_WATCH = 국내 워치. --save는 둘 다 받는다(판 종목은 오더 대상이 아니라 제외).
+#   폴백(임포트 실패)은 stderr 경고를 남긴다(조용한 폴백 금지).
+_HOLD_FALLBACK = ["005930", "066570"]   # 11/24 보유 기준 — 폴백 전용
+
+
+def build_universe(u: dict | None) -> tuple[list, list]:
+    """(KR_HOLDINGS, KR_WATCH) — 6자리 코드. 판 종목·퇴역 워치는 넣지 않는다."""
+    if not u:
+        return list(_HOLD_FALLBACK), []
+    hold = list(u.get("held") or {})
+    return hold, [c for c in (u.get("watch") or {}) if c not in hold]
+
+
+def _load_universe() -> dict | None:
+    try:
+        import edgar_facts as _E
+        return _E.kr_code_universe()
+    except Exception as e:      # noqa: BLE001
+        print(f"⚠️ [toss_market] 유니버스 로드 실패 → 폴백(낡았을 수 있다): {e}", file=sys.stderr)
+        return None
+
+
+KR_HOLDINGS, KR_WATCH = build_universe(_load_universe())
+
+
+def _selftest() -> int:
+    """★[2026-11-22 감사 A4] 오프라인(토스 호출 없음) — ① 실제 portfolio.json: KR_HOLDINGS = 정확히 현재 국내 보유 ·
+    KR_WATCH = 국내 워치 ② 심은 위반: 판 종목(현대차)이 들어온 유니버스에서도 --save 대상 밖."""
+    ok = True
+
+    def check(cond, msg, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"  {'✅' if cond else '❌'} {msg}" + ("" if cond or not detail else f" — {detail}"))
+
+    print("toss_market --selftest")
+    with open(os.path.join(HERE, "..", "portfolio.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    kr_h = [h["ticker"][:-3] for h in cfg["holdings"]["kr"]]
+    kr_w = [w["ticker"][:-3] for w in cfg.get("watchlist") or []
+            if str(w.get("ticker", "")).endswith((".KS", ".KQ"))]
+    check(KR_HOLDINGS == kr_h, "KR_HOLDINGS = 정확히 현재 국내 보유", f"{KR_HOLDINGS} vs {kr_h}")
+    check(set(kr_w) <= set(KR_WATCH), "국내 워치 전부 --save 대상", f"빠짐 {sorted(set(kr_w) - set(KR_WATCH))}")
+    h, w = build_universe({"held": {"005930": "삼성전자"}, "watch": {"068270": "셀트리온"},
+                           "sold": {"005380": "현대차"}, "retired": {}})
+    check(h == ["005930"] and w == ["068270"], "픽스처: 판 종목은 --save 대상 밖", f"{h} / {w}")
+    print("✅ 통과" if ok else "❌ 실패")
+    return 0 if ok else 1
 
 
 def _auth():
@@ -118,7 +169,7 @@ def warnings(symbol: str):
 
 
 def save() -> int:
-    """보유 국내 5종목의 상하한가·유의사항 + KR/US 캘린더를 한 파일로."""
+    """국내 보유 + 국내 워치의 상하한가·유의사항 + KR/US 캘린더를 한 파일로(★11/22 감사 A4 — 정본 유니버스)."""
     now = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9))
     out = {"updated": now.strftime("%Y-%m-%d %H:%M"), "calendars": {}, "stocks": {}}
     for m in ("KR", "US"):
@@ -127,15 +178,15 @@ def save() -> int:
             out["calendars"][m] = res
         else:
             print(f"  ⚠️ {m} 캘린더 실패: {err}", file=sys.stderr)
-    for s in KR_HOLDINGS:
-        row = {}
+    for s in KR_HOLDINGS + KR_WATCH:
+        row = {"held": s in KR_HOLDINGS}   # ★[11/22 감사 A4] 보유 구분(나머지 = 워치)
         lim, e1 = limits(s)
         if lim:
             row["limits"] = lim
         warn, e2 = warnings(s)
         if warn is not None:
             row["warnings"] = warn
-        if row:
+        if len(row) > 1:                    # held 표식만 있는 빈 행은 쓰지 않는다(舊 `if row`와 같은 뜻)
             out["stocks"][s] = row
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -152,7 +203,11 @@ def main() -> int:
     ap.add_argument("--limits", metavar="SYMBOL", help="상·하한가")
     ap.add_argument("--warnings", metavar="SYMBOL", help="매수 유의사항")
     ap.add_argument("--save", action="store_true", help="전부 수집 저장")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 자가검증(토스 호출 없음) — 유니버스 = 현재 국내 보유 + 워치 [11/22 감사 A4]")
     a = ap.parse_args()
+    if a.selftest:
+        return _selftest()
     if a.calendar:
         return show_calendar(a.calendar)
     if a.limits:

@@ -20,7 +20,7 @@ fundamentals.py — 미국주 펀더멘털 하드넘버 수집기 (FMP, 0~100 �
 사용:
   FMP_API_KEY=xxx python3 fundamentals.py --tickers NVDA,MU,AAPL   # 표
   FMP_API_KEY=xxx python3 fundamentals.py --tickers NVDA --json     # 파이프라인용
-  python3 fundamentals.py --selftest                                # 키·연결 점검 1콜
+  python3 fundamentals.py --selftest                                # 유니버스(오프라인) + 키·연결 점검 1콜
 """
 from __future__ import annotations
 
@@ -39,7 +39,23 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
 # 미국주만 (국내 .KS/.KQ 는 무료 플랜 미지원 → 건너뜀)
 # [7/30] TSLA 제외 — 7/7 밤 전량 매도(워치 전환). 보유 아닌 종목을 매일 호출하면
 #         무료플랜 250콜/일 예산만 축낸다. 재진입 시 다시 넣을 것.
-US_HOLDINGS = ["NVDA", "MU", "AAPL", "VOO", "MSFT", "ANET", "AVGO", "GOOGL", "META", "ORCL"]
+# ★[2026-11-22 감사 A3] 舊 목록(AAPL·MSFT·ANET·META = 매도 · SPCX 없음)을 손으로 들고 있었다.
+#   ⇒ 기본 = portfolio.json **현재 미국 보유**(edgar_facts.us_universe · ETF 포함 — 舊 VOO 유지).
+#   워치·판 종목은 넣지 않는다(위 [7/30] 예산 원칙 그대로 — 보유 밖은 --tickers로만).
+#   아래 목록은 market_data를 못 읽을 때의 폴백(11/24 보유 기준).
+US_HOLDINGS_FALLBACK = ["NVDA", "VOO", "GOOGL", "ORCL", "MU", "AVGO", "SPCX"]
+
+
+def default_tickers() -> list[str]:
+    try:
+        import edgar_facts as _E
+        return list(_E.us_universe(keep_etf=True)["held"])
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ [fundamentals] 유니버스 로드 실패 → 폴백 목록(낡았을 수 있다): {e}", file=sys.stderr)
+        return list(US_HOLDINGS_FALLBACK)
+
+
+US_HOLDINGS = US_HOLDINGS_FALLBACK   # 舊 이름 호환(외부 참조 0건 · 11/22 grep) — 기본값은 default_tickers()
 
 # [2026-07-19 실검증] 무료 stable 플랜 심볼 화이트리스트 밖 → quote부터 402.
 # 이 종목들은 WebSearch(증권사 리포트) 폴백. 플랜 업그레이드 시 자동 수신되도록
@@ -127,10 +143,26 @@ def fetch(ticker: str) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tickers", help="쉼표·공백구분. 기본=미국 보유 11")
+    ap.add_argument("--tickers", help="쉼표·공백구분. 기본=portfolio.json 현재 미국 보유")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--selftest", action="store_true", help="키·연결 점검(1콜)")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 유니버스 점검(현재 보유를 다 덮는가) + 키가 있으면 연결 점검(1콜)")
     args = ap.parse_args()
+
+    if args.selftest:
+        # ★[2026-11-22 감사 A3] 오프라인 유니버스 점검을 먼저 — 키가 없어도 돈다(舊 = 키 없으면 exit 2로 아무것도 안 봤다)
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "portfolio.json"),
+                  encoding="utf-8") as f:
+            us_h = [h["ticker"].upper() for h in json.load(f)["holdings"]["us"]]
+        dt_ = default_tickers()
+        ok = set(us_h) == set(dt_)
+        print(f"{'✅' if ok else '❌'} 기본 유니버스 = 현재 미국 보유 {len(us_h)}종목"
+              + ("" if ok else f" — 기본 {dt_} vs 보유 {us_h}"))
+        if not ok:
+            sys.exit(1)
+        if not _key():
+            print("· FMP_API_KEY 없음 — 연결 점검 생략(유니버스 점검만 통과)")
+            return
 
     if not _key():
         print("⚠️  FMP_API_KEY 환경변수가 없습니다.\n"
@@ -146,7 +178,7 @@ def main():
         print("✅ FMP 연결·키 정상 (AAPL quote 수신).")
         return
 
-    tickers = [t.strip() for t in cli_common.split_tickers(args.tickers)] if args.tickers else US_HOLDINGS
+    tickers = [t.strip() for t in cli_common.split_tickers(args.tickers)] if args.tickers else default_tickers()
     rows = [fetch(t) for t in tickers]
 
     if args.json:

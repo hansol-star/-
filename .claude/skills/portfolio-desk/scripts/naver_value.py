@@ -21,7 +21,8 @@
 별점·매수존 정본은 여전히 펀더 스코어(컨센·FMP) — 이 모듈은 그 '선반영' 축을 정량화하는 보조 렌즈.
 
 사용:
-  python3 naver_value.py                 # 보유 국내 5 + 하닉
+  python3 naver_value.py                 # 국내 보유 + 국내 워치(portfolio.json)
+  python3 naver_value.py --selftest      # 오프라인 — 유니버스 [11/22 감사 A4]
   python3 naver_value.py --code 005930   # 단일
   python3 naver_value.py --json
 """
@@ -39,8 +40,65 @@ import value_core as vc  # 선반영 판정 공용 코어(KR·US 단일 로직)
 BASE_M = "https://m.stock.naver.com/api/stock/{code}/{path}"
 UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari"
 
-KR = [("삼성전자", "005930"), ("LG전자", "066570"), ("두산로보틱스", "454910"),
-      ("현대차", "005380"), ("NAVER", "035420"), ("SK하이닉스", "000660")]
+# ★[2026-11-22 감사 A4] 舊 KR은 손으로 박은 '보유 5 + 하닉'(두산로보·현대차·NAVER = 11/20 정리)이었다.
+#   ⇒ 유니버스 = portfolio.json 정본(edgar_facts.kr_code_universe — market_data 미러):
+#   KR(기본) = 현재 국내 보유 + 국내 워치(SK하이닉스 포함 — 舊 '하닉' 유지) · NAMES = 판 종목까지 표시명.
+#   폴백(임포트 실패)은 stderr 경고를 남긴다(조용한 폴백 금지).
+_KR_FALLBACK = [("삼성전자", "005930"), ("LG전자", "066570"), ("SK하이닉스", "000660")]   # 11/24 기준 — 폴백 전용
+
+
+def build_universe(u: dict | None) -> tuple[list, dict]:
+    """(KR = 보유 + 워치 [(표시명, 6자리)], NAMES = {6자리: 표시명} — 판 종목·퇴역 워치 포함)."""
+    if not u:
+        return list(_KR_FALLBACK), {c: n for n, c in _KR_FALLBACK}
+    kr = [(n, c) for k in ("held", "watch") for c, n in (u.get(k) or {}).items()]
+    names: dict = {}
+    for k in ("held", "watch", "sold", "retired"):
+        for c, n in (u.get(k) or {}).items():
+            names.setdefault(c, n)
+    return list(dict.fromkeys(kr)), names
+
+
+def _load_universe() -> dict | None:
+    try:
+        import edgar_facts as _E
+        return _E.kr_code_universe()
+    except Exception as e:      # noqa: BLE001
+        print(f"⚠️ [naver_value] 유니버스 로드 실패 → 폴백(낡았을 수 있다): {e}", file=sys.stderr)
+        return None
+
+
+KR, NAMES = build_universe(_load_universe())
+
+
+def _selftest() -> int:
+    """★[2026-11-22 감사 A4] 오프라인 — ① 실제 portfolio.json: 기본 대상이 현재 국내 보유 전부 + 국내 워치를 덮고
+    매도 종목은 없다 ② 심은 위반: 판 종목(현대차)이 들어온 유니버스에서도 기본 대상 밖(표시명만)."""
+    import os
+    ok = True
+
+    def check(cond, msg, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"  {'✅' if cond else '❌'} {msg}" + ("" if cond or not detail else f" — {detail}"))
+
+    print("naver_value --selftest")
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "portfolio.json"),
+              encoding="utf-8") as f:
+        cfg = json.load(f)
+    kr_h = [h["ticker"][:-3] for h in cfg["holdings"]["kr"]]
+    kr_w = [w["ticker"][:-3] for w in cfg.get("watchlist") or []
+            if str(w.get("ticker", "")).endswith((".KS", ".KQ"))]
+    got = [c for _, c in KR]
+    check(got[:len(kr_h)] == kr_h and set(kr_w) <= set(got), "기본 대상 = 국내 보유(앞) + 국내 워치",
+          f"{got} vs 보유 {kr_h} 워치 {kr_w}")
+    check(set(got) <= set(kr_h) | set(kr_w), "기본 대상에 보유·워치 밖(판 종목) 없음", str(got))
+    k, n = build_universe({"held": {"005930": "삼성전자"}, "watch": {"000660": "SK하이닉스"},
+                           "sold": {"005380": "현대차"}, "retired": {}})
+    check(k == [("삼성전자", "005930"), ("SK하이닉스", "000660")] and n.get("005380") == "현대차",
+          "픽스처: 판 종목은 기본 대상 밖 · 표시명만", f"{k} / {n}")
+    print("✅ 통과" if ok else "❌ 실패")
+    return 0 if ok else 1
 
 
 def _get(url: str, tries: int = 4):
@@ -249,16 +307,20 @@ def fmt(o: dict) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="네이버 재무·컨센 밸류에이션·선반영 판단(무키)")
-    ap.add_argument("--code", "--tickers", help="종목코드(쉼표·공백구분). 없으면 보유 국내 5 + 하닉")
+    ap.add_argument("--code", "--tickers", help="종목코드(쉼표·공백구분). 없으면 portfolio.json 국내 보유 + 국내 워치")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 자가검증 — 기본 대상 = 현재 국내 보유 + 워치 [11/22 감사 A4]")
     args = ap.parse_args()
+    if args.selftest:
+        return _selftest()
 
     if args.code:
         uni = []
         # ★[9/22] help는 '쉼표·공백구분'인데 쉼표만 쪼개 공백 입력이 URL로 새 InvalidURL로 죽었다
         for tok in args.code.replace(",", " ").split():
             tok = tok.strip().split(".")[0]
-            name = next((n for n, c in KR if c == tok), tok)
+            name = NAMES.get(tok, tok)
             uni.append((name, tok))
     else:
         uni = KR

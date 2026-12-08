@@ -23,9 +23,10 @@
 키 = 환경변수 `DART_API_KEY` (조회 전용·저장 금지). 일 20,000콜.
 
 사용:
-  python3 dart_disclosure.py                    # 보유 5종목 최근 7일 중대공시
+  python3 dart_disclosure.py                    # 국내 보유(portfolio.json) 최근 7일 중대공시
   python3 dart_disclosure.py --days 30 --all    # routine 포함 전체
-  python3 dart_disclosure.py --watch            # 워치 종목까지
+  python3 dart_disclosure.py --watch            # 워치 + 판 종목(추적)까지
+  python3 dart_disclosure.py --selftest         # 오프라인 — 유니버스 = 현재 보유 [11/22 감사 A4]
   python3 dart_disclosure.py --insider          # 내부자 보유증감 합산(elestock)
   python3 dart_disclosure.py --major            # 5% 대량보유 변동(국민연금 등·majorstock)
   python3 dart_disclosure.py --save             # data/app/disclosures.json 갱신
@@ -50,12 +51,32 @@ OUT = os.path.join(ROOT, "data", "app", "disclosures.json")
 BASE = "https://opendart.fss.or.kr/api"
 VIEW = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo="
 
-# 보유 국내 5 + 워치. 6자리 종목코드 → 표시명
-HOLD = {"005930": "삼성전자", "066570": "LG전자", "454910": "두산로보틱스",
-        "005380": "현대차", "035420": "NAVER"}
-WATCH = {"000660": "SK하이닉스", "009150": "삼성전기", "034020": "두산에너빌리티",
-         "096770": "SK이노베이션", "012450": "한화에어로스페이스", "042660": "한화오션",
-         "033780": "KT&G"}   # [9/29 워치 개편 d218] 삼성바이오 제외
+# ★[2026-11-22 감사 A4] 舊 HOLD/WATCH는 손으로 박은 '보유 5 + 워치 7'이었다 — 11/20 정리한 두산로보·현대차·
+#   NAVER가 '보유'로 매일 수집되고(C2 기본 = HOLD만), 11/18 d276에 뺀 두산E·SK이노·한화에어로·한화오션이
+#   워치로 남고, 편입된 셀트리온은 없었다. ⇒ 유니버스 = portfolio.json 정본(edgar_facts.kr_code_universe —
+#   market_data 미러): HOLD = 현재 국내 보유 · WATCH = 국내 워치 + 판 종목(체결 이력 추적 — '보유'로 안 쓴다).
+#   폴백(edgar_facts·market_data 임포트 실패)은 stderr 경고를 남긴다(조용한 폴백 금지).
+_HOLD_FALLBACK = {"005930": "삼성전자", "066570": "LG전자"}   # 11/24 보유 기준 — 폴백 전용
+
+
+def kr_universe() -> dict:
+    """국내 유니버스 {held, watch, sold, retired: {6자리: 표시명}, fallback}."""
+    try:
+        import edgar_facts as _E
+        return _E.kr_code_universe()
+    except Exception as e:      # noqa: BLE001
+        print(f"⚠️ [dart_disclosure] 유니버스 로드 실패 → 폴백(낡았을 수 있다): {e}", file=sys.stderr)
+        return {"held": dict(_HOLD_FALLBACK), "watch": {}, "sold": {}, "retired": {}, "fallback": True}
+
+
+def build_universe(u: dict) -> tuple[dict, dict]:
+    """(HOLD, WATCH) — WATCH = 워치 + 판 종목(추적). 퇴역 워치(가격 채점 꼬리)는 공시를 안 모은다."""
+    hold = dict(u.get("held") or {})
+    watch = {c: n for c, n in {**(u.get("watch") or {}), **(u.get("sold") or {})}.items() if c not in hold}
+    return hold, watch
+
+
+HOLD, WATCH = build_universe(kr_universe())
 
 # ─────────────────────────────────────────── 중대성 분류
 #
@@ -311,6 +332,32 @@ def render_major(mj: list[dict], days: int):
             print(f"      사유: {r['reason'][:70]}")
 
 
+def _selftest() -> int:
+    """★[2026-11-22 감사 A4] 오프라인 — ① 실제 portfolio.json: HOLD = 정확히 현재 국내 보유 · 국내 워치 전부 WATCH
+    ② 심은 위반: 판 종목(현대차)이 들어온 유니버스에서도 HOLD엔 안 들어가고 WATCH(추적)로만 간다."""
+    ok = True
+
+    def check(cond, msg, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"  {'✅' if cond else '❌'} {msg}" + ("" if cond or not detail else f" — {detail}"))
+
+    print("dart_disclosure --selftest")
+    with open(os.path.join(HERE, "..", "portfolio.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    kr_h = [h["ticker"][:-3] for h in cfg["holdings"]["kr"]]
+    kr_w = [w["ticker"][:-3] for w in cfg.get("watchlist") or []
+            if str(w.get("ticker", "")).endswith((".KS", ".KQ"))]
+    check(list(HOLD) == kr_h, "HOLD = 정확히 현재 국내 보유(portfolio.json)", f"{list(HOLD)} vs {kr_h}")
+    check(set(kr_w) <= set(WATCH), "국내 워치 전부(셀트리온 등) WATCH", f"빠짐 {sorted(set(kr_w) - set(WATCH))}")
+    h, w = build_universe({"held": {"005930": "삼성전자"}, "watch": {"068270": "셀트리온"},
+                           "sold": {"005380": "현대차", "005930": "삼성전자"}, "retired": {"034020": "두산E"}})
+    check(h == {"005930": "삼성전자"} and w == {"068270": "셀트리온", "005380": "현대차"},
+          "픽스처: 판 종목은 WATCH(추적)로만 · 퇴역 워치 제외 · 보유와 중복 없음", f"{h} / {w}")
+    print("✅ 통과" if ok else "❌ 실패")
+    return 0 if ok else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description="DART 수시공시 감시 (조회 전용·경보 전용)")
     ap.add_argument("--days", type=int, default=7, help="조회 기간(일, 기본 7)")
@@ -319,7 +366,11 @@ def main():
     ap.add_argument("--insider", action="store_true", help="내부자(임원·주요주주) 보유증감 합산만")
     ap.add_argument("--major", action="store_true", help="5%% 대량보유 변동만(국민연금 등)")
     ap.add_argument("--save", action="store_true", help="data/app/disclosures.json 갱신")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 자가검증 — 유니버스가 현재 국내 보유를 덮고 판 종목은 추적으로만 [11/22 감사 A4]")
     a = ap.parse_args()
+    if a.selftest:
+        sys.exit(_selftest())
 
     uni = dict(HOLD)
     if a.watch:
@@ -343,6 +394,7 @@ def main():
             "updated": dt.date.today().isoformat(),
             "days": a.days,
             "universe": list(uni),
+            "held": list(HOLD),          # ★[11/22 감사 A4] 보유 구분(나머지 = 워치·추적)
             "counts": {lv: sum(1 for r in rows if r["level"] == lv)
                        for lv in ("critical", "notable", "routine")},
             # routine은 저장하지 않는다 — 노이즈가 파일을 삼키면 아무도 안 본다

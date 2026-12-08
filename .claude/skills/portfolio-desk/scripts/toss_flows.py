@@ -27,7 +27,8 @@
    장 마감 직후(15:30~) 갱신된다. `updatedAt`을 항상 같이 본다.
 
 사용법
-  python3 toss_flows.py                    # 보유5 + 워치 요약
+  python3 toss_flows.py                    # 국내 보유 + 워치 + 판 종목(추적) 요약 — portfolio.json 정본
+  python3 toss_flows.py --selftest         # 오프라인 — 유니버스 [11/22 감사 A4]
   python3 toss_flows.py --codes 005930,000660
   python3 toss_flows.py --save             # data/app/toss_flows.json 저장
   python3 toss_flows.py --json
@@ -46,11 +47,61 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 OUT = os.path.join(REPO, "data", "app", "toss_flows.json")
 sys.path.insert(0, HERE)
 
-# 보유 국내 5 + 국내 워치. 토스는 접미사 없는 6자리 코드를 쓴다.
-HOLDINGS = [("005930", "삼성전자"), ("066570", "LG전자"), ("454910", "두산로보틱스"),
-            ("005380", "현대차"), ("035420", "NAVER")]
-WATCH = [("000660", "SK하이닉스"), ("034020", "두산에너빌리티"), ("009150", "삼성전기"),
-         ("096770", "SK이노베이션")]   # [9/17 워치 개편 d193] 원익IPS·테스 제외
+# ★[2026-11-22 감사 A4] 舊 HOLDINGS/WATCH는 손으로 박은 '보유 5 + 워치 4'였다 — 11/20 정리한 두산로보·현대차·
+#   NAVER가 '보유'로, d276에 뺀 두산E·SK이노가 워치로 남고 삼성전기 외 KT&G·셀트리온은 없었다.
+#   ⇒ 유니버스 = portfolio.json 정본(edgar_facts.kr_code_universe — market_data 미러). 토스는 6자리 코드.
+#   HOLDINGS = 현재 국내 보유 · WATCH = 국내 워치 + 판 종목(체결 이력 추적). 행마다 `held`를 붙인다.
+#   폴백(임포트 실패)은 stderr 경고를 남긴다(조용한 폴백 금지).
+_HOLD_FALLBACK = [("005930", "삼성전자"), ("066570", "LG전자")]   # 11/24 보유 기준 — 폴백 전용
+
+
+def build_universe(u: dict | None) -> tuple[list, list]:
+    """(HOLDINGS, WATCH) = ([(6자리, 표시명)], [...]) — WATCH = 워치 + 판 종목(추적) · 퇴역 워치 제외."""
+    if not u:
+        return list(_HOLD_FALLBACK), []
+    hold = list((u.get("held") or {}).items())
+    have = {c for c, _ in hold}
+    watch = [(c, n) for k in ("watch", "sold") for c, n in (u.get(k) or {}).items() if c not in have]
+    return hold, list(dict.fromkeys(watch))
+
+
+def _load_universe() -> dict | None:
+    try:
+        import edgar_facts as _E
+        return _E.kr_code_universe()
+    except Exception as e:      # noqa: BLE001
+        print(f"⚠️ [toss_flows] 유니버스 로드 실패 → 폴백(낡았을 수 있다): {e}", file=sys.stderr)
+        return None
+
+
+HOLDINGS, WATCH = build_universe(_load_universe())
+
+
+def _selftest() -> int:
+    """★[2026-11-22 감사 A4] 오프라인(토스 호출 없음) — ① 실제 portfolio.json: HOLDINGS = 정확히 현재 국내 보유 ·
+    국내 워치 전부 WATCH ② 심은 위반: 판 종목(현대차)이 들어온 유니버스에서도 보유가 아니라 WATCH(추적)로만."""
+    ok = True
+
+    def check(cond, msg, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"  {'✅' if cond else '❌'} {msg}" + ("" if cond or not detail else f" — {detail}"))
+
+    print("toss_flows --selftest")
+    with open(os.path.join(HERE, "..", "portfolio.json"), encoding="utf-8") as f:
+        cfg = json.load(f)
+    kr_h = [h["ticker"][:-3] for h in cfg["holdings"]["kr"]]
+    kr_w = [w["ticker"][:-3] for w in cfg.get("watchlist") or []
+            if str(w.get("ticker", "")).endswith((".KS", ".KQ"))]
+    check([c for c, _ in HOLDINGS] == kr_h, "HOLDINGS = 정확히 현재 국내 보유", f"{HOLDINGS} vs {kr_h}")
+    check(set(kr_w) <= {c for c, _ in WATCH}, "국내 워치 전부 WATCH",
+          f"빠짐 {sorted(set(kr_w) - {c for c, _ in WATCH})}")
+    h, w = build_universe({"held": {"005930": "삼성전자"}, "watch": {"068270": "셀트리온"},
+                           "sold": {"005380": "현대차"}, "retired": {"034020": "두산E"}})
+    check(h == [("005930", "삼성전자")] and w == [("068270", "셀트리온"), ("005380", "현대차")],
+          "픽스처: 판 종목은 WATCH(추적)로만 · 퇴역 워치 제외", f"{h} / {w}")
+    print("✅ 통과" if ok else "❌ 실패")
+    return 0 if ok else 1
 
 PACE = 0.35   # 초. STOCK_TRADING_TREND 레이트리밋 회피(셸 sleep은 이 환경에서 막힘 → time.sleep)
 
@@ -208,12 +259,16 @@ def main() -> int:
             pass
 
     ap = argparse.ArgumentParser(description="국내 수급 4축 — 공매도·대차·신용·투자자별 (토스, 조회 전용)")
-    ap.add_argument("--codes", help="쉼표 구분 6자리 코드(기본: 보유5+워치)")
-    ap.add_argument("--holdings-only", action="store_true", help="보유 5종목만")
+    ap.add_argument("--codes", help="쉼표 구분 6자리 코드(기본: portfolio.json 국내 보유 + 워치 + 판 종목 추적)")
+    ap.add_argument("--holdings-only", action="store_true", help="현재 국내 보유만")
     ap.add_argument("--count", type=int, default=20, help="종목당 조회 일수(최대 100)")
     ap.add_argument("--save", action="store_true", help=f"{os.path.relpath(OUT, REPO)} 저장")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 자가검증(토스 호출 없음) — 보유 = 현재 국내 보유 [11/22 감사 A4]")
     args = ap.parse_args()
+    if args.selftest:
+        return _selftest()
 
     if args.codes:
         targets = [(c.strip(), c.strip()) for c in args.codes.split(",") if c.strip()]
@@ -224,7 +279,9 @@ def main() -> int:
     rows = []
     for code, label in targets:
         try:
-            rows.append(fetch_one(ctx, auth, code, label, min(args.count, 100)))
+            row = fetch_one(ctx, auth, code, label, min(args.count, 100))
+            row["held"] = code in {c for c, _ in HOLDINGS}   # ★[11/22 감사 A4] 보유 구분(나머지 = 워치·추적)
+            rows.append(row)
         except SystemExit:
             raise
         except Exception as e:  # noqa: BLE001

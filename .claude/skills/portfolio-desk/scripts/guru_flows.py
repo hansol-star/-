@@ -71,14 +71,58 @@ GURUS = {
                     "style": "행동주의·테크 재편"},
 }
 
-# CUSIP → 정훈 보유·워치 티커(겹침 특정용). 미매핑은 발행사명으로 노출.
-HOLDINGS_CUSIP = {
-    "037833100": "AAPL",
-    "02079K305": "GOOGL", "02079K107": "GOOGL",   # Alphabet C/A
-    "67066G104": "NVDA", "30303M102": "META", "594918104": "MSFT",
-    "68389X105": "ORCL", "040413106": "ANET", "595112103": "MU", "11135F101": "AVGO",
-    "88160R101": "TSLA", "872590104": "TMUS", "36328W109": "GEV",
+# ★[2026-11-22 감사 A3] 舊 HOLDINGS_CUSIP는 손으로 박은 겹침 목록이었다(AAPL·META·TSLA·TMUS 포함 ·
+#   실보유 SPCX와 워치 LLY·TSM·AMD·VRT·CDNS·LRCX·BRK-B 없음) — 11/19 13F 겹침 계산이 판 종목만 보고
+#   분산 후보를 놓쳤다. ⇒ 두 층으로 가른다:
+#   ① CUSIP_TICKER = **식별자 사전**(CUSIP → 티커) — 유니버스가 아니다. 넓게 둬도 해가 없다.
+#   ② HOLDINGS_CUSIP = 사전 ∩ 유니버스(portfolio.json 보유 + 워치 + 추적[판 종목·퇴역 워치]) — 겹침 판정은 이것만.
+#   CUSIP는 13F 원본(guru_flows.json 발행사명)과 대조한 값만 '대조'로 적는다. 미대조 값은 틀려도 매칭이
+#   안 될 뿐(9자리 우연 일치 없음) 거짓 겹침을 만들지 않는다.
+CUSIP_TICKER = {
+    "037833100": "AAPL",                                         # 대조 APPLE INC
+    "02079K305": "GOOGL", "02079K107": "GOOGL",                  # 대조 ALPHABET INC (A/C)
+    "67066G104": "NVDA", "30303M102": "META", "594918104": "MSFT",  # 대조
+    "68389X105": "ORCL", "595112103": "MU", "11135F101": "AVGO",  # 대조
+    "040413106": "ANET", "040413205": "ANET",                    # 미대조(205 = 2024-12 분할 뒤 후보)
+    "88160R101": "TSLA", "872590104": "TMUS",                    # 舊 값 유지(미대조)
+    "36328W109": "GEV", "36828A101": "GEV",                      # 미대조(舊 값 + GE Vernova 후보)
+    "84615Q103": "SPCX",                                         # 대조 Space Exploration Techn Corp
+    "532457108": "LLY", "874039100": "TSM", "007903107": "AMD",  # 대조
+    "512807306": "LRCX", "038222105": "AMAT",                    # 대조 Lam Research · APPLIED MATLS
+    "127387108": "CDNS", "92537N108": "VRT", "084670702": "BRK-B",  # 미대조
+    "46120E602": "ISRG", "922908363": "VOO",                     # 미대조
 }
+_HOLDINGS_CUSIP_FALLBACK = {c: t for c, t in CUSIP_TICKER.items()
+                            if t in ("NVDA", "GOOGL", "ORCL", "MU", "AVGO", "SPCX", "VOO")}
+
+
+MEMBERSHIP: dict = {}   # 티커 → 'held' | 'watch' | 'track' — 겹침 행에 `in_universe`로 붙인다(판 종목을 '보유 겹침'으로 안 읽게)
+
+
+def _overlap_universe() -> tuple[list, bool]:
+    """겹침 대상 티커 = 미국 보유(ETF 포함) + 워치 + 추적(판 종목·퇴역 워치). (목록, 폴백 여부)."""
+    try:
+        import edgar_facts as _E
+        u = _E.us_universe(keep_etf=True)
+        for k in ("held", "watch", "track"):
+            for t in u[k]:
+                MEMBERSHIP.setdefault(t, k)
+        return u["held"] + u["watch"] + u["track"], bool(u.get("fallback"))
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ [guru_flows] 유니버스 로드 실패 → 보유 폴백(낡았을 수 있다): {e}", file=sys.stderr)
+        fb = sorted(set(_HOLDINGS_CUSIP_FALLBACK.values()))
+        MEMBERSHIP.update({t: "held" for t in fb})
+        return fb, True
+
+
+def holdings_cusip(tickers) -> dict:
+    """CUSIP 사전 ∩ 유니버스 — 겹침·라벨링에 쓰는 맵."""
+    want = {str(t).upper() for t in tickers}
+    return {c: t for c, t in CUSIP_TICKER.items() if t in want}
+
+
+UNIVERSE, _UNIVERSE_FALLBACK = _overlap_universe()
+HOLDINGS_CUSIP = holdings_cusip(UNIVERSE)
 
 
 def _ctx():
@@ -318,7 +362,8 @@ def collect(cik: str, quarters: int = 4, prior=(), switch: str | None = None):
         if cusip not in cur_h and cusip not in prev_h:
             continue
         e = ov.setdefault(tk, {"ticker": tk, "issuer": "", "value_to": 0,
-                               "shares_to": 0, "shares_from": 0})
+                               "shares_to": 0, "shares_from": 0,
+                               "in_universe": MEMBERSHIP.get(tk, "track")})   # ★[11/22 감사 A3] 보유·워치·추적 구분
         e["issuer"] = (cur_h.get(cusip) or prev_h.get(cusip))["issuer"]
         e["value_to"] += cur_h.get(cusip, {}).get("value", 0)
         e["shares_to"] += cur_h.get(cusip, {}).get("shares", 0)
@@ -374,7 +419,41 @@ def print_table(g: dict):
     if g["overlap_with_holdings"]:
         print("  ── 우리 종목 겹침 ──")
         for o in g["overlap_with_holdings"]:
-            print(f"    {o['ticker']:5} {o.get('action','')}  {o['issuer'][:26]}")
+            tag = {"held": "●보유", "watch": "○워치", "track": "·추적"}.get(o.get("in_universe"), "")
+            print(f"    {o['ticker']:5} {o.get('action','')}  {o['issuer'][:26]}  {tag}")
+
+
+def _selftest() -> int:
+    """★[2026-11-22 감사 A3] 오프라인 — ① 현재 미국 보유(ETF 포함) 전부가 CUSIP 사전에 있고 겹침 맵에 들어간다
+    ② 심은 유니버스: 빠진 티커는 겹침 맵에서도 빠진다
+    ③ 소속 표식: 현재 보유 = 'held' · 판 종목(유니버스 추적분) ≠ 'held'(판 종목을 '보유 겹침'으로 안 읽게)."""
+    ok = True
+
+    def check(cond, msg, detail=""):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"  {'✅' if cond else '❌'} {msg}" + ("" if cond or not detail else f" — {detail}"))
+
+    print("guru_flows --selftest")
+    with open(os.path.join(_HERE, "..", "portfolio.json"), encoding="utf-8") as f:
+        us_h = [h["ticker"].upper() for h in json.load(f)["holdings"]["us"]]
+    check(not _UNIVERSE_FALLBACK, "유니버스 = portfolio.json(폴백 아님)")
+    have = set(CUSIP_TICKER.values())
+    check(set(us_h) <= have, "현재 미국 보유 전부 CUSIP 사전에 있다(새 보유면 CUSIP 추가 필요)",
+          f"없음 {sorted(set(us_h) - have)}")
+    check(set(us_h) <= set(HOLDINGS_CUSIP.values()), "겹침 맵이 현재 보유(SPCX 포함)를 덮는다",
+          f"빠짐 {sorted(set(us_h) - set(HOLDINGS_CUSIP.values()))}")
+    planted = holdings_cusip(["NVDA", "SPCX"])                     # 심은 위반: AAPL을 유니버스에서 뺀다
+    check("037833100" not in planted and planted.get("84615Q103") == "SPCX",
+          "유니버스 밖 티커(AAPL)는 겹침 맵에서 빠지고 SPCX는 들어간다", str(planted))
+    check(all(MEMBERSHIP.get(t) == "held" for t in us_h), "소속 표식: 현재 미국 보유 = 'held'",
+          str({t: MEMBERSHIP.get(t) for t in us_h}))
+    sold = [t for t, k in MEMBERSHIP.items() if k == "track"]
+    gone = [t for t in ("AAPL", "META") if t not in us_h]           # 재편입하면 대상에서 빠진다(AAPL 12/4)
+    check(bool(gone) and not (set(sold) & set(us_h)) and all(MEMBERSHIP.get(t) != "held" for t in gone),
+          "소속 표식: 판 종목은 'held'가 아니다", str({t: MEMBERSHIP.get(t) for t in gone}))
+    print("✅ 통과" if ok else "❌ 실패")
+    return 0 if ok else 1
 
 
 def main() -> int:
@@ -383,7 +462,11 @@ def main() -> int:
     ap.add_argument("--quarters", type=int, default=4, help="분석할 최근 분기 수 (기본 4)")
     ap.add_argument("--json", action="store_true", help="구조화 JSON stdout")
     ap.add_argument("--emit", action="store_true", help="data/app/guru_flows.json 팩트 갱신")
+    ap.add_argument("--selftest", action="store_true",
+                    help="오프라인 자가검증 — 겹침 맵이 현재 보유를 덮고 판 종목은 추적으로만 [11/22 감사 A3]")
     args = ap.parse_args()
+    if args.selftest:
+        return _selftest()
 
     if args.cik:
         targets = [("custom", {"cik": args.cik, "name": args.cik})]

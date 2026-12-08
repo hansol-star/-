@@ -71,7 +71,7 @@ EDGAR_SUPPLEMENT_KEYS = ("edgar_supplement", "edgar_missing", "edgar_supplement_
 # ★[2026-11-22 감사 A7] 폴백 목록도 낡아 있었다 — 11/10 매도 MSFT·11/20 매도 두산로보·현대차·NAVER가 '보유'로 남고
 #   SPCX가 없었다(정본을 못 읽는 날 판 종목을 매일 수집). 이제 portfolio.json holdings(market_data.held_tickers)를
 #   먼저 보고, 그것도 못 읽을 때만 아래 리터럴(11/22 보유와 같은 값)을 쓴다.
-_HOLDINGS_FALLBACK = ["NVDA", "GOOGL", "ORCL", "MU", "AVGO", "SPCX", "005930.KS", "066570.KS"]
+_HOLDINGS_FALLBACK = ["NVDA", "GOOGL", "ORCL", "MU", "AVGO", "SPCX", "AAPL"]   # 12/6 v150 보유(ETF 제외 · 국내 0)
 
 
 def _holdings_fallback() -> list[str]:

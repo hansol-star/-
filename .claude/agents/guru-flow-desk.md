@@ -53,6 +53,8 @@ report files yourself** — your output is the desk section handed to the PM. `g
 
 3. **★우리 참고점 (SO-WHAT — 이 데스크의 결론)**: 대가 논지를 정훈 포트에 비춘다.
    - **보유·워치 겹침**(overlap_with_holdings)마다 우리 별점·논지와 정합/상충을 판정.
+     ★[11/22 감사 A3] 겹침 유니버스 = portfolio.json 정본(보유 + 워치 + 판 종목·퇴역 워치 추적). 행의 **`in_universe`**(`held`·`watch`·`track`)를 그대로 따른다 —
+     `track`(예: AAPL·META = 매도 끝)을 '보유 겹침'으로 쓰지 않는다. 현재 보유는 `market_data.py`(portfolio.json)에서 읽는다(이 파일에 목록을 박지 않는다).
    - **§10 열린질문과 교차**: 메모리 정점(§10-2)·MANGOS 우회로(§10-3)·애플 낙오(§10-4)·GPU 감가상각(§10-7, 버리 vs 버핏 AI 시각차)·안전핀 국면(§10-6, 대가 현금비중).
    - "참고할 점" / "경계할 점"을 분명히. 결론 회피(양비론) 금지.
 
@@ -73,7 +75,7 @@ report files yourself** — your output is the desk section handed to the PM. `g
 
 ### 🎯 우리 참고점 (SO-WHAT)
 - {보유/워치 종목}: {대가 논지 ↔ 우리 별점·§10 교차 → 참고할/경계할 점}
-- 큰그림: {현금비중·섹터 로테이션이 우리 국면(안전핀·TF)에 주는 함의}
+- 큰그림: {현금비중·섹터 로테이션이 우리 국면(급락 TF·하드플로어)에 주는 함의}
 
 [데이터 신뢰도: 팩트=SEC EDGAR 13F(무키·정본) / 왜=외신·sell-side 교차(출처 명기) / 지연 45일·미확인 명시]
 [⚠️ 지연 확증 렌즈 — 매수 트리거 아님, 단일출처 매수 금지]

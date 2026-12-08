@@ -25,7 +25,7 @@ description: 정훈의 일일 투자 포트폴리오 보고서 생성 파이프�
    git fetch origin main 2>/dev/null; git log origin/main --oneline -3
    git ls-tree origin/main docs/reports/ | grep -oE 'report_v[0-9]+' | sort -u | tail -3
    ```
-   로컬보다 origin/main이 앞서면 작업 브랜치에서 `git rebase origin/main`으로 정합 후 시작(로컬 `main` 브랜치는 unrelated 히스토리일 수 있어 체크아웃 금지). **새 보고서 번호 = origin 최신 버전 +1**(같은 날이라도 번호 겹치면 안 됨). 끝의 main 반영은 `git push origin HEAD:main` ref 직접 ff(연속성 규약 — CLAUDE.md 표준 절차).
+   로컬보다 origin/main이 앞서면 `python3 .claude/skills/portfolio-desk/scripts/git_sync.py --ff-only`로 체크아웃을 따라가게 한 뒤 시작한다(지금 체크아웃된 브랜치를 옮긴다 · dirty 파일은 3-way 병합 또는 보존). ★[2026-11-22 감사 K1] 舊 문언 *"작업 브랜치에서 `git rebase origin/main`"*은 **공유 워킹트리**(다른 세션·스케줄러가 동시에 쓴다)에서 남의 미완 파일을 깨거나 브랜치를 갈라 놓는다 — rebase·stash·브랜치 전환 금지. 로컬 `main` 체크아웃도 금지. **새 보고서 번호 = origin 최신 버전 +1**(같은 날이라도 번호 겹치면 안 됨). 끝의 main 반영 = §3 git 커밋(`git_sync.py -m`).
 1. **직전 상태 = `r2_brief.py` 1회** [9/10 — 복원 단계를 호출 하나로]: 최신 보고서의 STATE SNAPSHOT + tasks.json 미완 할일·**활성 오더만** + 보유/워치 등급 한 줄씩.
    ```bash
    python3 .claude/skills/portfolio-desk/scripts/r2_brief.py
@@ -34,11 +34,15 @@ description: 정훈의 일일 투자 포트폴리오 보고서 생성 파이프�
    - 직전 보고서 **전문**·tasks.json·stocks.json을 통째로 Read하지 않는다(9/10 R2: 전문 2만 자 + tasks 3만 자 + stocks 5회 재독 → 메인 59→94턴). 수정할 때만 해당 구간을 offset/Grep으로 연다. **같은 파일 재독 금지.**
    - 데스크는 백그라운드로 띄우고 완료 알림을 기다린다 — `ListAgents` 반복 확인 금지(턴마다 전체 컨텍스트를 다시 읽는다).
    - 보고서 본문은 **Write 1회로 완성**하고, validate FAIL만 핀포인트 Edit한다(섹션별 조각 Edit 금지).
-1b. **☁️ 클라우드 준비본 먼저 [9/10 분업 전환 — 정훈 지시]**: `git fetch origin main && git rebase origin/main` 후 **오늘자 `docs/prep/prep_{YYYY-MM-DD}.md`**(클라우드 C2가 평일 16:00에 만든 재료)가 있으면 그것을 **데스크 결과로 쓴다.**
+1b. **☁️ 클라우드 준비본 먼저 [9/10 분업 전환 — 정훈 지시]**: `git_sync.py --ff-only`(0단계) 후 **오늘자 `docs/prep/prep_{YYYY-MM-DD}.md`**(클라우드 C2가 평일 16:00에 만든 재료)가 있으면 그것을 **데스크 결과로 쓴다.**
    - prep이 덮은 데스크는 **재스폰하지 않는다** — prep ⓪ 현황표에서 실패한 수집·데스크, 또는 16:00 이후 급변(±3% 이상·신규 공시)만 보강한다.
    - prep에 **없는 것 = 로컬만 할 수 있는 것**: 토스 실계좌(`toss_snapshot.py`) · 별점/스코어 판정 · PM 종합·사견 · 지정가 오더북 · tasks.json 할일 · STATE SNAPSHOT. 이것만 쓰면 된다.
    - prep이 없으면(주말·C2 실패) 기존 절차대로 데스크를 돌린다. 정본 = `docs/routines.md` §C2.
-2. `docs/master.md` Read → 원가 고정·룰·워치리스트·일정의 source of truth.
+2. `docs/master.md` = 원가 고정·룰·워치리스트·일정의 source of truth — **필요한 §만** Grep/offset으로 연다
+   (§2 기준선·§4 워치리스트·§6 운영 제약·§8 일정 · §9 결정로그·§10 아젠다는 아래 2b·2c 도구로).
+   ★[2026-11-22 감사 E11] 舊 문언 *"master.md Read"*를 문자 그대로 따르면 30만 바이트·565줄(한 줄 최대 9천 자)을
+   여러 번 나눠 읽는다(Read 1회 한도 초과). 실제 PM 세션은 r2_brief·decisions.py로 대체하고 master는 수천 바이트만 썼다.
+   ⚠️ master §3의 룰 번호는 CLAUDE.md 리스크 룰 번호와 다르다 — 번호 대조표 = master §3 첫머리.
 2b. **결정 메모리 기계검색** — master §9(결정로그)·§10(전략 아젠다)은 사람용 산문 정본, 아래는 그 **기계 인덱스**(검색 가능 = 세션마다 손으로 안 훑어도 됨):
    ```bash
    python3 .claude/skills/portfolio-desk/scripts/decisions.py            # 열린 아젠다·미결 결정 전부 상기
@@ -50,8 +54,9 @@ description: 정훈의 일일 투자 포트폴리오 보고서 생성 파이프�
    **인지적 원인**이었다 — "과거에 같은 말을 몇 번 했는지"가 한 화면에 안 모였다.
    ```bash
    # ⭐2 이하 보유는 필수 (영구교정 8/2 '관망은 결정이 아니다'와 짝) — 반복 미집행을 눈에 보이게
-   python3 .claude/skills/portfolio-desk/scripts/memory_recall.py 현대차 --limit 8
-   python3 .claude/skills/portfolio-desk/scripts/memory_recall.py 두산로보 --limit 8
+   # 대상 = r2_brief 보유 등급 줄에서 ⭐2 이하인 종목 전부(없으면 생략) — 종목명을 여기 박지 않는다
+   # ★[2026-11-22 감사 E11] 舊 예시(현대차·두산로보)는 11/20 전량 매도 뒤에도 남아 매도된 종목을 회수시켰다
+   python3 .claude/skills/portfolio-desk/scripts/memory_recall.py <⭐2 이하 보유 종목> --limit 8
    # 그날 액션 임박 종목·쟁점만 추가로 (전 종목 호출 금지 — 컨텍스트만 먹는다)
    python3 .claude/skills/portfolio-desk/scripts/memory_recall.py MU --limit 8
    ```
@@ -102,13 +107,15 @@ python3 .claude/skills/portfolio-desk/scripts/order_check.py              # ★[
 정훈 포트폴리오에 맞춘 것이다. 서브에이전트를 **한 메시지에서 동시 호출**(Agent 툴 병렬)해 데이터를 모은다.
 
 **지역축 데스크 (지수·수급·시세)**
-- **kr-market-desk** (국장): 코스피·코스닥·외국인/기관/연기금 수급·국내 특징주 + 국내 보유 5 + 국내 워치 시세
-- **us-market-desk** (미장): S&P·나스닥·다우·필반·위험선호·미 특징주 + 미국 보유 11 + 미 워치 시세
+- **kr-market-desk** (국장): 코스피·코스닥·외국인/기관/연기금 수급·국내 특징주 + 국내 보유 + 국내 워치 시세
+- **us-market-desk** (미장): S&P·나스닥·다우·필반·위험선호·미 특징주 + 미국 보유 + 미 워치 시세
 
-**섹터축 데스크 (테마·펀더멘털·컨센서스, 지역 교차)**
-- **semi-ai-desk** (반도체·AI인프라): 삼성전자·NVDA·MU·AVGO / ANET·TSM·AMAT·AMD·CDNS·삼성전기·SK하이닉스
-- **power-physical-desk** (전력·인프라·피지컬AI): LG전자·두산로보·현대차 / 두산E·GEV·SK이노·한화에어로·한화오션·ISRG
-- **bigtech-platform-desk** (빅테크·플랫폼): META·MSFT·AAPL·GOOGL·ORCL·NAVER / 워치 없음  *(워치 9/29 개편 d218 · 10/12 d239 TMUS 제외)*
+**섹터축 데스크 (테마·펀더멘털·컨센서스, 지역 교차)** — 담당 종목 명단은 여기 박지 않는다.
+정본 = `portfolio.json` 보유·워치 항목의 `desk` 필드 → `market_data.desk_members('semi-ai'|'power-physical'|'bigtech-platform')`
+(보유 먼저·워치 다음 · ETF = 데스크 없음). 보유 종목 수 정본 = `validate_report.py` HOLDINGS·portfolio.json.
+★[2026-11-22 감사 — 유니버스 드리프트] 舊 이 블록은 종목 명단·보유 수(국내 5·미국 11)를 손으로 박아 11/20 정리
+(두산로보·현대차·NAVER)·11/13(MSFT·ANET)·9/23(AAPL·META) 매도 뒤에도 그 종목들을 데스크 담당으로 적고 있었다.
+- **semi-ai-desk** (반도체·AI인프라) · **power-physical-desk** (전력·인프라·피지컬AI) · **bigtech-platform-desk** (빅테크·플랫폼)
 
 **매크로·리서치·리스크 데스크**
 - **macro-desk**: 환율·금리·지표·유가·이벤트 캘린더
@@ -119,14 +126,20 @@ python3 .claude/skills/portfolio-desk/scripts/order_check.py              # ★[
 각 데스크가 섹션을 반환하면 PM이 종합한다. (데스크는 파일을 쓰지 않음 — PM이 모아서 작성.)
 **📖 [7/4 · ★9/9 개정] 공용 플레이북 — 전문 대신 데스크별 뷰**: 전 데스크(9개) agent 파일 Tasks 0 =
 `python3 .claude/skills/portfolio-desk/scripts/playbook.py --desk <이름>`.
-**왜**: 전문은 31,994자인데 데스크가 실제로 쓰는 건 **§1 공통(4,608) + 자기 §3(평균 1,450)**뿐이다.
-나머지 26,000자(§2 캘리브레이션 11,660 + 남의 데스크 §3 약 13,000)를 9개가 각자 읽고 있었다 —
-**전문 9회 287,946자 → 뷰 9개 96,591자 = 66% 절감**(실측).
+**왜**: 데스크가 실제로 쓰는 건 **§1 공통 + 자기 §3 + §2 교훈 요약**뿐인데 전문(9/9 31,994자)을 9개가 각자 읽고 있었다.
+크기는 문서가 자라면서 바뀐다 — **지금 크기 = `playbook.py --stats`가 정본**(숫자를 여기 박지 않는다).
+★[2026-11-22 감사 E9] 9/9 '뷰 약 1만 자'가 11/22엔 데스크당 1.9만~2.2만 자로 불었고 약 65%가 §2(PM용 성과 서사)였다
+→ 데스크 뷰의 §2 = **최신 4회차의 '⇒ 데스크 지침/규율' 줄 + 이 데스크 키워드 문단(최신 2회차) + 과거 헤드라인**.
+(도입 당시 데스크 9개 합 약 -35% — 지금 값은 `--stats`) · PM 뷰는 그대로(최신 2건 전문) · `--keep-full N` = 舊 동작 · 자가검증 = `playbook.py --selftest`.
 ⚠️ **정본은 여전히 `docs/desk_playbook.md`** — 교훈 append는 원문에 한다(§4 지속 학습 루프).
-⚠️ §2는 **최신 2건 전문 + 과거 헤드라인**으로 남긴다(통째로 버리면 같은 편향을 반복한다).
-소스 우선순위(6/16) 정본도 이 파일 §1. PM도 종합 전 §2·§3 확인.
-**[7/4 정훈 지시] 데스크별 모델 배분** — 지역(kr·us)+매크로+리스크+리서치 = **sonnet**(스크립트 정리·룰체크·태깅,
-opus 불필요·토큰 절감) / 섹터 3개(semi-ai·power-physical·bigtech) = **opus**(테마 종합·컨센서스 판단, 별점·스코어에 직결).
+⚠️ R3가 §2에 데스크 교훈을 남길 땐 **`⇒ **데스크 지침**:`** 표식으로 쓴다 — 표식이 없으면 데스크 뷰엔 헤드라인만 간다
+   (표식이 하나도 안 잡히면 playbook.py가 최신 1건 전문으로 폴백 + stderr 경고).
+소스 우선순위(6/16) 정본도 이 파일 §1. PM도 종합 전 §2·§3 확인(`--desk PM`).
+**데스크 모델 배분 [7/15 정훈 승인 — 정본 = CLAUDE.md '너의 역할']** — **9개 데스크 전부 `sonnet`**(guru-flow 포함).
+별칭 `sonnet`이 가리키는 실제 모델은 바뀐다(11/19~21 데스크 실측 = Sonnet 5.5) — 실측 ID는 R3 캘리브레이션 기록에 남긴다.
+섹터 3개(semi-ai·power-physical·bigtech)의 opus 복귀는 **R3 캘리브레이션에서 품질 저하가 감지될 때만**(롤백 조건부) — 복귀도 agent 파일 `model:`만 바꾼다.
+⚠️ **Agent 호출에 `model` 파라미터를 넘기지 않는다** — 호출 파라미터가 agent 정의 파일의 `model:`보다 우선해서 정책을 조용히 덮는다. 모델은 정의 파일이 정한다.
+★[2026-11-22 감사 AX-F-02/E7] 舊 이 줄은 7/4안(*"섹터 3개 = opus"*)을 현행처럼 적고 있었다(7/15에 전부 sonnet으로 개정됨).
 **메인 보고서(R2)가 인라인 스폰하는 데스크 = 지역(kr·us)+매크로+리스크 4개(항상)**. **research-feed는 인라인 스폰 안 함 — R1 프리페치 캐시 소비**(§2c). 섹터 3종은 아래 트리거일 때만.
 **★[9/9 기계화] 섹터 데스크 스폰은 먼저 게이트를 돌려 판정한다 — 습관으로 전부 띄우지 말 것:**
 ```bash
@@ -172,7 +185,7 @@ python3 .claude/skills/portfolio-desk/scripts/market_log.py   # [7/19] 오늘 �
 # (선택) charts.py — 비중/수익률 PNG(dataviz 검증팔레트·한글). matplotlib 있으면 생성·없으면 자동 스킵(웹). 로컬 이전 후 활성.
 python3 .claude/skills/portfolio-desk/scripts/build_dashboard.py   # [7/20] data.js+폭풍점수 → 자체완결 HTML 대시보드(output/dashboard.html) → Artifact 툴로 발행하면 사이드패널 열람·공유. matplotlib PNG 대체(웹서도 뜸·다크대응). 템플릿=assets/dashboard_template.html
 ```
-- **📋 국내 수시공시 (보유 KR 5종목 · [7/30 신설])** — 리스크룰 2 '펀더 훼손' 판정의 유일한 장치:
+- **📋 국내 수시공시 (국내 보유 전종목 — 수는 portfolio.json 정본 · [7/30 신설])** — 리스크룰 2 '펀더 훼손' 판정의 유일한 장치:
   ```bash
   python3 .claude/skills/portfolio-desk/scripts/dart_disclosure.py --days 7 --save --watch   # [9/29] 워치 종목 공시까지(워치 산문 방치 9/22 교훈)
   python3 .claude/skills/portfolio-desk/scripts/dart_disclosure.py --insider   # 임원 보유증감 합산
@@ -186,7 +199,7 @@ python3 .claude/skills/portfolio-desk/scripts/build_dashboard.py   # [7/20] data
   python3 .claude/skills/portfolio-desk/scripts/insider_us.py --major     # 5% 대량보유 13D/13G(국내 --major와 짝)
   ```
   **재량적 매수(P)만 신호**로 읽는다 — 매도(S)는 대부분 10b5-1 사전약정이라 비관 신호가 아니다.
-- **📋 미국 수시공시 8-K (보유 US 9종목 · [8/5 신설·배선]) — `dart_disclosure`의 미국 짝**:
+- **📋 미국 수시공시 8-K (미국 보유 전종목 — 수는 portfolio.json 정본 · [8/5 신설·배선]) — `dart_disclosure`의 미국 짝**:
   ```bash
   python3 .claude/skills/portfolio-desk/scripts/edgar_search.py --events --days 30
   ```
@@ -294,13 +307,13 @@ python3 .claude/skills/portfolio-desk/scripts/build_dashboard.py   # [7/20] data
 ## 6. 강세 vs 신중 디베이트   ← 각 1단락 맞세움 (TradingAgents 차용)
 ## 7. PM 종합 (최종)
    - 오늘의 한 줄 결론
-   - 보유 전종목 표(현재 15 — 정본 = validate_report.py HOLDINGS·portfolio.json): 현재가 | 수익률(원가 대비, master.md 원가로 계산) | 목표가 | 매수존 | ⭐(1~5) | **스코어(0~100)** | 한줄코멘트
+   - 보유 전종목 표(종목 수는 숫자로 박지 않는다 — 정본 = validate_report.py HOLDINGS·portfolio.json · 11/22 감사: 舊 '현재 15'가 실제 9와 어긋났다): 현재가 | 수익률(원가 대비, master.md 원가로 계산) | 목표가 | 매수존 | ⭐(1~5) | **스코어(0~100)** | 한줄코멘트
      - **★[10/6 정훈 승인] 기술 컬럼 고정**: 보유·워치 표에 `기술(MA50/MA200·스테이지·바이어스)` 컬럼을 넣는다 — 형식 `MA50 +7.0% / MA200 +20.9% · S2 · 강세 8/0 · RSI 55`. **PM이 직접** `chart_read.py --json --tickers <보유+워치>`를 돌려 채운다(데스크에 맡기면 '차트 미수집'으로 빠진다 — 10/6 실사고: 7/21에 만든 도구가 풀표에 자리가 없어 한 번도 본문에 안 실렸다). 측정 전용 — 별점·룰·매수존 불변. 누락은 `validate_report.check_tech_column` WARN.
      - **스코어 = 정량 채점**(별점의 근거 숫자). 검증된 방법론 렌즈(오닐 CANSLIM·미너비니 추세템플릿·드러켄밀러 매크로)로 채점.
        환산 고정: **85~100=⭐5 / 70~84=⭐4 / 55~69=⭐3 / 40~54=⭐2 / <40=⭐1.** 별점↔스코어 어긋나면 근거 재점검.
        상세 채점 기준은 `stock-deepdive` 스킬의 "검증된 방법론 체크리스트" 참조(두 스킬 동일 기준 사용).
    - 워치리스트 표 (활성 종목만)
-   - **🎯 지정가 오더북 (핵심·액션 임박만) [2026-06-28 정훈 지시]**: 서술형("눌림·관망") 말고 **실제 가격 지정가**로. 미니표 = 종목 | 액션(매수/트림) | **지정가(실제 원화·달러)** | 수량(정수/소수점) | 폰창 예약방식 | 발동조건 | **기대수익률(익절 후보가) [7/2 룰2 보강 — 매수 오더 필수 병기, 도달 시 일부 익절 디폴트 검토]**. 대상 = 그날 액션 임박 핵심 5~8종(예 AAPL 트림·NAVER/삼성 매수·GOOGL 재배치·META/AVGO 3차·두산E 돌파·SK ADR). 가격조건은 `portfolio.json` `alerts`에 미러(triggers.py 자동발동)·`tasks.json` `orders`에 `status:계획`으로 등록. 나머지 종목은 풀표 매수존/트림 컬럼으로 갈음.
+   - **🎯 지정가 오더북 (핵심·액션 임박만) [2026-06-28 정훈 지시]**: 서술형("눌림·관망") 말고 **실제 가격 지정가**로. 미니표 = 종목 | 액션(매수/트림) | **지정가(실제 원화·달러)** | 수량(정수/소수점) | 접수방식(장중 지정가·예약 · 국내 애프터마켓은 지정가만) | 발동조건 | **기대수익률(익절 후보가) [7/2 룰2 보강 — 매수 오더 필수 병기, 도달 시 일부 익절 디폴트 검토]**. 대상 = 그날 액션 임박 핵심 5~8종(예: 매수존 근접 미국 트랙 종목 지정가 · 미국 트랙 VOO 몫 · 룰8 정리 신호 종목 매도 — 종목명은 그날 판정으로 채운다 · ★2026-11-22 감사: 舊 예시 AAPL·NAVER·META·두산E는 이미 매도·워치 제외된 이름이었다). 가격조건은 `portfolio.json` `alerts`에 미러(triggers.py 자동발동)·`tasks.json` `orders`에 `status:계획`으로 등록. 나머지 종목은 풀표 매수존/트림 컬럼으로 갈음.
    - 제안 액션 (매수/매도/홀딩/관망 + 근거, 강세·신중 양쪽 시각)
    - 현금 배분 플랜 (잔액 기준, 이벤트 연동, 3분할 원칙)
    - 지켜볼 것 (트리거·일정 캘린더 2주)
@@ -345,9 +358,10 @@ python3 .claude/skills/portfolio-desk/scripts/build_dashboard.py   # [7/20] data
 - **루틴(무인) 시**: outlook/index_forecast/forecast/할일을 당일 상태로 새로 채워 넣는다(전망은 매일 바뀜). 완료된 할일은 다음날 자동 정리(done 지나간 today는 비우거나 week→완료처리).
 
 고정 제약(항상 반영 — 상세는 CLAUDE.md / master.md):
-- 정훈 폰 가용 **17:30~20:50 KST**. 야간 지표는 사전 조건부 룰로 베이킹, 당일 밤 트리거 금지.
-- 토스 시간외단일가 16:00~18:00 → 정훈 겹침 17:30~18:00. 美 분수주=시장가/정수주=지정가.
-- 한은 점도표 = **2026.2월부터 발표**(2·5·8·11월 공개, 연준과 별개 제도 — 7/7 정정, 비발표월 금통위엔 없음). LG전자 손절선 없음. **매수 = 룰1 분할 매수**(★10/1 d223 — 국내: 코스피 고점대비 -20% 이하에서 원화 6회 균등 분할·룰6 우선 / 미국: 달러 3회 분할 · S&P500 폭풍 ≥70%ile이면 그 회차 연기) — 舊 낙폭 사다리(7/30~9/30)·舊 "안전핀 7,500 하회 시 동결"은 폐기.
+- 정훈 폰 = **평일(월~금) 상시 보유 · 주말만 제외**(★9/3 정훈 갱신 · 상시 보유 ≠ 상시 감시 — 즉시성이 필요한 액션만 실시간). 야간 지표는 사전 조건부 룰로 베이킹, 당일 밤 트리거 금지.
+- 국내 장(★9/14 KRX 개편): **프리마켓 07:00–07:50 · 정규 09:00–15:30 · 애프터마켓 16:00–20:00**(정규장과 같은 실시간 접속매매·전일종가 ±30% · **지정가만 · ETF 등 제외**). 미국 정규 22:30–05:00. 美 분수주=시장가/정수주=지정가. 정본 = CLAUDE.md 운영 제약.
+  ★[2026-11-22 감사 AX-F-01/E1] 舊 이 두 줄은 6/25 폰창(17:30~20:50 · 9/3 폐기)과 舊 시간외단일가(16:00~18:00 · ~9/13 · 9/14 애프터마켓으로 대체)를 '고정 제약'으로 적어, 국내 오더를 저녁 30분 창 기준으로 설계하게 했다.
+- 한은 점도표 = **2026.2월부터 발표**(2·5·8·11월 공개, 연준과 별개 제도 — 7/7 정정, 비발표월 금통위엔 없음). LG전자 손절선 없음. **매수 = 룰1 분할 매수**(★10/1 d223 — 국내: 코스피 고점대비 -20% 이하에서 원화 6회 균등 분할·룰6 우선 — ★11/20 d284 안 C = **국내 트랙 집행 0원, 원화는 달러로** / 미국: 달러 3회 분할 · VOO 45% 전엔 회차 절반 이상 VOO · S&P500 폭풍 ≥70%ile이면 그 회차 연기) — 舊 낙폭 사다리(7/30~9/30)·舊 "안전핀 7,500 하회 시 동결"은 폐기.
 
 ### ⭐ 정훈 선호 "최종보고" 형식 [2026-06-17 확정 — 매 보고서 이 느낌으로]
 정훈은 위 데스크 분석을 다 돌린 뒤, **마지막에 아래 한 장짜리 "최종보고"를 항상 첨부**하길 원한다.
@@ -431,9 +445,15 @@ python3 .claude/skills/portfolio-desk/scripts/portfolio_stats.py      # 상관·
    - **🤖 루틴(무인 스케줄) 시**: FAIL이면 고쳐줄 사람이 없으니 **스스로 교정 후 재검증**(빈 컬럼 채움·stale 버전 갱신 등 자동수정 가능한 건 끝까지 고친다). 정성 판단이라 자동수정 불가한 WARN(별점↔스코어 등)은 **STATE SNAPSHOT에 한 줄 명기하고 그대로 머지** — 무인이라 보는 사람이 없으니 멈추는 것보다 '검증 결과를 안고 완결'이 낫다. 커밋 메시지 끝에 `[validate PASS]` 또는 `[validate WARN n]` 표기로 흔적을 남긴다.
 3. **git 커밋**(연속성의 백본 — 구버전은 git 히스토리에 남으므로 archive 폴더 불필요):
    ```bash
-   git add docs/ data/app/ app/data.js && git commit -m "보고서 v{N} {날짜}: {한줄요약}"
+   git status --short        # 이번 보고서가 바꾼 파일 확인 — 다른 세션·스케줄러의 미완 파일은 빼고 내 것만 고른다
+   python3 .claude/skills/portfolio-desk/scripts/git_sync.py -m "보고서 v{N} {날짜}: {한줄요약}" \
+     docs/reports/report_v{N}_{날짜}.md data/app/tasks.json data/app/stocks.json app/data.js CLAUDE.md   # ← 실제로 바꾼 파일만 나열
    ```
-   정훈이 푸시를 원하면 `git push`. (자동 스케줄링 워크플로는 자동 커밋·푸시함.)
+   `git_sync.py -m`이 origin/main 위 커밋 하나로 올리고(=main 반영·푸시 · CLAUDE.md 연속성 규약상 묻지 않고 자동) 로컬 체크아웃을 따라가게 한다.
+   **파일 경로만** — 디렉터리(`docs/`·`data/app/`)·`git add -A`·`.`·글롭은 git_sync도 거부하고 git-write-guard 훅도 막는다.
+   `stale_conflict`가 나오면 그 파일을 남이 그 사이 바꿨다는 뜻이다 → 손으로 합친 뒤 `git_sync.py --resolved <파일>` 후 다시 올린다.
+   ★[2026-11-22 감사 K1 후속] 舊 절차 `git add docs/ data/app/ app/data.js && git commit`은 공유 워킹트리에서 다른 세션의 미완 파일까지
+   담았고(디렉터리 add), 옛 판 위 수정을 그대로 커밋해 업스트림을 되돌릴 수 있었다(5a12e8de·502640af) — 지금은 훅이 막는다.
 4. 보고서 끝 **STATE SNAPSHOT**을 (a) 파일 안에 포함 + (b) 채팅에도 출력:
 
 ```

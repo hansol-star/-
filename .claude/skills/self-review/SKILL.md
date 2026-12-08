@@ -11,8 +11,8 @@ description: 자가 품질점검·콜 검증 루프. 과거 보고서에서 내�
 
 ## 언제 도나
 - 정훈이 "콜 점검 / 내 분석 맞았어? / 별점 잘 맞췄나 / 스코어카드" 요청 시 즉시.
-- **주말 캘리브레이션 루틴 R4(토 09:00) = 이 스킬의 1차 트리거**(`docs/routines.md`). 캘리브레이션 부채를 매주 청산.
-- **주간 첫 보고서** 또는 큰 장세 변화 뒤 캘리브레이션이 필요할 때(portfolio-desk §7에서 연결). R4가 돌았으면 중복 생략 가능.
+- **주말 캘리브레이션 루틴 R3(토 09:00 · 클라우드 트리거) = 이 스킬의 1차 트리거**(`docs/routines.md` R3 — ★[11/22 감사 D7] 舊 표기 'R4'는 오기). 캘리브레이션 부채를 매주 청산.
+- **주간 첫 보고서** 또는 큰 장세 변화 뒤 캘리브레이션이 필요할 때(portfolio-desk §7에서 연결). R3가 돌았으면 중복 생략 가능.
 - 무거운 데스크 파이프라인은 안 돈다 — 과거 콜 vs 실제 비교에 집중.
 
 ## 0. 기계 채점 먼저 (자동화 — reflection 정량화)
@@ -37,6 +37,10 @@ python3 .claude/skills/portfolio-desk/scripts/missed_moves.py             # 놓�
 python3 .claude/skills/portfolio-desk/scripts/sizing_backtest.py --symbol ^KS11   # [7/21] 변동성타겟 사이징 캘리브레이션(전이력 MDD·샤프·CAGR 대가). vol_sizing 곡선이 실제 낙폭을 줄이는지 주간 점검
 python3 .claude/skills/portfolio-desk/scripts/signal_score.py --pooled            # [7/22] 기술신호 예측력 채점(edge vs 기준선) — 13지표가 장식인지 매주 재검증, 결과는 ta_methodology.md §4b 갱신
 ```
+- ⚠️ **[11/22 감사 D7] 주간 R3(클라우드) 필수 산출물 = `multiple_backtest.py --save` → `data/app/multiple_bands.json`.**
+  11/21 R3가 이 한 줄을 건너뛰어 밴드가 11/7 값에 굳었고 `check_target_multiple`이 낡은 밴드로 목표가 배수를 판정했다.
+  **R3 커밋 파일 목록에 `data/app/multiple_bands.json`이 없으면 그 R3는 미완이다** — 커밋 전에 이 파일의 `updated`가 오늘인지 확인한다
+  (SEC EDGAR 무키 — 클라우드에서 돈다 · 실패하면 사유를 R3 보고에 적고 넘긴다. 배수 밴드 *변경 승인*은 여전히 정훈 — 원장 갱신은 측정이다).
 - 원장 = `data/app/calls_log.jsonl` (구조화된 콜의 시계열, git 히스토리에서 백필·보고서마다 `--append` 누적).
 - **Brier proper score**(외부 예측연구 차용): 별점→내재확률(⭐5=.85…⭐1=.15) 매핑 후 실현방향 대비 Brier. 무정보(0.5고정=0.25)보다 **높으면 과신** 신호. 버킷별 '표현확신 vs 실제상승률' 갭으로 ⭐4~5 과신/⭐1~2 과소를 숫자로 본다.
 - **손익비·기대값** [8/24 신설]: Brier·방향적중이 *"맞췄나"* 를 본다면 이건 *"맞췄을 때 얼마나 벌고 틀렸을 때 얼마나 잃나"* 를 본다.
@@ -161,7 +165,7 @@ score_calls.py 정량 결과 + 사람 해석을 `docs/research/call_scorecard.md
 ## 5. 자가수정 — 교정 제안 (자동 변경 ❌)
 체계적 편향이 보이면 **구체적 교정안**을 PM/정훈에게 제시(영상의 "90점 미만이면 코드 수정" 착안, 단 정훈 승인 후 반영):
 - 별점이 한쪽으로 쏠리거나(전부 4~5) 캘리브레이션 역전 → `stock-deepdive`의 방법론 체크리스트·환산기준 조정 제안.
-- 특정 종목 전망이 반복해서 빗나감 → `docs/holdings_outlook.md` 해당 종목 전망 갱신 제안.
+- 특정 종목 전망이 반복해서 빗나감 → **`data/app/stocks.json` 해당 종목 카드**(앱 정본) + 다음 보고서 풀표에 전망 갱신 제안. ★[11/22 감사 A10] `docs/holdings_outlook.md`는 9/17(v95) 보관본이라 고치지 않는다.
 - 사실 오류 발견 → 즉시 `docs/master.md` §7 영구교정 + STATE SNAPSHOT(추측 아닌 검증된 정정만).
 - 변경은 정훈 확인 후. 검증된 정정(사실 오류)만 예외적으로 바로 기록.
 
@@ -200,7 +204,9 @@ python3 .claude/skills/portfolio-desk/scripts/performance.py --from 2026-08-01
 ```bash
 python3 .claude/skills/portfolio-desk/scripts/validate_report.py --coverage
 python3 .claude/skills/portfolio-desk/scripts/guard_selftest.py --coverage   # [8/24] 음성테스트 없는 가드 = 초록불 진위 미확인
-python3 .claude/skills/portfolio-desk/scripts/memory_embed.py --build --quiet    # [9/1] 의미검색 인덱스 주간 재생성(원장이 늘면 낡는다)
+# ⚠️ memory_embed = **로컬 전용**(bge-m3 로컬 모델 — 클라우드 R3 금지 도구) · ★[11/22 감사 D7] 주인 = 로컬 캐치업(`.claude/routines/catchup.ps1` — 인덱스가 원장보다 낡았을 때만 하루 1회).
+#   클라우드 R3에선 돌리지 말고 `check_memory_index` WARN만 확인한다. 로컬 대화형 세션에서 수동 갱신할 때만:
+python3 .claude/skills/portfolio-desk/scripts/memory_embed.py --build --quiet    # [9/1] 의미검색 인덱스 재생성(원장이 늘면 낡는다 · 로컬 전용)
 python3 .claude/skills/portfolio-desk/scripts/memory_recall.py <종목|주제> --semantic  # [9/1] 어휘 일치 + 의미검색 하이브리드 회수
 python3 .claude/skills/portfolio-desk/scripts/wiring_audit.py --features     # [8/24] 스크립트는 불리는데 그 기능은 안 불리는 것
 ```

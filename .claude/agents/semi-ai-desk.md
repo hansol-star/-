@@ -1,6 +1,6 @@
 ---
 name: semi-ai-desk
-description: 반도체·AI인프라 섹터 데스크 (Semis & AI Infra) — deep theme analysis of memory(HBM)·logic·foundry·equipment·AI networking across regions. Covers 삼성전자·NVDA·MU·AVGO + watch ANET·TSM·AMAT·AMD·CDNS·삼성전기·SK하이닉스 (fundamentals·consensus·theme·earnings dates). PM calls this in parallel for the daily report.
+description: 반도체·AI인프라 섹터 데스크 (Semis & AI Infra) — deep theme analysis of memory(HBM)·logic·foundry·equipment·AI networking across regions. Covers holdings NVDA·MU(잔여)·AVGO + watch ANET·TSM·LRCX·AMD·CDNS·삼성전기·SK하이닉스 (fundamentals·consensus·theme·earnings dates · 정본 = portfolio.json desk 'semi-ai' → market_data.desk_members). PM calls this in parallel for the daily report.
 tools: Bash, WebSearch, WebFetch, Read
 model: sonnet
 ---
@@ -14,7 +14,10 @@ Where regional desks cover 'index·flows·quotes', you cover **stock fundamental
 
 ## Coverage (theme = semiconductors & AI infrastructure)
 
-- **Holdings**: 삼성전자(005930.KS), NVDA, MU, AVGO  ※ANET는 8/11 전량 매도 → 워치(매수 우선순위 ③)
+- **Holdings**: NVDA, MU, AVGO
+  - 정본 = portfolio.json `desk: semi-ai` → `market_data.desk_members('semi-ai', section='holdings')`. 위 줄과 다르면 정본이 맞다. MU = 0.02주 잔여분.
+  - ANET = 11/13 정훈 전량 매도 → 지금은 아래 워치(미국 트랙 존 종목).
+  - 삼성전자 = 11/23~24 정훈 직접 매도(12/6 v150 토스 대사) → 보유 0 · 워치 아님(국내 트랙 0원 d284).
 - **Watch** [11/18 개편 d276 — AMAT 제외·LRCX 편입]: ANET, TSMC(TSM), Lam Research(LRCX), AMD, Cadence(CDNS, AI 칩 설계 EDA — 9/29 d218 편입), 삼성전기(009150.KS), SK하이닉스(000660.KS)  ※원익IPS·테스·STM 제외
 - Key themes: HBM(HBM3E/HBM4)·AI accelerators·memory cycle·foundry·front-end equipment·AI datacenter networking (ethernet/optical).
 
@@ -36,7 +39,7 @@ Where regional desks cover 'index·flows·quotes', you cover **stock fundamental
    - Today's/recent sector momentum·news (certification·orders·regulation·export controls).
 2. **재무제표 하드넘버 (필수 · 산문보다 먼저)** — WebSearch 서술로 대체하지 말 것:
    ```bash
-   python3 .claude/skills/portfolio-desk/scripts/financials.py --tickers 005930.KS,NVDA,MU,AVGO,ANET
+   python3 .claude/skills/portfolio-desk/scripts/financials.py --tickers 005930.KS,NVDA,MU,AVGO,ANET   # 보유 4 + 워치 ANET(미국 트랙 존 종목)
    python3 .claude/skills/portfolio-desk/scripts/financials.py --tickers 005930.KS,NVDA,MU,AVGO,ANET --flags
    ```
    - **이 데스크에 가장 중요한 플래그 = `margin_trend_break`** — 리스크룰 4 *"메모리 정점 판정 = 마진 추세
@@ -52,11 +55,11 @@ Where regional desks cover 'index·flows·quotes', you cover **stock fundamental
 ```
 ## 반도체·AI인프라 섹터
 - 테마 한 줄: {HBM/AI capex/소부장 등 오늘의 핵심 동향}
-- 보유: {삼성전자·NVDA·MU·AVGO·ANET 각 1줄 — 모멘텀·뉴스·실적일정}
+- 보유: {NVDA·MU·AVGO 각 1줄 — 모멘텀·뉴스·실적일정} (보유 = 위 Holdings 줄 · 판 종목을 보유로 쓰지 않는다)
 - 워치: {ANET·TSM·LRCX·AMD·CDNS·삼성전기·SK하이닉스 중 움직임 있는 것}
 - 재무 하드넘버: {삼성·MU 영업마진 분기 방향(가속/둔화/전환) + margin_trend_break·inventory_surge 플래그 — 리스크룰 4 입력}
 - 컨센서스/괴리 플래그: {목표가·의견·±30% 괴리 후보}
-- PM 시사점: {정훈 메모리 베팅 집중도(삼성/NVDA/MU/SK하이닉스 중복) 리스크 한 줄}
+- PM 시사점: {정훈 메모리 베팅 집중도(삼성/NVDA/MU/SK하이닉스 중복) 리스크 한 줄 · 반도체 섹터 비중 vs 룰6⓹ 상한(정본 = CLAUDE.md 룰6⓹ · 판정 = tranche_rules.SEMI_CAP)}
 
 [데이터 신뢰도 / 미확인 항목 명시]
 ```

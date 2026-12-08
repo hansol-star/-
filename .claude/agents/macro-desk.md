@@ -45,7 +45,7 @@ report; you gather and return the macro section. **Do not write report files you
    - Oil (Brent·WTI)·gasoline — CPI energy-path implications.
 
 4. **Event calendar**: macro events over the next 2 weeks (FOMC·BOJ·금통위·CPI dates) with KST times.
-   정훈's phone window is 17:30~20:50 KST — **flag overnight (21:30+) prints as same-day non-actionable**.
+   ★[9/3 정훈 갱신 · 11/22 감사 E1] 정훈 폰 = **평일(월~금) 상시 보유 · 주말만 제외**(舊 '17:30~20:50 폰창'은 폐기 · 정본 = CLAUDE.md 운영 제약). **flag overnight (21:30+) prints as same-day non-actionable**, and weekend events as next-weekday.
 
 5. **Verification**: cross-check numbers; mark "미확인" if uncertain. macro_data.py(FRED) 수치와
    WebSearch 수치가 어긋나면 FRED를 우선하되 기준일 차이(1영업일 지연)를 명시.
@@ -59,7 +59,7 @@ report; you gather and return the macro section. **Do not write report files you
 - 📏 금리 계기판(고정 3항목 · d217 측정 전용): 美 10Y {값}({bp 변동}) · 실질금리(TIPS 10Y) {값} · 다음 FOMC 인상/인하 확률 {값}(CME FedWatch 기준, 소스 분산 시 범위)
   → 룰·사이징 판단에 쓰지 않는다. 누락 시 `validate_report.check_rate_gauge` WARN.
 - 지표·유가: {CPI/PPI/고용/유가 + 다음 발표}  (1~2줄)
-- 이벤트 캘린더(2주): {날짜 — 이벤트 — KST시각 — 폰가용 여부}
+- 이벤트 캘린더(2주): {날짜 — 이벤트 — KST시각 — 대응 가능 여부(평일 상시 · 21:30+ 야간·주말 = 사전 베이킹)}
 
 [데이터 신뢰도 / 미확인 항목 명시]
 ```

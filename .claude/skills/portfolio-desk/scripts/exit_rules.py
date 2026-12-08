@@ -189,6 +189,16 @@ def _last_close(ticker):
     return last
 
 
+def _last_date(ticker):
+    """_last_close가 읽은 봉의 날짜 — 캐시가 낡으면 원가대비가 조용히 틀린다(12/8 v152: 12/4 종가로 계산)."""
+    p = os.path.join(ROOT, "data", "history", ticker.replace("^", "_").replace("=", "_") + ".csv")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        ds = [r["date"] for r in csv.DictReader(f) if r.get("close")]
+    return ds[-1] if ds else None
+
+
 def _flag_ends(f: dict, ends: list) -> list:
     """종목 단위 margin_suspect 플래그가 가리키는 분기말 — end/quarter 키 → 메시지 속 분기말 → 못 찾으면 최신 분기."""
     where = str(f.get("end") or f.get("quarter") or "")
@@ -258,6 +268,7 @@ def evaluate(today=None):
                       "q_ends": [x["end"] for x in qs[:3]],
                       "q_suspect": [x["suspect"] for x in qs[:3] if x["suspect"]],
                       "fin_as_of": (fin.get(t) or {}).get("as_of"), "eps_date": eps_date,
+                      "price_date": _last_date(t),
                       "r2": r2.get("score")})
             rows.append(j)
     return {"date": today.isoformat(), "rule": "룰8 d282 — A EPS90≤-10% · B 분기마진 2연속↓ · C 룰2≥2/3(금융 1/1) · 2개 이상=정리 · -20%=재점검",
@@ -275,6 +286,8 @@ def show(res):
     ew = eps_stale_why(res.get("eps_date"), res.get("date"))
     print(f"   입력: EPS 스냅샷 {res.get('eps_date') or '없음'}{' ⚠️ ' + ew + ' → A 결측' if ew else ''}"
           f" · 재무 갱신 {res.get('fin_updated') or '미상'}")
+    pds = sorted({r["price_date"] for r in res["rows"] if r.get("price_date")})
+    print("   가격 기준일: " + (" · ".join(pds) or "없음") + " (낡았으면 history_backfill.py 먼저)")
     print(f"{'종목':<10}{'원가대비':>9}  {'A EPS90':>9} {'B 분기마진(최신→)':<22}{'C 룰2':<14}{'판정':<6}")
     for r in res["rows"]:
         if r["verdict"] == "제외":

@@ -1,7 +1,7 @@
 {
  "_comment": "종목별 분석 정본 (사람·앱이 함께 읽음). 보고서 갱신 시 여기 stars/target/buy_zone/trim/outlook/comment/issues 를 최신 보고서값으로 업데이트한 뒤 build_app_data.py 재실행. 원가·수량 정본은 portfolio.json, 사람용 서술 정본은 docs/master.md.",
- "as_of": "2026-12-07 17:1x",
- "source_report": "docs/reports/report_v151_2026-12-07-r2.md",
+ "as_of": "2026-12-08 17:1x",
+ "source_report": "docs/reports/report_v152_2026-12-08.md",
  "stocks": {
   "NVDA": {
    "outlook": "core",
@@ -634,13 +634,13 @@
    "target_basis": "산정일 2026-12-06 · target_reset(낙관k 0.25) · 12M 중심 = 현재가 $345.87 × (1 + 컨센여력 0.4% × 0.75) · 앵커 = 컨센 $347.36(n=38, consensus.json 2026-12-06 14:06) · 플래그 inventory_surge",
    "buy_zone": "없음 — 재량 칸(ORCL·SPCX·AAPL 6.7% > 5%) · 컨센 $347 ≈ 현재가",
    "trim": "보유 — 정리 = 룰8(0/3 정상 · A 결측) · 고정 % 익절 없음(룰4)",
-   "fund_subscore": 61.9,
-   "fund_subscore_synced": "2026-12-06",
+   "fund_subscore": 60.7,
+   "fund_subscore_synced": "2026-12-08",
    "as_of": "2026-12-06",
    "prose_as_of": "2026-12-06",
    "source_report": "docs/reports/report_v150_2026-12-06.md",
    "comment": "[v150 12/6 신규] 12/4 정훈 직접 $50 시장가(0.142804주 @$349.78 · 주간 14:33 주문 → 23:30 체결) · $345.87(-0.28%) · 9/23 d210 전량 매도 후 재편입 · FY26 매출 $478.8B(+15.1%)·영업마진 33.0%(상승)·FCF $136.1B · 12월 분기 가이드 +7~10%·총마진 가이드 컨센 미만(UBS) · 재고 +154% vs 매출 +11.7%(메모리 선매입 추정 · 원인 미확인) · 컨센 $347(38명) = 여력 +0.4%",
-   "score_rationale": "[v150] 60 = 펀더 61.9 · 마진 상승·FCF 압도 vs 재고 급증·리비전 하향 우세(5:10)·여력 0 · ⭐3",
+   "score_rationale": "[v150] 60 = 펀더 60.7 · 마진 상승·FCF 압도 vs 재고 급증·리비전 하향 우세(5:10)·여력 0 · ⭐3",
    "issues": [
     {
      "date": "2026-12-06",

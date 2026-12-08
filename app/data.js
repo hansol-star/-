@@ -1,22 +1,22 @@
 // 자동 생성 — build_app_data.py. 직접 수정 금지.
 window.APP_DATA = {
-  "generated_at": "2026-12-08 18:24 KST",
+  "generated_at": "2026-12-08 19:20 KST",
   "as_of": "2026-12-08 18:12",
   "source_report": "docs/reports/report_v152_2026-12-08-r2.md",
   "offline": false,
   "fx": {
-    "usdkrw": 1320.23
+    "usdkrw": 1320.41
   },
   "totals": {
-    "assets_krw": 5370815,
-    "stocks_value_krw": 5050497,
+    "assets_krw": 5371547,
+    "stocks_value_krw": 5051185,
     "cash_krw": 17,
     "cash_usd": 242.61,
-    "cash_usd_krw": 320301,
-    "day_change_krw": -88483,
+    "cash_usd_krw": 320345,
+    "day_change_krw": -88495,
     "day_change_pct": -1.72,
-    "total_pnl_krw": -1548703,
-    "total_pnl_pct": -23.47
+    "total_pnl_krw": -1548014,
+    "total_pnl_pct": -23.46
   },
   "safety": {
     "price": 5328.41,
@@ -133,7 +133,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[급락 TF] 유가 쇼크 전 수준(7/11 종가 71.41) 복귀 = 조건③ 프록시 점등(crash_tf.md §5) — 이란 헤드라인 완화 여부 PM 판단 병기 후 게이트 판정",
-      "price": 81.79,
+      "price": 81.73,
       "fired": false
     },
     {
@@ -351,9 +351,9 @@ window.APP_DATA = {
       "cost": 192.341441,
       "price": 130.87,
       "change_pct": -5.72,
-      "value_krw": 1114750,
+      "value_krw": 1114902,
       "pnl_pct": -31.96,
-      "pnl_krw": -698180,
+      "pnl_krw": -698028,
       "outlook": "core",
       "stars": 4,
       "score": 76,
@@ -524,9 +524,9 @@ window.APP_DATA = {
       "cost": 668.357145,
       "price": 662.89,
       "change_pct": -0.97,
-      "value_krw": 1568676,
+      "value_krw": 1568890,
       "pnl_pct": -0.82,
-      "pnl_krw": -181458,
+      "pnl_krw": -181244,
       "outlook": "core",
       "stars": 4,
       "score": null,
@@ -640,9 +640,9 @@ window.APP_DATA = {
       "cost": 329.362571,
       "price": 287.75,
       "change_pct": 0.83,
-      "value_krw": 1571857,
+      "value_krw": 1572071,
       "pnl_pct": -12.63,
-      "pnl_krw": -419013,
+      "pnl_krw": -418798,
       "outlook": "core",
       "stars": 3,
       "score": 64,
@@ -793,9 +793,9 @@ window.APP_DATA = {
       "cost": 138.924697,
       "price": 94.8,
       "change_pct": -2.79,
-      "value_krw": 152091,
+      "value_krw": 152111,
       "pnl_pct": -31.76,
-      "pnl_krw": -94538,
+      "pnl_krw": -94518,
       "outlook": "hold",
       "stars": 2,
       "score": 52,
@@ -941,9 +941,9 @@ window.APP_DATA = {
       "cost": 749.239988,
       "price": 678.12,
       "change_pct": -6.73,
-      "value_krw": 17906,
+      "value_krw": 17909,
       "pnl_pct": -9.49,
-      "pnl_krw": -3986,
+      "pnl_krw": -3984,
       "outlook": "core",
       "stars": 5,
       "score": 85,
@@ -1069,9 +1069,9 @@ window.APP_DATA = {
       "cost": 356.4675,
       "price": 310.22,
       "change_pct": -2.19,
-      "value_krw": 438713,
+      "value_krw": 438773,
       "pnl_pct": -12.97,
-      "pnl_krw": -119117,
+      "pnl_krw": -119057,
       "outlook": "hold",
       "stars": 4,
       "score": 72,
@@ -1197,9 +1197,9 @@ window.APP_DATA = {
       "cost": 140.18,
       "price": 128.2,
       "change_pct": -2.89,
-      "value_krw": 120619,
+      "value_krw": 120636,
       "pnl_pct": -8.55,
-      "pnl_krw": -25325,
+      "pnl_krw": -25308,
       "outlook": "momentum",
       "stars": 2,
       "score": 48,
@@ -1268,9 +1268,9 @@ window.APP_DATA = {
       "cost": 349.779999,
       "price": 349.46,
       "change_pct": 1.04,
-      "value_krw": 65885,
+      "value_krw": 65894,
       "pnl_pct": -0.09,
-      "pnl_krw": -7087,
+      "pnl_krw": -7078,
       "outlook": "core",
       "stars": 3,
       "score": 60,
@@ -2078,7 +2078,7 @@ window.APP_DATA = {
       1325.58,
       1316.39,
       1315.91,
-      1320.16
+      1320.66
     ]
   },
   "kospi_history": {
@@ -2136,7 +2136,7 @@ window.APP_DATA = {
     "updated": "2026-12-08",
     "source": "2026-12-06 대화형 캐치업(R1 11/27~ 정지분) — 경제사냥꾼 90편 자막 확보·분석(신규 5 + 자막만 85 · FAILED 0 · hunter_digest --keep 6) · 수페TV 2 · 지식인 3. 앱 등재 = 종목·수치 영상 14편, 나머지는 hunter_log 1~2줄",
     "channel_note": "테마·방향성은 빠르고 유용(로봇·AI전력·레버리지 구조 등 선제 포착). 구체 수치는 자막오류·과장 잦음 → 방향성 채택·숫자 교차검증. ✅[7/2 오후] 파이프라인 복구: RSS(feeds/videos.xml) 탐색 + innertube 자막(페이싱·백오프) = yt-dlp 불요·봇차단 무관. '웹 환경이라 실패→로컬 대기' 서사 영구 폐기. 9편 전량 자막 확보(9/9), 봇플래그 1회는 60초 백오프 자동복구. '구독자 전용' 표기 영상도 실제 공개 — 자막 정상.",
-    "headline": "12/8: 테슬라·SpaceX 합병 종료[검증 8-K] · 코스피 반등을 하이닉스 자사주가 받쳤다는 해석(결정은 검증, 일 집행량 미확인) · BOJ 12/18 인상 보도[대립·미결]",
+    "headline": "12/8: 번스타인·노무라 메모리 목표가 하향[검증] — 정점 시점은 엇갈림[대립·미결] · 테슬라·SpaceX 결합 종료[검증] · BOJ 12/18 인상 보도[대립·미결]",
     "setups": [
       {
         "id": "setup-마이크론실적-외국인귀환-1001",
@@ -3560,6 +3560,34 @@ window.APP_DATA = {
       }
     ],
     "latest_videos": [
+      {
+        "id": "E_p2DXtZ7cA",
+        "published": "2026-12-08",
+        "title": "요즘 AI 기업들이 흔들리는 근본적인 이유",
+        "summary": "AI 자금조달 부담·테슬라-SpaceX 결합 종료·번스타인 메모리 목표가 하향.",
+        "tag": "반도체",
+        "verdict": "검증(번스타인 하향) · 미확인(코어위브 95억$)",
+        "tickers": [
+          "NVDA",
+          "005930.KS",
+          "000660.KS"
+        ],
+        "link": "https://www.youtube.com/watch?v=E_p2DXtZ7cA"
+      },
+      {
+        "id": "GR2IcHjUgMg",
+        "published": "2026-12-08",
+        "title": "노무라가 삼전·닉스 역대급 하락장 올 수도 있다는 이유",
+        "summary": "노무라·번스타인 목표가 하향. 노무라는 2028까지 호황 전망 유지 — 영상 제목이 본문보다 세다.",
+        "tag": "반도체",
+        "verdict": "검증(목표가 하향) · 대립·미결(정점 시점)",
+        "tickers": [
+          "005930.KS",
+          "000660.KS",
+          "MU"
+        ],
+        "link": "https://www.youtube.com/watch?v=GR2IcHjUgMg"
+      },
       {
         "id": "cDDOqq4RxHI",
         "published": "2026-12-08",
@@ -10596,26 +10624,54 @@ window.APP_DATA = {
     ],
     "_updated_note": "12/6 v150 대화형 캐치업 — R1 정지(OAuth 만료) 9일분 보충",
     "source_report": "docs/reports/report_v152_2026-12-08-r2.md",
-    "as_of": "2026-12-08 18:12",
+    "as_of": "2026-12-08 19:35",
     "scorecard": {
       "buckets": {
-        "정확": 589,
+        "정확": 590,
         "근사": 89,
-        "시점": 7,
+        "시점": 8,
         "미확인": 218,
         "정정": 90,
         "과장": 2,
         "일반": 18,
         "미채점": 178
       },
-      "total": 1191,
+      "total": 1193,
       "accuracy_pct": 87,
-      "judged": 995,
-      "scored": 777,
+      "judged": 997,
+      "scored": 779,
       "coverage_pct": 84
     }
   },
   "hunter_archive": [
+    {
+      "date": "2026-12-08",
+      "title": "요즘 AI 기업들이 흔들리는 근본적인 이유",
+      "theme": null,
+      "tickers": [
+        "NVDA",
+        "005930.KS",
+        "000660.KS"
+      ],
+      "verdict": "검증(번스타인 하향) · 미확인(코어위브 95억$)",
+      "takeaway": "AI 자금조달 부담·테슬라-SpaceX 결합 종료·번스타인 메모리 목표가 하향.",
+      "views": null,
+      "id": "E_p2DXtZ7cA"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "노무라가 삼전·닉스 역대급 하락장 올 수도 있다는 이유",
+      "theme": null,
+      "tickers": [
+        "005930.KS",
+        "000660.KS",
+        "MU"
+      ],
+      "verdict": "검증(목표가 하향) · 대립·미결(정점 시점)",
+      "takeaway": "노무라·번스타인 목표가 하향. 노무라는 2028까지 호황 전망 유지 — 영상 제목이 본문보다 세다.",
+      "views": null,
+      "id": "GR2IcHjUgMg"
+    },
     {
       "date": "2026-12-08",
       "title": "월가가 분석한 '트럼프의 새로운 계획'",
@@ -24711,16 +24767,30 @@ window.APP_DATA = {
   ],
   "feeds": {
     "_comment": "외부 리서치 채널 앱 정본 (경제사냥꾼=hunter.json과 분리 — 트랙레코드 통계 오염 방지). 스키마는 hunter.json 미러: 채널 slug 키 아래 latest_videos(최신순 prepend)·track_record·setups·themes. 갱신 시 docs/research/feeds_log.md와 동기화 후 build_app_data.py 재실행. 영상 필드: date·title·tag·tickers·summary(필수) + 선택 points·caveats·verdict·guest·link. 탐색·자막 = hunter_latest.py --channel <slug>. 앱 노출: 홈 '📡 외부 리서치' 독립 탭(#feeds, 경제사냥꾼과 분리 렌더) — 영상 카드 탭 시 상세(요약·핵심포인트·언급종목칩·주의), 지식인사이드 guest(게스트명)는 카드/상세에 강조 표시.",
-    "updated": "2026-12-06",
+    "updated": "2026-12-08",
     "source": "2026-12-06 대화형 캐치업 — 수페TV 신규 2 · 지식인사이드 신규 3(투자성 · 필터 17 비투자)",
     "channels": {
       "supe": {
         "name": "수페TV",
         "channel_id": "UCfnqgWlC5IvJEAPTmyjaixA",
         "channel_note": "주 2~3회 주간 시장랩업. 지수·섹터·수급·13F·실적일정까지 구체 수치 多 — 보유종목(MU·AAPL·META·MSFT·NVDA·GOOGL) 직결 주장이 많아 [검증/정정] 태깅·조건트래커 가치 높음. 배당·ETF 성향(커버드콜·SCHD)은 정훈 스타일과 결이 다름 → 종목·테마 팩트 위주 채택.",
-        "headline": "[12/6] NVDA 주간 -7.7%·오라클 -9.4%, 12/9 AVGO 실적과 FOMC 동시 — 틸 PLTR 85만 주 매수는 저점 신호로 단정 불가",
+        "headline": "[12/8] 환율 1,320원대 — 원화 기준 손실의 큰 몫이 환율. 환율 판정은 5년 %ile로(채널 1년 서사 인용 안 함)",
         "setups": [],
         "latest_videos": [
+          {
+            "id": "Jch88leX2hM",
+            "published": "2026-12-08",
+            "title": "환율 1,320원대 급락, 미국주식 살때일까? 팔때일까?",
+            "summary": "환율 1,561→1,317원 -15.6% · 원화 기준 미국 ETF 손실의 큰 몫이 환율 · FOMC·AVGO 실적·NVDA 10-Q가 이번 주 확인점.",
+            "tag": "환율",
+            "verdict": "검증(한은 3.25%) · 미확인(PER·수출 수치) · 대립·미결(FOMC)",
+            "tickers": [
+              "VOO",
+              "NVDA",
+              "AVGO"
+            ],
+            "link": "https://www.youtube.com/watch?v=Jch88leX2hM"
+          },
           {
             "id": "8UZc7kZgtP4",
             "published": "2026-12-05",
@@ -26012,8 +26082,8 @@ window.APP_DATA = {
     "_excluded": {
       "자산제곱": "UCpTC-SMFjA3EDRhZIKOcKuQ — 7/7 판단으로 미편입. 7/2 영상 전문 시청 결과 조정 대응 원칙론(부정편향·현금20%·이평 분할매수) 위주로 방향은 건전하나 종목 콜·검증 가능 수치 부재, 구체 내용은 '고정 댓글 참고'로 외부화, 주 1회·1.3만뷰. 편입하려면 hunter_latest.py CHANNELS + 여기 channels에 키 추가."
     },
-    "source_report": "docs/reports/report_v150_2026-12-06.md",
-    "as_of": "2026-12-06 14:14"
+    "source_report": "docs/reports/report_v152_2026-12-08-r2.md",
+    "as_of": "2026-12-08 19:35"
   },
   "flows": {
     "_comment": "코스피 투자자별 순매수(억원). 보고서에 문서화된 확정값만 시드. 보고서마다 kr-market-desk가 당일 외인/기관/개인 확정 시 series에 추가(최신은 뒤). 추측 금지 — 미확인 일자는 null. [7/2 확장] 선택 필드 foreign_hynix(SK하이닉스 종목 외인 순매수, 억원 — 반전트리거 '하닉 매도중단' 게이트 판정용, 확정된 날만). flow_trend.py·triggers.py(cond=flow)가 이 시계열을 기계 평가.",
@@ -42545,16 +42615,16 @@ window.APP_DATA = {
     "reconcile": []
   },
   "fx_exposure": {
-    "fx_rate": 1320.23,
+    "fx_rate": 1320.41,
     "fx_cost_basis": 1460.9,
-    "total_krw": 5370815,
+    "total_krw": 5371548,
     "buckets": [
       {
         "currency": "USD",
-        "value_krw": 5370798,
+        "value_krw": 5371531,
         "weight": 100.0,
-        "stock_krw": 5050497,
-        "cash_krw": 320301
+        "stock_krw": 5051186,
+        "cash_krw": 320345
       },
       {
         "currency": "KRW",
@@ -42564,77 +42634,77 @@ window.APP_DATA = {
         "cash_krw": 17
       }
     ],
-    "sensitivity_1pct_krw": 53708,
+    "sensitivity_1pct_krw": 53715,
     "attribution": {
       "price_krw": -1010575,
-      "fx_krw": -635437,
-      "cross_krw": 97308,
-      "total_krw": -1548703,
+      "fx_krw": -634624,
+      "cross_krw": 97184,
+      "total_krw": -1548014,
       "note": "미국주만 분해 · F₀=us_avg_fx_cost(체결 실측·시장종가 기준)라 환 기여 절대액에 잔여 오차"
     },
     "by_stock": [
       {
         "label": "GOOGL",
         "ticker": "GOOGL",
-        "total_krw": -419013,
+        "total_krw": -418798,
         "price_krw": -251532,
-        "fx_krw": -191701,
-        "cross_krw": 24220
+        "fx_krw": -191455,
+        "cross_krw": 24189
       },
       {
         "label": "NVDA",
         "ticker": "NVDA",
-        "total_krw": -698180,
+        "total_krw": -698028,
         "price_krw": -579404,
-        "fx_krw": -174567,
-        "cross_krw": 55791
+        "fx_krw": -174344,
+        "cross_krw": 55719
       },
       {
         "label": "VOO",
         "ticker": "VOO",
-        "total_krw": -181458,
+        "total_krw": -181244,
         "price_krw": -14316,
-        "fx_krw": -168520,
-        "cross_krw": 1378
+        "fx_krw": -168305,
+        "cross_krw": 1377
       },
       {
         "label": "AVGO",
         "ticker": "AVGO",
-        "total_krw": -119117,
+        "total_krw": -119057,
         "price_krw": -72372,
-        "fx_krw": -53713,
-        "cross_krw": 6969
+        "fx_krw": -53645,
+        "cross_krw": 6960
       },
       {
         "label": "ORCL",
         "ticker": "ORCL",
-        "total_krw": -94538,
+        "total_krw": -94518,
         "price_krw": -78333,
-        "fx_krw": -23748,
-        "cross_krw": 7543
+        "fx_krw": -23718,
+        "cross_krw": 7533
       },
       {
         "label": "SpaceX",
         "ticker": "SPCX",
-        "total_krw": -25325,
+        "total_krw": -25308,
         "price_krw": -12473,
-        "fx_krw": -14053,
-        "cross_krw": 1201
+        "fx_krw": -14035,
+        "cross_krw": 1199
       },
       {
         "label": "AAPL",
         "ticker": "AAPL",
-        "total_krw": -7087,
+        "total_krw": -7078,
         "price_krw": -67,
-        "fx_krw": -7026,
+        "fx_krw": -7017,
         "cross_krw": 6
       },
       {
         "label": "MU",
         "ticker": "MU",
-        "total_krw": -3986,
+        "total_krw": -3984,
         "price_krw": -2078,
-        "fx_krw": -2108,
+        "fx_krw": -2105,
         "cross_krw": 200
       }
     ],
@@ -42654,15 +42724,15 @@ window.APP_DATA = {
           "n": 756
         },
         "5y": {
-          "percentile": 28.6,
+          "percentile": 28.7,
           "low": 1192.4,
           "high": 1554.48,
           "n": 1260
         }
       },
       "status": "live",
-      "current": 1320.19,
-      "chg_3m_pct": -1.89
+      "current": 1320.66,
+      "chg_3m_pct": -1.85
     },
     "status": "live"
   },
@@ -42982,7 +43052,7 @@ window.APP_DATA = {
         "level": "warning",
         "category": "currency",
         "title": "통화 쏠림 — 달러 편중",
-        "detail": "달러 자산 100.0% · 원/달러 5년 28.6%ile 저평가. 환율 1% 변동 = 총자산 +53,708원. 룰6 통화 판정 = 저평가 — 조정 경로 검토."
+        "detail": "달러 자산 100.0% · 원/달러 5년 28.7%ile 저평가. 환율 1% 변동 = 총자산 +53,715원. 룰6 통화 판정 = 저평가 — 조정 경로 검토."
       },
       {
         "level": "warning",
@@ -43012,7 +43082,7 @@ window.APP_DATA = {
         "level": "info",
         "category": "currency",
         "title": "환손익이 종목손익을 잠식 중",
-        "detail": "미국주 종목 기여 -1,010,575원인데 환 기여 -635,437원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +97,308원)."
+        "detail": "미국주 종목 기여 -1,010,575원인데 환 기여 -634,624원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +97,184원)."
       },
       {
         "level": "info",
@@ -43026,7 +43096,7 @@ window.APP_DATA = {
     "status": "live"
   },
   "performance": {
-    "generated_at": "2026-12-08 18:24",
+    "generated_at": "2026-12-08 19:20",
     "from": "2026-06-15",
     "to": "2026-12-08",
     "days": 126,

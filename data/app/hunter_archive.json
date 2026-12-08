@@ -1,8 +1,36 @@
 {
   "_comment": "경제사냥꾼 전체 영상 아카이브(데이터화) — docs/research/hunter_log.md를 종목·테마·판정으로 구조화한 정본. 첫 영상(6/13)부터 시계열. 앱 #archive 뷰가 이 데이터를 종목·테마 필터로 보여준다. 신규 영상 분석 시 hunter.json latest_videos와 함께 여기 videos에도 1줄 추가(date·title·theme·tickers[보유/워치 연결용]·verdict·takeaway·views). verdict는 트랙레코드와 정합. 모든 절대수치는 단일출처면 takeaway에 [미확인] 표기.",
-  "updated": "2026-12-08 자동 롤오버 +11편 (build_app_data)",
+  "updated": "2026-12-08 자동 롤오버 +2편 (build_app_data)",
   "source": "docs/reports/report_v36_2026-07-01.md + 7/1 낮 hunter 최신화(ad-hoc)",
   "videos": [
+    {
+      "date": "2026-12-08",
+      "title": "요즘 AI 기업들이 흔들리는 근본적인 이유",
+      "theme": null,
+      "tickers": [
+        "NVDA",
+        "005930.KS",
+        "000660.KS"
+      ],
+      "verdict": "검증(번스타인 하향) · 미확인(코어위브 95억$)",
+      "takeaway": "AI 자금조달 부담·테슬라-SpaceX 결합 종료·번스타인 메모리 목표가 하향.",
+      "views": null,
+      "id": "E_p2DXtZ7cA"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "노무라가 삼전·닉스 역대급 하락장 올 수도 있다는 이유",
+      "theme": null,
+      "tickers": [
+        "005930.KS",
+        "000660.KS",
+        "MU"
+      ],
+      "verdict": "검증(목표가 하향) · 대립·미결(정점 시점)",
+      "takeaway": "노무라·번스타인 목표가 하향. 노무라는 2028까지 호황 전망 유지 — 영상 제목이 본문보다 세다.",
+      "views": null,
+      "id": "GR2IcHjUgMg"
+    },
     {
       "date": "2026-12-08",
       "title": "월가가 분석한 '트럼프의 새로운 계획'",

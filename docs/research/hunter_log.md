@@ -3,6 +3,13 @@
 > **목적**: 경제사냥꾼 채널 영상을 시계열로 축적해 ①채널 트랙레코드(정확도) ②반복 논지·테마 흐름 ③시장 시야를 쌓는다.
 > **운영**: research-feed가 매 보고서마다 신규 영상을 새로 탐색 → PM이 핵심을 **이 로그 맨 위에 추가**(옛 분석 유지). 모든 주장 [검증/정정/미확인] 분류. 수치는 교차검증.
 > **투자 자문 아님 — 분석 참고.**
+## 2026-12-08 (화) 18:1x — 대화형 v152-r2 캐치업: 경제사냥꾼 11편(12/7~12/8 업로드 · R1 정지분)
+
+- **[검증]** 테슬라·SpaceX 결합 검토 종료(`kyXi49GFceU` — 양사 8-K 12/7) · SK하이닉스 20.0조 자사주 장내취득 10/29~2027-01-28(`VZqu7u15nlo` — DART 10/28) · NVDA 10-Q 연기(`kLRV97ZCQQg` — NT 10-Q)
+- **[대립·미결]** FOMC 12/10 04:00 25bp 인상(`cDDOqq4RxHI`) · BOJ 12/18 1.25→1.5%(`a8YY7QTZNXQ`)
+- **[미확인]** 하이닉스 일 70만 주·65% 집행·중순 소진 · 솔리다임 뉴욕 공장 철회(`tyvhqXcLHqA`) · 공매도 22조(`pXUF_sjCYl8`) · 23시간 거래(`IHbBPf1Hjw8`)
+- **유니버스 밖** `u8IrgoSCiOY` LG엔솔 · `g78y4tx1Oa8` 보안 · `8EJyTz3otH4` 양자내성
+
 ## 2026-12-06 (일) 14:16 — 대화형 v150 캐치업(R1 11/27~ 정지분): 경제사냥꾼 90편(신규 5 + 자막만 85 · 11/26~12/6 업로드) · 수페TV 신규 2편 · 지식인 신규 3편
 `[CATCHUP] 경제사냥꾼: 자막 확보 90 · FAILED 0 · 신규 5 · 자막만(미분석) 85 → 전량 분석` (수페TV 신규 2 `8UZc7kZgtP4`·`Ra-qF3LVTyo` · 지식인사이드 신규 3 `acEpQxqp484`·`ZAq7b6uAxZs`·`bebbRh1K61Y` · 필터 17 비투자 → feeds_log). 다이제스트 3분할(`hunter_digest --keep 6`). 앱 등재 = 종목·수치 영상 14편(`wyPDGxugYag`·`bu1ycl70goA`·`0vjRxWo_5rc`·`nXp-CsttZq0`·`NJUqwT2r9IA`·`o_KuWJI3jCE`·`zoH1ki0rvYg`·`03s85MnZOVo`·`MB6F4XkfFmQ`·`fxEsvyq4L2Q`·`l0zctFpUaRo`·`rc0N6KaGwOQ`·`89enSOPiGvE`·`QmtcQdKeDe4`), 나머지 1~2줄. 1차 대조 = EDGAR 8-K(NVDA 11/11 사임·11/22 복귀)·NT 10-Q(12/4) · 웹 대조 = 한은 결정(Korea Times)·버리 포지션(3건)·11월 DRAM/NAND 고정가(DRAMeXchange)·틸 Form 4·버핏 별세(다출처) · 수급 = flows.json 마감 대사.
 

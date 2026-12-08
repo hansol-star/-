@@ -1,8 +1,138 @@
 {
   "_comment": "경제사냥꾼 전체 영상 아카이브(데이터화) — docs/research/hunter_log.md를 종목·테마·판정으로 구조화한 정본. 첫 영상(6/13)부터 시계열. 앱 #archive 뷰가 이 데이터를 종목·테마 필터로 보여준다. 신규 영상 분석 시 hunter.json latest_videos와 함께 여기 videos에도 1줄 추가(date·title·theme·tickers[보유/워치 연결용]·verdict·takeaway·views). verdict는 트랙레코드와 정합. 모든 절대수치는 단일출처면 takeaway에 [미확인] 표기.",
-  "updated": "2026-12-06 자동 롤오버 +14편 (build_app_data)",
+  "updated": "2026-12-08 자동 롤오버 +11편 (build_app_data)",
   "source": "docs/reports/report_v36_2026-07-01.md + 7/1 낮 hunter 최신화(ad-hoc)",
   "videos": [
+    {
+      "date": "2026-12-08",
+      "title": "월가가 분석한 '트럼프의 새로운 계획'",
+      "theme": null,
+      "tickers": [
+        "^GSPC"
+      ],
+      "verdict": "대립·미결",
+      "takeaway": "셧다운 확률 27.5% · FOMC 0.25%p 인상 90%+ · 10일 FOMC·CPI·국내 동시만기 겹침.",
+      "views": null,
+      "id": "cDDOqq4RxHI"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "떨어지던 코스피가 상승한 이유",
+      "theme": null,
+      "tickers": [
+        "000660.KS"
+      ],
+      "verdict": "검증(20조 취득 결정 DART) · 미확인(일 70만 주·65% 집행)",
+      "takeaway": "하이닉스 자사주 매입이 외인 매도를 받았다는 해석.",
+      "views": null,
+      "id": "VZqu7u15nlo"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "스페이스X+테슬라 합병 포기 이유",
+      "theme": null,
+      "tickers": [
+        "SPCX"
+      ],
+      "verdict": "검증(8-K 12/7)",
+      "takeaway": "가격 이견으로 협상 종료.",
+      "views": null,
+      "id": "kyXi49GFceU"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "LG엔솔 반등 이유",
+      "theme": null,
+      "tickers": [
+        "373220.KS"
+      ],
+      "verdict": "미확인",
+      "takeaway": "해킹 후 15곳 중 13곳 재가동 · 美 공장 우선.",
+      "views": null,
+      "id": "u8IrgoSCiOY"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "'삼전·닉스'만 못 오른 이유",
+      "theme": null,
+      "tickers": [
+        "NVDA",
+        "000660.KS"
+      ],
+      "verdict": "검증(10-Q 연기) · 미확인(인과)",
+      "takeaway": "OpenAI 정체 보도와 NVDA 10-Q 연기가 겹침.",
+      "views": null,
+      "id": "kLRV97ZCQQg"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "19년 만에 최저 엔화",
+      "theme": null,
+      "tickers": [
+        "^KS11"
+      ],
+      "verdict": "대립·미결",
+      "takeaway": "BOJ 12/18 1.25→1.5% 보도 · 美·日 동시 인상이면 청산 부담 작음.",
+      "views": null,
+      "id": "a8YY7QTZNXQ"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "하이닉스의 60조 美 공장 철회",
+      "theme": null,
+      "tickers": [
+        "000660.KS",
+        "MU"
+      ],
+      "verdict": "미확인",
+      "takeaway": "솔리다임 뉴욕 낸드 공장 계획 철회 보도.",
+      "views": null,
+      "id": "tyvhqXcLHqA"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "공매도 22조 돌파",
+      "theme": null,
+      "tickers": [
+        "^KS11"
+      ],
+      "verdict": "미확인",
+      "takeaway": "증안펀드 10.7조에도 공매도 잔고 증가.",
+      "views": null,
+      "id": "pXUF_sjCYl8"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "나스닥 23시간 거래 1일차",
+      "theme": null,
+      "tickers": [
+        "^KS11"
+      ],
+      "verdict": "미확인",
+      "takeaway": "외인 매도를 23시간 거래 탓으로 보긴 어렵다.",
+      "views": null,
+      "id": "IHbBPf1Hjw8"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "빌 게이츠의 사이버 공격 경고",
+      "theme": null,
+      "tickers": [],
+      "verdict": "미확인",
+      "takeaway": "보안 지출 증가·지스케일러 ARR +21%.",
+      "views": null,
+      "id": "g78y4tx1Oa8"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "양자 vs 코인",
+      "theme": null,
+      "tickers": [],
+      "verdict": "미확인",
+      "takeaway": "양자내성 전환 수혜 시장.",
+      "views": null,
+      "id": "8EJyTz3otH4"
+    },
     {
       "date": "2026-12-06",
       "title": "연준 '금리 인상'의 진짜 의미",

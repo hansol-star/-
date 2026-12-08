@@ -1,9 +1,9 @@
 {
  "_comment": "경제사냥꾼 분석 앱 정본. 보고서마다 research-feed/PM이 docs/research/hunter_log.md 갱신 시 여기 latest_videos(최신순 prepend)·track_record(최신 prepend)·themes도 함께 갱신 후 build_app_data.py 재실행. 앱에서 영상 목록을 누르면 상세 화면(#video/<id>)으로 들어간다. 각 영상 필드: date·title·tag(검증분류)·tickers(언급 종목, 앱에서 종목 상세로 링크) + summary(요약, 필수) + 선택 상세필드 points(핵심 포인트 배열)·mentions(언급 — 종목·인물·기관 서술)·references(참고 — 출처/기관 배열)·caveats(주의·미확인·과장 배열)·link(영상 URL). 선택필드는 있으면 상세화면에 표시, 없으면 생략. id는 없으면 앱이 목록 순번으로 라우팅.",
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "source": "2026-12-06 대화형 캐치업(R1 11/27~ 정지분) — 경제사냥꾼 90편 자막 확보·분석(신규 5 + 자막만 85 · FAILED 0 · hunter_digest --keep 6) · 수페TV 2 · 지식인 3. 앱 등재 = 종목·수치 영상 14편, 나머지는 hunter_log 1~2줄",
  "channel_note": "테마·방향성은 빠르고 유용(로봇·AI전력·레버리지 구조 등 선제 포착). 구체 수치는 자막오류·과장 잦음 → 방향성 채택·숫자 교차검증. ✅[7/2 오후] 파이프라인 복구: RSS(feeds/videos.xml) 탐색 + innertube 자막(페이싱·백오프) = yt-dlp 불요·봇차단 무관. '웹 환경이라 실패→로컬 대기' 서사 영구 폐기. 9편 전량 자막 확보(9/9), 봇플래그 1회는 60초 백오프 자동복구. '구독자 전용' 표기 영상도 실제 공개 — 자막 정상.",
- "headline": "[12/6 캐치업] 한은 3.25%·연준 12/10 인상 임박 · 코스피 5,518→5,241 롤러코스터 · 12/9 AVGO·12/17 MU 실적이 메모리 사이클 시험대 · 버리 '롱 전환'은 [정정](하락 베팅 청산)",
+ "headline": "12/8: 테슬라·SpaceX 합병 종료[검증 8-K] · 코스피 반등을 하이닉스 자사주가 받쳤다는 해석(결정은 검증, 일 집행량 미확인) · BOJ 12/18 인상 보도[대립·미결]",
  "setups": [
   {
    "id": "setup-마이크론실적-외국인귀환-1001",
@@ -1427,6 +1427,136 @@
   }
  ],
  "latest_videos": [
+  {
+   "id": "cDDOqq4RxHI",
+   "published": "2026-12-08",
+   "title": "월가가 분석한 '트럼프의 새로운 계획'",
+   "summary": "셧다운 확률 27.5% · FOMC 0.25%p 인상 90%+ · 10일 FOMC·CPI·국내 동시만기 겹침.",
+   "tag": "매크로",
+   "verdict": "대립·미결",
+   "tickers": [
+    "^GSPC"
+   ],
+   "link": "https://www.youtube.com/watch?v=cDDOqq4RxHI"
+  },
+  {
+   "id": "VZqu7u15nlo",
+   "published": "2026-12-08",
+   "title": "떨어지던 코스피가 상승한 이유",
+   "summary": "하이닉스 자사주 매입이 외인 매도를 받았다는 해석.",
+   "tag": "수급",
+   "verdict": "검증(20조 취득 결정 DART) · 미확인(일 70만 주·65% 집행)",
+   "tickers": [
+    "000660.KS"
+   ],
+   "link": "https://www.youtube.com/watch?v=VZqu7u15nlo"
+  },
+  {
+   "id": "kyXi49GFceU",
+   "published": "2026-12-08",
+   "title": "스페이스X+테슬라 합병 포기 이유",
+   "summary": "가격 이견으로 협상 종료.",
+   "tag": "빅테크",
+   "verdict": "검증(8-K 12/7)",
+   "tickers": [
+    "SPCX"
+   ],
+   "link": "https://www.youtube.com/watch?v=kyXi49GFceU"
+  },
+  {
+   "id": "u8IrgoSCiOY",
+   "published": "2026-12-08",
+   "title": "LG엔솔 반등 이유",
+   "summary": "해킹 후 15곳 중 13곳 재가동 · 美 공장 우선.",
+   "tag": "유니버스 밖",
+   "verdict": "미확인",
+   "tickers": [
+    "373220.KS"
+   ],
+   "link": "https://www.youtube.com/watch?v=u8IrgoSCiOY"
+  },
+  {
+   "id": "kLRV97ZCQQg",
+   "published": "2026-12-07",
+   "title": "'삼전·닉스'만 못 오른 이유",
+   "summary": "OpenAI 정체 보도와 NVDA 10-Q 연기가 겹침.",
+   "tag": "반도체",
+   "verdict": "검증(10-Q 연기) · 미확인(인과)",
+   "tickers": [
+    "NVDA",
+    "000660.KS"
+   ],
+   "link": "https://www.youtube.com/watch?v=kLRV97ZCQQg"
+  },
+  {
+   "id": "a8YY7QTZNXQ",
+   "published": "2026-12-07",
+   "title": "19년 만에 최저 엔화",
+   "summary": "BOJ 12/18 1.25→1.5% 보도 · 美·日 동시 인상이면 청산 부담 작음.",
+   "tag": "매크로",
+   "verdict": "대립·미결",
+   "tickers": [
+    "^KS11"
+   ],
+   "link": "https://www.youtube.com/watch?v=a8YY7QTZNXQ"
+  },
+  {
+   "id": "tyvhqXcLHqA",
+   "published": "2026-12-07",
+   "title": "하이닉스의 60조 美 공장 철회",
+   "summary": "솔리다임 뉴욕 낸드 공장 계획 철회 보도.",
+   "tag": "반도체",
+   "verdict": "미확인",
+   "tickers": [
+    "000660.KS",
+    "MU"
+   ],
+   "link": "https://www.youtube.com/watch?v=tyvhqXcLHqA"
+  },
+  {
+   "id": "pXUF_sjCYl8",
+   "published": "2026-12-07",
+   "title": "공매도 22조 돌파",
+   "summary": "증안펀드 10.7조에도 공매도 잔고 증가.",
+   "tag": "수급",
+   "verdict": "미확인",
+   "tickers": [
+    "^KS11"
+   ],
+   "link": "https://www.youtube.com/watch?v=pXUF_sjCYl8"
+  },
+  {
+   "id": "IHbBPf1Hjw8",
+   "published": "2026-12-07",
+   "title": "나스닥 23시간 거래 1일차",
+   "summary": "외인 매도를 23시간 거래 탓으로 보긴 어렵다.",
+   "tag": "시장구조",
+   "verdict": "미확인",
+   "tickers": [
+    "^KS11"
+   ],
+   "link": "https://www.youtube.com/watch?v=IHbBPf1Hjw8"
+  },
+  {
+   "id": "g78y4tx1Oa8",
+   "published": "2026-12-07",
+   "title": "빌 게이츠의 사이버 공격 경고",
+   "summary": "보안 지출 증가·지스케일러 ARR +21%.",
+   "tag": "유니버스 밖",
+   "verdict": "미확인",
+   "tickers": [],
+   "link": "https://www.youtube.com/watch?v=g78y4tx1Oa8"
+  },
+  {
+   "id": "8EJyTz3otH4",
+   "published": "2026-12-07",
+   "title": "양자 vs 코인",
+   "summary": "양자내성 전환 수혜 시장.",
+   "tag": "유니버스 밖",
+   "verdict": "미확인",
+   "tickers": [],
+   "link": "https://www.youtube.com/watch?v=8EJyTz3otH4"
+  },
   {
    "id": "wyPDGxugYag",
    "published": "2026-12-06",
@@ -8332,6 +8462,6 @@
   "삼성전자 3분기 잠정실적 10/8(컨센 108.1조원)"
  ],
  "_updated_note": "12/6 v150 대화형 캐치업 — R1 정지(OAuth 만료) 9일분 보충",
- "source_report": "docs/reports/report_v150_2026-12-06.md",
- "as_of": "2026-12-06 14:14"
+ "source_report": "docs/reports/report_v152_2026-12-08-r2.md",
+ "as_of": "2026-12-08 18:12"
 }

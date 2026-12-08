@@ -498,7 +498,7 @@
     "id": "w1208-uncommitted",
     "added": "2026-12-08",
     "done": false,
-    "text": "[PM] 이 PC에만 있고 main엔 없는 스크립트·문서 수정 40여 파일(11/22 감사 표기 포함) — 반영할지 버릴지 정리. 클라우드는 옛 코드로 돈다"
+    "text": "[PM] 이 PC에만 있고 main엔 없는 스크립트·문서 수정 40여 파일(11/22 감사 표기 포함) — 반영할지 버릴지 정리. 클라우드는 옛 코드로 돈다. selfcheck 가드 2건 실패(check_prose_order_link 무력 · check_claude_map 오판) 같이 확인"
    }
   ],
   "month": [

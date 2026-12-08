@@ -522,6 +522,25 @@ def selftest() -> int:
     pk = [r["ticker"] for r in pick_inbox(fake)]
     chk("수신함 후보: 보유·기존·적중1 제외", not {"A", "B", "C"} & set(pk))
     chk(f"수신함 후보 상한(미국 {INBOX_K['US']}+역발상 1)", pk == ["N0", "N1", "N2", "N3", "Z"])
+    # ★[2026-11-22 감사 K1] --commit 배선 — 쓰기 전 동기화(30초 상한) · stale_conflict는 ⚠️ + 실패 · 파일 경로만
+    import types
+    calls = []
+    fake = types.ModuleType("git_sync")
+    fake.sync_checkout = lambda root, **k: calls.append(k) or {"local": "ff", "kept_dirty": ["x"]}  # noqa: E731
+    fake.publish = lambda root, files, msg, **k: {"status": "stale_conflict", "error": "옛 판 충돌"}  # noqa: E731
+    fake.describe = lambda o: f"푸시 중단(옛 판 충돌) — {o.get('error')}"                            # noqa: E731
+    sl = sync_line(fake)
+    chk("동기화 = fetch·잠금 대기 30초 상한 · 결과 한 줄", calls and calls[0] == {"fetch_timeout": 30, "lock_wait": 30}
+        and sl.startswith("ff") and "보존 1건" in sl)
+    line, good = publish_line(fake, ["data/app/market_scan.json"], "m")
+    chk("stale_conflict = '⚠️ git:' + 실패(종료코드 1)", line.startswith("⚠️ git: 푸시 중단") and not good)
+    fake.publish = lambda root, files, msg, **k: {"status": "pushed"}                                  # noqa: E731
+    fake.describe = lambda o: "푸시 완료"                                                              # noqa: E731
+    line, good = publish_line(fake, ["data/app/market_scan.json"], "m")
+    chk("pushed = 'git:' + 성공", line == "git: 푸시 완료" and good)
+    cf = commit_files()
+    chk("publish 대상 = 존재하는 파일 경로만(디렉터리·없는 파일 금지)",
+        all(os.path.isfile(os.path.join(ROOT, f)) and not f.endswith("/") for f in cf))
     print("SELFTEST", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -554,6 +573,12 @@ def main() -> int:
         return 0
     mk = ("US",) if a.us_only else ("KR",) if a.kr_only else ("US", "KR")
     res = run(mk, a.limit)
+    gs = None
+    if a.commit:
+        # ★[2026-11-22 감사 K1] 결과·로그·수신함을 쓰기 **전에** 체크아웃을 origin/main에 맞춘다 — 스캔(수 분) 뒤,
+        #   쓰기 직전에 부르는 게 창이 가장 짧다. 옛 판 위에서 수신함(idea_inbox)을 고치면 publish가 충돌로 막힌다.
+        gs = _git_sync()
+        print("git sync:", sync_line(gs))
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
     if not a.no_log:
@@ -563,11 +588,66 @@ def main() -> int:
             print(f"수신함 {r:12} {tk}")
     print(report_md(res, a.top))
     if a.commit:
-        import git_sync
-        files = [os.path.relpath(x, ROOT).replace(os.sep, "/") for x in (OUT, LOG, idea_inbox._path())]
+        files = commit_files()
         n = sum(blk["counts"]["LEADER"] for blk in res["markets"].values())
-        print("git:", git_sync.describe(git_sync.publish(ROOT, files, f"시장 전체 스캔 자동 {res['run_at'][:10]} — 리더 {n}")))
+        line, good = publish_line(gs, files, f"시장 전체 스캔 자동 {res['run_at'][:10]} — 리더 {n}")
+        print(line)
+        if not good:
+            return 1                    # stale_conflict·실패 = 결과는 로컬에만 있다 — 호출자(루틴·사람)가 알게 종료코드로도 낸다
     return 0
+
+
+def _git_sync():
+    """git_sync 모듈(없거나 깨졌으면 None). 동기화 실패는 스캔을 막지 않는다."""
+    try:
+        import git_sync
+        return git_sync
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ git_sync import 실패 — {type(e).__name__}: {e}")
+        return None
+
+
+def commit_files() -> list:
+    """publish 대상 = 결과·로그·수신함 **파일 경로**만(git_sync는 디렉터리를 거부한다 · 11/24 배치1 요청).
+    ★[2026-11-25] 없는 파일은 뺀다 — `--no-log` 첫 실행처럼 아직 없는 경로를 넘기면 publish가 '삭제'로 읽을 수 있다
+      (close_reconcile.commit과 같은 규칙)."""
+    out = []
+    for x in (OUT, LOG, idea_inbox._path()):
+        if os.path.isfile(x):
+            out.append(os.path.relpath(x, ROOT).replace(os.sep, "/"))
+    return out
+
+
+def sync_line(gs) -> str:
+    """★[2026-11-22 감사 K1] 쓰기 전 체크아웃 동기화 → 한 줄. fetch·잠금 대기 30초 상한(11/24 배치1 요청)."""
+    if gs is None:
+        return "건너뜀(git_sync 없음)"
+    try:
+        try:
+            o = gs.sync_checkout(ROOT, fetch_timeout=30, lock_wait=30)
+        except TypeError:                     # 옛 시그니처 — 계약 변경 중에도 스캔은 돈다
+            o = gs.sync_checkout(ROOT)
+    except Exception as e:  # noqa: BLE001
+        return f"오류({type(e).__name__}: {str(e)[:120]})"
+    s = str(o.get("local"))
+    if o.get("kept_dirty"):
+        s += f" · 다른 세션 수정 보존 {len(o['kept_dirty'])}건"
+    if o.get("fetch"):
+        s += f" · {o['fetch']}"
+    return s
+
+
+def publish_line(gs, files: list, msg: str) -> tuple[str, bool]:
+    """publish → (화면 줄, 성공 여부). ★[2026-11-22 감사 K1] stale_conflict·실패는 '⚠️ git:'으로 드러낸다."""
+    if gs is None:
+        return "⚠️ git: 커밋 안 함(git_sync 없음)", False
+    try:
+        o = gs.publish(ROOT, files, msg)
+        desc, st = gs.describe(o), o.get("status")
+    except Exception as e:  # noqa: BLE001
+        return f"⚠️ git: 푸시 호출 실패 — {type(e).__name__}: {str(e)[:160]}", False
+    good = st in ("pushed", "nochange")
+    return ("git: " if good else "⚠️ git: ") + desc, good
 
 
 if __name__ == "__main__":

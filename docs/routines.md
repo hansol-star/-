@@ -5,7 +5,7 @@
 > **직접 읽어** `claude -p`에 넣는다. 舊 웹 Routines는 앱에 붙여둔 **사본**이 돌아서, 이 문서를 고쳐도
 > 실제 루틴은 안 바뀌었다(8/6 확인된 제약). 그 괴리가 이 전환으로 사라졌다 — 문서를 고치면 다음 실행부터 반영된다.
 > 루틴은 무인(보는 사람 없음) → **선택지 띄우고 멈추지 말 것**, 머지·푸시까지 스스로 완결(CLAUDE.md 연속성 규약).
-> 시각은 KST. 정훈 폰 가용 = 평일 17:30~20:50 / 주말 09:00~20:50.
+> 시각은 KST. 정훈 폰 가용 = **평일 상시·주말 제외**(9/3 갱신 · 舊 평일 17:30~20:50 / 주말 09:00~20:50은 폐기).
 
 ---
 
@@ -18,18 +18,26 @@
 
 **그래도 R2가 토큰에 막히면 → 저녁 재시도 파수꾼(R4)이 리셋 후 완주시킨다 [2026-07-16 정훈 지시 "토큰으로 막힐 때 리셋 이후 자동 재실행"].**
 원천 제약: ①토큰이 완전 소진된 세션은 도구 호출·트리거 등록조차 못 하고 죽는다 → "막힌 그 세션이 스스로 재예약"은 불가능. ②무인 루틴 세션에선 트리거 등록 API가 승인 게이트에 막힌다. ⇒ 작동하는 유일한 길 = **미리 등록해둔 저녁 재시도 루틴이 리셋된 신선 창에서 '오늘 보고서 났나?'를 싸게 판정(`report_guard.py --check`)하고, 안 났으면 그때 풀 보고서를 낸다.** 5시간 롤링 리셋을 '시간 간격'으로 넘기는 구조(자세히 = R4).
+> 🔴 **[2026-11-22 감사 E6·D6·AX-F-10] 위 R4 폴백은 지금 없다.** R4a/R4b/R4c는 **2026-09-10 분업 전환 뒤 Disabled**다
+> (`register_tasks.ps1`의 `$Retired`가 끈다(Disable · 삭제 아님) · 아래 상태표 R4 = dormant). 보고서 본체는 클라우드 C3(PC 무관)가 쓰고,
+> 로컬 R2(17:40)는 배달부다. ⇒ **무인 세션이 토큰·결제에 막히면 이어 쓸 무인 주체가 없다** — 런처 상태파일
+> (`last_status.json` verdict `TOKEN_LIMIT`·`BILLING` + `cause`) → 카톡과 `validate_report.check_routine_health` WARN으로만 보이고,
+> 이어 쓰는 건 사람이 연 대화형 세션이다(대화형은 사용량 리셋 뒤 스스로 이어간다). R4 재가동 = 운영 변경 = 정훈 승인 사항.
 
 ---
 
 ## 🚦 실행 상태 — 이 섹션이 실제로 도는가 ★[2026-09-29 d196 · `wiring_audit.py`가 읽는다]
 | 루틴 | 상태 | 실행 주체 |
 |---|---|---|
-| R1 | 🟢 active | 로컬 `JD-R1-video-prefetch` |
-| R2 | 🟢 active | 로컬 `JD-R2-main-report`(17:40 배달부) |
-| C2 | 🟢 active | 클라우드 `trig_01TTs9AKuG4t8Djx14AdQ5Mo` |
-| C3 | 🟢 active | 클라우드 `trig_013LnSqMqKMjJ7PDyDpruZrP` |
-| R3 | 🟢 active | 클라우드 `trig_01DhSy6pK3JqGhvJfoWu7q8B` (로컬 `JD-R3-calibration`은 Disabled) |
-| R4 | ⏸ dormant | 로컬 `JD-R4a/b/c`(9/10 분업 이후 Disabled) |
+| R1 | 🟢 active | 로컬 `JD-R1-video-prefetch` · 평일 10:00 영상 프리페치(+캐치업 평일 11:20·13:20·15:20·17:20) |
+| R2 | 🟢 active | 로컬 `JD-R2-main-report`(17:40 배달부) — C3 보고서가 있으면 할 일 카톡만(`REPORT_EXISTS`) · 없으면 C2 prep 소비형 폴백 작성(舊 16:30 본체) |
+| C2 | 🟢 active | 클라우드 `trig_01TTs9AKuG4t8Djx14AdQ5Mo` · 평일 16:00 재료(`docs/prep/prep_{날짜}.md` · 커밋 실측 16:2x~16:3x) |
+| C3 | 🟢 active | 클라우드 `trig_013LnSqMqKMjJ7PDyDpruZrP` · 평일 17:00 보고서 본체(커밋 ~17:00~17:30) |
+| R3 | 🟢 active | 클라우드 `trig_01DhSy6pK3JqGhvJfoWu7q8B` · 토 09:00 캘리브레이션 (로컬 `JD-R3-calibration`은 Disabled) |
+| R4 | ⏸ dormant | 로컬 `JD-R4a/b/c`(2026-09-10 분업 이후 Disabled) — **무인 토큰 리셋 폴백 없음** |
+
+> 로컬 보조 작업(루틴 아님 · 토큰 0): `JD-close-reconcile` 평일 16:10·20:10(마감 대사) · `JD-price-watch` 10분(장중 감시) ·
+> `JD-brief` 평일 09:05·15:40·22:35(카톡 브리핑) · `JD-catchup-on-wake` 로그온+3분·평일 4회(놓친 R1 · ★11/22 의미검색 인덱스).
 
 <!-- routine-status R1=active R2=active C2=active C3=active R3=active R4=dormant -->
 > ⚠️ **루틴을 끄거나 옮기면 위 표와 주석 한 줄을 같이 고친다.** dormant 섹션에서만 불리는 스크립트·기능은
@@ -135,7 +143,7 @@
 클라우드가 실패해 보고서가 없는 날에만 **아래 블록으로 직접 작성**한다 = 폴백.
 ⚠️ 카톡은 PC가 켜져 있어야 간다. **보고서는 이제 PC와 무관**하고(C3), 카톡만 물리 한계를 남긴다 — 후퇴가 아니라 분리다.
 舊 흐름 = 작업 스케줄러 16:30 → 런처가 origin/main에 오늘자 `docs/prep/prep_{날짜}.md`가 올라올 때까지 **최대 60분 대기**
-(C2 커밋 실측 16:28~16:37) → 로컬 main fast-forward(미완 파일과 겹치면 `data/tmp/` 사본) → 아래 블록 실행 →
+(C2 커밋 실측 16:28~16:37) → 체크아웃 동기화(★11/22 K1 — `git_sync.py --ff-only` · 브랜치 무관 · 막히면 `data/tmp/` 사본) → 아래 블록 실행 →
 `routine_push.py`로 푸시 → `notify.py --routine r2`가 **tasks.json 오늘 할 일을 맨 위에** 카톡 발송(보고서가 안 나온 날도 '반영 전 목록' 경고를 달고 보낸다).
 → 산출: `report_v{N}` (보유·워치 풀표 + 지정가 오더북 + PM 사견 + STATE SNAPSHOT) · tasks.json today(= 카톡 본문).
 
@@ -155,6 +163,8 @@
    머리말이 "prep 없음"이면 데스크를 부르지 말고 market_data.py · macro_data.py · vol_gauge.py · tranche_rules.py · triggers.py 5개만 돌려 쓰고, 보고서 머리에 "C2 prep 없음 — 데스크 분석 생략" 명시.
 2. 복원: r2_brief.py 1회 + decisions.py. 직전 보고서 전문·tasks.json·stocks.json 통째 Read 금지(수정할 구간만 Grep/offset). ⭐2 이하 보유는 memory_recall.py <종목> --limit 6.
 3. 시세 보강: market_data.py 1회 — prep 작성 이후 ±3% 움직임·신규 공시만 본문에 더한다.
+3b. 정리 기준(룰8): **history_backfill.py(인자 없이)로 일봉 캐시부터 갱신**(★12/8 — v152가 12/4에서 멈춘 캐시로 원가대비를 냈다 · exit_rules 출력의 '가격 기준일' 확인) → **financials.py --all --save를 먼저**(C2가 오늘 이미 저장했으면 생략 — data/app/financials.json updated 확인) → 그 다음 exit_rules.py --save
+   → 보고서에 「정리 기준 판정」 표. 순서가 바뀌면 분기마진·룰2 조건을 어제 재무로 판정한다(★11/24 감사 요청).
 4. 영상: docs/research/hunter_log.md·feeds_log.md 맨 위 오늘자 블록만 읽는다. 자막 추출(hunter_latest --fetch) 금지.
 5. 토스 호출 금지(키 없음). 보유·현금 = portfolio.json. 본문과 STATE SNAPSHOT에 "토스 미대조(무인)" 한 줄.
 6. 보고서 docs/reports/report_v{N}_{YYYY-MM-DD}.md — Write 1회로 완성(섹션별 조각 Edit 금지):
@@ -191,6 +201,8 @@
    `archive_daily` 11축 전부 9/12에서 멈춰 있었다. **평일에 도는 루틴에 붙어 있어야 매일 쌓인다** —
    "R2 마지막 단계 필수"라는 9/4 규약은 R2가 매일 돈다는 전제였고 그 전제가 9/10에 깨졌다.
    (로컬 R2가 다시 완주하면 양쪽에서 불리지만 `archive_daily`는 **내용 동일 시 건너뛰므로** 중복 비용이 없다.)
+   ★[2026-11-22 감사 D2] `eps_revisions.json`의 **정본 작성자 = 이 C2**(매 평일 `--save` · 같은 날 덮어쓰기 · 룰8 ⓐ 사후 검정의 일별 표본).
+   Yahoo crumb 거부로 실패하면 prep ⓪에 '❌ 실패'로 적는다 — 그 결손은 로컬 대화형 세션의 `refresh_stale.py`가 **거래일 기준**(직전 거래일 스냅샷이 없으면)으로 메운다.
 3. 영상: 오늘자 docs/research/hunter_log.md 맨 위 블록이 있으면(로컬 R1) 핵심만 옮긴다. 없으면 hunter_latest.py(--fetch 없이 목록만)로 제목만 적고 "로컬 R1 미실행" 표기.
 4. 데스크: kr-market·us-market·macro·risk 항상 + 섹터 3종은 desk_gate.py 게이트 통과분만. 백그라운드 병렬 → 완료 알림 대기(ListAgents 반복 확인 금지).
 5. 산출: docs/prep/prep_{YYYY-MM-DD}.md 한 파일, Write 1회로 완성.
@@ -229,6 +241,8 @@ prep이 없으면 기다리지 말고 경량 수집으로 진행한다(클라우
 2. 복원: r2_brief.py 1회 + decisions.py. 직전 보고서 전문·tasks.json·stocks.json 통째 Read 금지(수정할 구간만 Grep/offset).
    ⭐2 이하 보유는 memory_recall.py <종목> --limit 6.
 3. 시세 보강: market_data.py 1회 — prep 작성 이후 ±3% 움직임·신규 공시만 본문에 더한다.
+3b. 정리 기준(룰8): **history_backfill.py(인자 없이)로 일봉 캐시부터 갱신**(★12/8 — v152가 12/4에서 멈춘 캐시로 원가대비를 냈다 · exit_rules 출력의 '가격 기준일' 확인) → **financials.py --all --save를 먼저**(C2가 오늘 이미 저장했으면 생략 — data/app/financials.json updated 확인) → 그 다음 exit_rules.py --save
+   → 보고서에 「정리 기준 판정」 표. 순서가 바뀌면 분기마진·룰2 조건을 어제 재무로 판정한다(★11/24 감사 요청).
 4. 영상: docs/research/hunter_log.md·feeds_log.md 맨 위 오늘자 블록만 읽는다. 자막 추출(hunter_latest --fetch) 금지(클라우드 봇차단).
 5. 클라우드 금지 도구: toss_*(키·IP 로컬 전용) · yt-dlp 자막 · notify.py(토큰 로컬) · memory_embed(로컬 모델).
    보유·현금 = portfolio.json. 본문과 STATE SNAPSHOT에 "토스 미대조(무인)" 한 줄. 폭풍 %ile 정본 = vol_gauge, garch 인용 금지.
@@ -348,6 +362,11 @@ self-review 스킬로 주간 콜 캘리브레이션을 돌려줘 (무인 루틴 
   → 검증한 케이스만 missed_moves.jsonl append + docs/research/hindsight_log.md 맨 위 회고 블록 prepend
   (결과론 함정 경계 — 히스토리 짧으면 noise, good_inaction으로 무행동 편향 균형). 반복 편향은 desk_playbook §2/§3 반영 제안.
 - **[8/6] 피어 재무 주간 갱신**: `python3 .claude/skills/portfolio-desk/scripts/financials.py --with-peers --save`
+  → ★[2026-11-24 감사 요청] **그 다음에** `python3 .claude/skills/portfolio-desk/scripts/exit_rules.py --save`(룰8 정리 기준 판정 —
+  재무 저장보다 먼저 돌리면 분기마진·룰2 조건을 지난 재무로 판정한다).
+- ★[2026-11-22 감사 D7] **배수 밴드 원장 갱신 = 반드시 돌린다**: `python3 .claude/skills/portfolio-desk/scripts/multiple_backtest.py --save`
+  (`data/app/multiple_bands.json` — validate `check_target_multiple`이 읽는다. 11/21 R3가 이 단계를 건너뛰어 11/7 밴드로 판정이 돌았다 ·
+  정의는 self-review SKILL §0에도 있다 — 스킬 단계라 빠지기 쉬워 여기 명시한다).
 - **★[8/30] 데이터 자산 주간 갱신** — 받아온 걸 남기는 축(정훈 지시 "n개년치 다 저장"):
     python3 .claude/skills/portfolio-desk/scripts/ohlcv_backfill.py            # 주가 OHLCV 41종목(상장 이래)
     python3 .claude/skills/portfolio-desk/scripts/ohlcv_backfill.py --stats    # 현황만 볼 때
@@ -376,11 +395,9 @@ self-review 스킬로 주간 콜 캘리브레이션을 돌려줘 (무인 루틴 
      픽스처에 trades.py 실행이 필요해 아직 미등록이다 — 돈이 걸린 유일한 무검증 가드다.
   ③ `wiring_audit.py --features` = 스크립트는 불리는데 그 **기능**은 안 불리는 것. 현재 25건.
      ⚠️ 늘었으면 **새로 만든 기능이 판단에 안 흘러가고 있다는 뜻**이다(8/24 손익비가 그랬다).
-  ④ ★[9/1 신설] `memory_embed.py --build --quiet` = **의미검색 인덱스 주간 재생성**.
-     인덱스는 파생물이라 원장이 늘어도 자동으로 안 따라오는데, 회수는 **성공한 것처럼 보인다**
-     (옛 인덱스에서 그럴듯한 결과가 나오고, 빠지는 건 하필 **최근 기억**이다).
-     낡으면 `validate_report.check_memory_index()`가 WARN으로 올린다 — R3에서 갱신하는 게 정위치다.
-     ⚠️ CPU 임베딩이라 수 분 걸린다(3,797청크). 세션 토큰은 안 쓴다 — 계산은 세션 밖이다.
+  ④ 의미검색 인덱스(`memory_embed.py`)는 **클라우드 R3에서 돌리지 않는다**(로컬 bge-m3 모델 = 클라우드 금지 도구).
+     ★[2026-11-22 감사 D7] 舊 문구("R3 주간 재생성")는 R3가 클라우드로 간 뒤 주인 없는 단계였다(마지막 빌드 11/9).
+     주인 = **로컬 `catchup.ps1`**(인덱스가 원장보다 낡았을 때만 · 하루 1회 · 평일 13:20 이후 · 백그라운드 낮은 우선순위).
 - **역량 감사 (self-review §7 · 7/30 신설 — 이 단계를 빼지 말 것)**: 콜 채점은 *우리가 낸 답*만 검사한다.
   *애초에 못 낸 답*은 이 감사가 아니면 영원히 안 보인다(재무제표 2개월 0건 사고의 구조적 원인).
   ① `python3 .claude/skills/portfolio-desk/scripts/validate_report.py --coverage` → 레이어 결손·stale FAIL/WARN 처리.
@@ -394,9 +411,11 @@ self-review 스킬로 주간 콜 캘리브레이션을 돌려줘 (무인 루틴 
 ```
 
 ### R4. 토큰-리셋 재시도 파수꾼 (평일 **20:00** + 21:15) ⭐신규 [2026-07-16 정훈 지시 · ★8/27 R4a 시각 개정]
+> ⏸ **[2026-11-22 감사 E6·AX-F-10] 2026-09-10부터 비활성(Disabled) — 이 섹션은 기록·재가동용 정본이다.**
+> 작업 스케줄러의 R4a/R4b/R4c는 '사용 안 함'이다(`register_tasks.ps1` `$Retired` = Disable · 삭제 아님). 무인 토큰 리셋 폴백은 현재 **없다**(위 §왜 이 구조인가 🔴).
 목적 = **16:00 R2가 5시간 롤링 토큰 한도에 막혀 보고서를 못 냈을 때, 리셋된 신선 창에서 자동으로 완주시킨다.**
 막힌 세션은 스스로 재예약을 못 하므로(원천 제약, 위 §왜 이 구조인가 참조) **미리 등록해둔 파수꾼**이 저녁에 깨어나 판정한다.
-두 시각인 이유: **20:00** = 오후(16시 전) 대화가 창을 미리 먹어 리셋이 저녁(≈19:30)에 풀리는 케이스 + 정훈 폰창(17:30~20:50) 안이라 실시간 확인. **21:15** = "R2가 신선한 16시 창을 혼자 다 태운" 케이스 — 이땐 16시 창이 리셋(~21:00)된 직후라야 완주 가능.
+두 시각인 이유: **20:00** = 오후(16시 전) 대화가 창을 미리 먹어 리셋이 저녁(≈19:30)에 풀리는 케이스 + 舊 정훈 폰창(17:30~20:50 — 9/3 폐기) 안이라 실시간 확인. **21:15** = "R2가 신선한 16시 창을 혼자 다 태운" 케이스 — 이땐 16시 창이 리셋(~21:00)된 직후라야 완주 가능.
 
 > **🚨[8/27 실측 개정 — 舊 18:30은 구조적으로 무력했다]** 8/27에 R1·R2·R4a **세 루틴이 전부** `"You've hit your session limit"`로 죽었다(R1 01:08 UTC·R2 07:22 UTC 18분 소진 후·R4a 09:36 UTC). 문제는 R4a다 — **18:30 KST(09:30 UTC)은 R2(16:00 KST)가 태운 바로 그 5시간 창 안**이라(그날 리셋 10:30 UTC = 19:30 KST), *R2가 토큰에 막혀 죽는 순간 파수꾼도 같은 이유로 죽는다.* **파수꾼이 존재 이유인 상황에서만 발동 불가**였다. ⇒ **R4a를 20:00 KST(`0 11 * * 1-5`)로 이동.** 이제 두 파수꾼이 서로 다른 창을 덮는다: R4a=오전 대화가 연 창의 리셋(≈19:30) 직후 / R4b=R2가 16:00에 연 창의 리셋(≈21:00) 직후.
 > **교훈(8/22·8/23 계열)**: 폴백을 "다른 시각"에 두는 것으로는 부족하다 — **원인이 공유 자원(토큰 창)이면 폴백도 그 자원을 공유하는지**를 봐야 한다. 시각이 다른 것과 창이 다른 것은 다르다.
@@ -421,18 +440,23 @@ self-review 스킬로 주간 콜 캘리브레이션을 돌려줘 (무인 루틴 
 
 무거운 세션(보고서·대화형 풀작업)을 **시작할 때 '재개 원샷 트리거'를 미리 걸어두고, 안 막히고 완주하면 스스로 삭제**한다. 막히면 트리거가 남아 리셋 시각에 발동해 이어받는다. 정훈: "대화할 때든 정해진 루틴이든, 무조건 재개 루틴을 만들고 토큰 안 막히고 진행되면 그 루틴을 다시 제거." R4 고정 파수꾼(cron)과 목적은 같으나, 이쪽은 **아무 때나 시작하는 대화 세션까지 커버**하고 **성공 시 빈 세션조차 안 뜬다**(리셋 추정시각 정확 겨냥).
 
-**절차 (PM이 수행 — 트리거 생성/삭제는 MCP 도구라 스크립트가 아닌 PM이 호출):**
+**절차 (PM이 수행 — 트리거 생성/삭제는 세션 도구라 스크립트가 아닌 PM이 호출 · ★선택 단계):**
+> ★[2026-11-22 감사 AX-F-10] 舊 절차의 `create_trigger(run_once_at=…)`·`delete_trigger(id)`는 **이 환경에 없는 도구 이름**이었다.
+> 있는 것 = `RemoteTrigger`(클라우드 원샷) · scheduled-tasks MCP(`create_scheduled_task`·`delete_scheduled_task`) —
+> **세션에 실제로 있을 때만**(ToolSearch로 확인) 쓴다. 없으면 arm을 건너뛴다: **대화형 세션은 사용량 리셋 뒤 스스로 이어간다**
+> (CLI 자동 재개 `autoContinueAtUsageLimit` · v2.1.234+ · 설치본 2.1.251). arm이 의미 있는 건 터미널이 닫히는 경우뿐이다.
 1. **시작**: `report_guard.py --start --kind R2 --version {N}` → `reset_est`(첫사용+5h) 출력.
-2. **arm**: `create_trigger(run_once_at=reset_est, create_new_session_on_fire=true, prompt=R4 파수꾼 프롬프트, notifications push ON)` → 반환된 `id`를 `report_guard.py --set-trigger <id>`로 마커에 보관.
+2. **arm(도구가 있을 때만)**: 원샷 예약 도구로 `reset_est`에 재개 세션(프롬프트 = R4 파수꾼 블록)을 건다 → 반환된 id를 `report_guard.py --set-trigger <id>`로 마커에 보관.
 3. **작업**: 보고서 파이프라인 진행.
-4a. **완주(안 막힘)**: `report_guard.py --done` → `report_guard.py --get-trigger`로 id 조회 → **`delete_trigger(id)`로 disarm**(불필요해진 재개 트리거 제거).
-4b. **토큰 막힘**: 4a에 도달 못 함 → 트리거가 `reset_est`에 발동 → 재개 세션이 `--check`(미완)→완주. 자기 재개 트리거는 원샷이라 발동과 함께 소멸(추가 disarm 불필요).
+4a. **완주(안 막힘)**: `report_guard.py --done` → `report_guard.py --get-trigger`로 id 조회 → **arm에 쓴 그 도구로 삭제**(disarm).
+4b. **토큰 막힘**: 4a에 도달 못 함 → 예약이 `reset_est`에 발동 → 재개 세션이 `--check`(미완)→완주. 원샷이라 발동과 함께 소멸.
 
 **⚠️ 제약 — 어디서 되나:**
-- **대화형/권한 승인되는 세션**(정훈 폰창 대화 등): 트리거 도구 권한이 통과 → self-arm/disarm 정상. **정규 파수꾼이 못 잡는 대화 세션은 이 방식이 정답.**
-- **무인 루틴(R2) 세션**: 트리거 도구 권한이 불안정(승인 게이트·MCP 연결 흔들림 실측 확인) → self-arm이 실패할 수 있다. 이 경우 **R4a/R4b 고정 파수꾼이 폴백**으로 커버(성공한 날은 `--check`로 즉시 종료라 부담 미미). 무인에서 self-arm이 검증되면 R2도 arm/disarm으로 승격.
+- **대화형/권한 승인되는 세션**(정훈 대화 등): 예약 도구가 있고 권한이 통과하면 self-arm/disarm. 없으면 CLI 자동 재개가 같은 일을 한다(터미널이 열려 있는 한).
+- **무인 루틴(`-p`) 세션**: mcp__ 도구는 허용목록에 없어 **승인 게이트에 막힌다**(settings.json allow에 mcp__ 없음) — 허용 추가는 권한 확대라 정훈 승인 사항.
+  舊 문구 *"이 경우 R4a/R4b 고정 파수꾼이 폴백"*은 **9/10부터 거짓이다**(R4 Disabled) — 무인 실패는 알림·validate WARN으로만 보인다.
 
-> 요약: **대화 세션 = 동적 self-arm/disarm**(정확·성공시 0비용) / **정규 R2 = 고정 파수꾼 폴백**(권한 안정성). 둘 다 `report_guard`가 완주 여부의 단일 정본.
+> 요약: **대화 세션 = (도구가 있으면) self-arm/disarm, 없으면 CLI 자동 재개** / **무인 = 폴백 없음(R4 dormant) · 알림으로 사람에게 넘긴다**. `report_guard --check`가 완주 여부의 단일 정본.
 
 ---
 
@@ -453,6 +477,29 @@ self-review 스킬로 주간 콜 캘리브레이션을 돌려줘 (무인 루틴 
 
 > ★**[2026-10-12 조기 발화 차단]** PC가 오전에 켜지면 `StartWhenAvailable`이 **전날 놓친 17:40 R2를 즉시** 띄운다(10/6 11:30 · 10/12 11:48 · late_min -352). 그 시각엔 C2 prep이 있을 수 없어 60분 대기 뒤 prep 없는 보고서를 쓰거나(10/6 v109 중복), 대화형 세션과 토큰을 나눠 쓰다 둘 다 한도에 걸린다(10/12). ⇒ `run_routine.ps1`이 **예정보다 30분 넘게 이른 실행은 건너뛴다**(정규 시각 실행은 그대로 · `-Force`로 우회). ⚠️ 10/7~10/12 오전 로컬 루틴 공백의 원인은 고장이 아니라 **PC 전원 종료**였다(시스템 로그: 10/6 10:13 기상 → 10/12 11:41 부팅). 그 사이 클라우드 C2·C3는 매일 돌았다(v110·v111). 영상(R1·yt-dlp 자막)만 로컬 전용이라 41편이 밀렸다 — 꺼진 PC는 따라잡기(catchup)로만 메운다.
 
+> ★**[2026-11-22 감사 K1 — 체크아웃 동기화]** 공유 체크아웃이 11/5부터 `claude/report-1105-sync`에 있어 舊 'main일 때만 ff'가
+> 한 번도 안 돌았다(17일·15커밋 뒤처짐). 이제 ①**런처**는 모든 루틴 시작 시(프롬프트 추출 = 레포 파일 읽기 전)
+> `git_sync.py --ff-only --json --fetch-timeout 30 --lock-wait 30`을 부르고(브랜치 무관 · dirty는 깨끗한 병합만 반영 · 실패해도 루틴은 계속 ·
+> 결과 = 로그·상태파일 `sync`), R2는 prep 확인 뒤 한 번 더 부른다(`--no-fetch`). ②**자동 작성기**(`close_reconcile.py --commit`·`market_scan.py --commit`)는
+> 파일을 쓰기 **전에** `git_sync.sync_checkout(ROOT, fetch_timeout=30, lock_wait=30)` → 쓰기 → `git_sync.publish`(파일 경로만 · 디렉터리 금지)
+> → 결과(`git_sync.describe`)를 화면·로그에, 마감 대사는 `data/app/close_recon.json` `git`·`git_status`에도 남긴다(`stale_conflict` = '⚠️ git:').
+> ★[12/1 실측] 11/30 20:10 대사가 옛 판 위 보존 캐시(`_KQ11.csv`·`_KS11.csv`·`_manifest.json`) 충돌 하나로 **전부** 안 올라갔다 →
+> 마감 대사는 이제 충돌 파일만 빼고 나머지를 다시 올린다(`git_status` = `partial_conflict` · ⚠️ · 충돌 파일은 사람이 병합 후 `git_sync.py --resolved <경로>`).
+> ③**알림**(`notify.py`)은 백스톱: 할 일·오더·보고서를 로컬과 `origin/main` 둘 다 읽어 새로운 쪽을 쓰고, 머리에 `tasks {updated} · vN 기준`을 박는다
+> (낡으면 '⚠️ 낡은 목록' · origin에만 있으면 '로컬 체크아웃 뒤처짐'). 09:05 브리핑은 런처 없이 돌아 먼저 origin을 받는다(20초).
+>
+> ★**[2026-11-22 감사 C6·D3 — 구독 결제 판정]** 11/10~11/18 R1·R2 9건이 **구독 결제 연체**("Claude Code can't use your Claude subscription,
+> usually because a payment is past due")로 0분 실패했는데 런처가 원인 없는 `FAILED`로 찍어 카톡이 '🔴 루틴 r1 — FAILED' 한 줄이었다.
+> 이제 런처 판정(`Get-RoutineVerdict` · `run_routine.ps1 -SelfTest`로 검증)이 **`BILLING`을 최우선**(exit≠0 + CLI 고유 문구만 — 보고서의
+> '구독비 subscription' 서술은 오탐 안 함)으로 두고, 상태파일 `cause`에 사람이 할 일 한 줄을 남긴다
+> (`BILLING` = '구독 결제 확인 — claude.ai/settings/billing · 클라우드 C2·C3·R3도 같이 멈춤 추정' · `TOKEN_LIMIT` = 리셋 문구 · `FAILED` = 로그 끝 줄).
+> `notify.py`가 그 cause를 카톡에 싣는다. 해석된 모델 ID(transcript `message.model`)도 상태파일 `model_ids`에 남는다.
+>
+> ★**[2026-11-22 감사 D8 — 마감 대사 로그]** `close_reconcile.log`가 판독 불가였다(PS 5.1 `*>>` = UTF-16LE + cp949 오해석 → 이중 인코딩).
+> 등록기는 이제 `close_reconcile.py --commit --log <경로>`로 python이 직접 UTF-8로 덧붙이게 한다(옛 UTF-16 파일은 첫 실행이 `.utf16-<날짜>.log`로 치운다).
+> ⚠️ **스크립트를 고쳐도 작업을 다시 등록해야 적용된다** — 대화형 PowerShell에서 `powershell -ExecutionPolicy Bypass -File .claude/routines/register_tasks.ps1` 1회
+> (그 전까지 스케줄러는 옛 `*>>` 동작을 계속한다).
+
 정훈 지시 *"무인 다 로컬로 빼자"*. 배경 = 8/31 로컬 이전으로 yt-dlp 스트림·자막(429 우회)이 열렸는데
 **그 이득이 가장 큰 R1이 웹에서 돌아 열린 경로에 닿지 못하고 있었다.**
 
@@ -462,7 +509,7 @@ self-review 스킬로 주간 콜 캘리브레이션을 돌려줘 (무인 루틴 
 | 프롬프트 정본 | `docs/routines.md` (이 문서) | 아래 각 루틴 코드블록 = 실행 프롬프트 그 자체 |
 | 추출기 | `.claude/skills/portfolio-desk/scripts/routine_prompts.py` | 문서 → 프롬프트(`--check`로 5종 검사) |
 | 런처 | `.claude/routines/run_routine.ps1` | 토스 키 제거 · PATH/인코딩 고정 · 실행 · 로그/상태/알림 |
-| 등록기 | `.claude/routines/register_tasks.ps1` | 작업 스케줄러 등록(`-Unregister`로 해제) · [9/9] R4c·프리마켓 07:00 반영 완료 — **등록기와 실제 태스크가 일치한다** |
+| 등록기 | `.claude/routines/register_tasks.ps1` | 작업 스케줄러 등록(`-Unregister`로 해제) · R3·R4a/b/c는 `$Retired`(Disable — 삭제 아님) · ★[11/22 D8] 마감 대사 `--log` UTF-8 — **고친 뒤엔 재실행해야 실제 태스크에 반영된다** |
 | 감시 | `validate_report.check_routine_health()` | 상태파일을 읽어 **실패·정지를 WARN으로 노출** |
 
 ### 🧠 모델 배분 ★[2026-09-09 정훈 지시 "모델 잘 선택해서 해, opus만 쓰지 말고"]
@@ -470,8 +517,8 @@ self-review 스킬로 주간 콜 캘리브레이션을 돌려줘 (무인 루틴 
 | 루틴 | 모델 | 왜 |
 |---|---|---|
 | R1 영상 프리페치 | **sonnet** | 자막 태깅·교차검증. 양은 많고 판정 난이도는 낮다(`hunter_digest`가 3.5x 압축해 입력도 정제돼 있다) |
-| R2 메인 보고서 | **sonnet** | 매일 도는 가장 무거운 세션. **데스크 9개가 이미 sonnet**이라 종합 단계만 opus로 두는 이득이 크지 않다 |
-| R4a·R4b·R4c 파수꾼 | **sonnet** | R2와 같은 일을 한다 |
+| R2 배달부(폴백 작성) | **sonnet** | ★9/21부터 보고서 본체는 C3(클라우드 sonnet) — 로컬 R2는 C3가 없을 때만 쓴다. **데스크 9개가 이미 sonnet** |
+| R4a·R4b·R4c 파수꾼 | **sonnet** | ⏸ 9/10부터 비활성 — 재가동 시 R2와 같은 일 |
 | R3 주말 캘리브레이션 | **opus** | 주 1회뿐이고 **통계 해석·편향 판정**이다 — 별점 기준·목표가 방법론을 건드리는 자리 |
 
 > **왜 지금 생겼나**: 런처가 `--model`을 안 줘서 **루틴 7개가 전부 기본값(opus)으로** 돌고 있었다.
@@ -484,18 +531,37 @@ self-review 스킬로 주간 콜 캘리브레이션을 돌려줘 (무인 루틴 
 > ⚠️ **롤백 조건부**(7/15 데스크 전환과 같은 조건): 별점·스코어·PM 종합의 **품질 저하 징후가
 > R3 주간 캘리브레이션에서 감지되면 R2를 opus로 즉시 복귀**한다.
 > 감시 지표 = `target_score` 낙관편향·`star_validate`·목표가 밴드 적중률.
-> ⚠️ 모델은 **별칭**(`sonnet`/`opus`)으로 쓴다 — 버전이 올라가도 런처를 안 고치게.
-> ⚠️ 실행 로그에 `model=` 이 남는다 — 어느 모델로 돌았는지 사후에 확인 가능.
+> 🔴 **[2026-11-22 감사 AX-F-12] 그 '절감 0'은 CLI 버전 조건부다** — Claude Code **v2.1.280부터 Pro 기본 모델 = Opus 5.5**
+> (그 전엔 Pro 기본이 Sonnet으로 해석됐다 = 9월 실측). 설치본 2.1.251에선 빼도 sonnet이지만, **2.1.280+로 올리는 순간
+> `--model sonnet`이 Opus 과금(단가 약 2배)을 막는 실질 장치**가 된다 ⇒ 런처의 `--model $Model`을 **지우지 말 것**(아래 「CLI 업그레이드 점검표」).
+> ⚠️ 모델은 **별칭**(`sonnet`/`opus`)으로 쓴다 — 버전이 올라가도 런처를 안 고치게. ★[2026-11-22 감사 AX-F-03] 대신 별칭은 **조용히 다음 버전으로 넘어간다**:
+> 로컬 무인 transcript 실측 `sonnet` = **claude-sonnet-5(~10/31) → claude-sonnet-5-5(11/02~)**. 7/15 데스크 롤백 감시(R3)는 이 전환일을 이벤트로 본다.
+> ⚠️ 실행 로그에 `model=`(별칭)과 ★11/22부터 **`모델: 별칭 → 해석 ID`**(transcript `message.model`)가 남고, 상태파일 `model_ids`·`model_mismatch`에도 남는다
+> (별칭과 다른 계열로 돌았으면 `model_mismatch=true` — R3는 opus 별칭과 대조한다).
+
+### 🔧 CLI 업그레이드 점검표 ★[2026-11-22 감사 AX-F-09·AX-F-11·AX-F-12·AX-F-03]
+`npm install -g @anthropic-ai/claude-code`로 올린 뒤 **첫 무인 실행 전에** 이 표를 본다(설치본 = `claude --version` · 11/22 현재 **2.1.251**).
+없는 플래그를 런처에 넣으면 **unknown-option으로 루틴 전체가 죽는다** — 버전 조건이 충족될 때만 넣는다.
+| 버전 조건 | 할 일 | 왜 |
+|---|---|---|
+| **≥ 2.1.259** | `run_routine.ps1`의 `claude -p …` 두 줄(본 실행·재시도)에 `--permission-prompts none` 추가 | 호스트 없는 `-p`에서 승인 요청은 어차피 거부된다 — 이 플래그는 '재시도하지 말라'를 알려 거부 뒤 우회·재시도 턴을 줄인다(보안 상태는 불변 · AskUserQuestion 도구도 빠진다 = 무인이라 무해) |
+| **≥ 2.1.280** | `--model $Model`을 **절대 지우지 않는다**(이미 있음) · 첫 실행 뒤 상태파일 `model_ids`가 sonnet 계열인지 확인 | Pro 기본 모델이 Opus 5.5로 바뀐다 — 빼면 R1·R2가 Opus 과금(약 2배) |
+| `--bare`가 `-p` 기본값이 되는 릴리스 | 릴리스 노트의 opt-out 플래그(예: `--no-bare`)를 런처 두 줄에 명시 | bare 모드는 CLAUDE.md·훅·스킬을 안 읽고 **구독 OAuth도 안 읽는다** → 키 없는 런처는 인증 실패로 시끄럽게 죽는다(`NOT_LOGGED_IN`/`FAILED` · 0분). 지금 없는 플래그를 미리 넣으면 unknown-option — 생기면 넣는다 |
+| 모든 업그레이드 | `run_routine.ps1 -SelfTest`(판정기 픽스처) · 첫 실행 로그의 `모델: 별칭 → 해석` 줄 확인 | 별칭이 가리키는 버전이 바뀌면(sonnet: 5 → 5.5 = 10/31~11/02) 날짜를 위 §모델 배분에 한 줄 적는다 — R3 롤백 감시의 기준점 |
 
 ### 등록된 작업 (`\JeonghunDesk\` · KST = 머신 로컬시각)
 | 루틴 | 작업 이름 | KST | 요일 |
 |---|---|---|---|
 | R1 | `JD-R1-video-prefetch` | 10:00 | 평일 |
 | R2 | `JD-R2-main-report` | **17:40** | 평일 ★[9/21 개정 — **배달부**: origin/main을 당겨 오늘자 보고서가 있으면 `REPORT_EXISTS`로 할 일 카톡만, 없으면 직접 작성(클라우드 C3 폴백)] |
-| R3 | `JD-R3-calibration` | 09:00 | 토 |
-| R4a | `JD-R4a-retry-2000` | 20:00 | 평일 |
-| R4b | `JD-R4b-retry-2115` | 21:15 | 평일 |
-| **R4c** | `JD-R4c-retry-0230` | **02:30** | **화~토** ★[9/9 신설] |
+| R3 | ~~`JD-R3-calibration`~~ | 09:00 | 토 — ⏸ 9/10 Disabled → 클라우드 R3 |
+| R4a | ~~`JD-R4a-retry-2000`~~ | 20:00 | 평일 — ⏸ 9/10 Disabled |
+| R4b | ~~`JD-R4b-retry-2115`~~ | 21:15 | 평일 — ⏸ 9/10 Disabled |
+| **R4c** | ~~`JD-R4c-retry-0230`~~ | **02:30** | **화~토** ★[9/9 신설] — ⏸ 9/10 Disabled |
+| 마감 대사 | `JD-close-reconcile` | 16:10 · 20:10 | 평일 (★11/22 `--log` UTF-8 — 재등록 필요) |
+| 브리핑 | `JD-brief` | 09:05 · 15:40 · 22:35 | 평일 |
+| 장중 감시 | `JD-price-watch` | 07:00~20:00 · 22:30~05:00 10분 | 매일 |
+| 캐치업 | `JD-catchup-on-wake` | 로그온+3분 · 11:20·13:20·15:20·17:20 | 평일(로그온은 매일) |
 
 > **★[9/9] R4c를 왜 더 붙였나 — 실측이 R4a·R4b만으론 부족하다고 말했다.**
 > 9/8에 **R2(16:00)·R4a(20:00)·R4b(21:15) 세 개가 전부 TOKEN_LIMIT으로 죽었다.** R1(10:00)만 살아남았다.
@@ -622,7 +688,7 @@ powershell -ExecutionPolicy Bypass -File .claude/routines/run_routine.ps1 -Kind 
 
 ### 알림 — ★[9/1 해소] 폰 푸시 = `notify.py`(텔레그램)
 舊 서술("대체되지 않는다·인정된 후퇴")은 9/1에 해소됐다. 웹 R2/R4의 **push ON**을 대체하는 이유는
-편의가 아니다 — 정훈 폰창(평일 17:30~20:50)은 **국내 시간외단일가(~18:00)와 겹치는 유일한 실시간 거래창**인데,
+편의가 아니다 — 舊 정훈 폰창(평일 17:30~20:50 · 9/3 폐기 → 평일 상시·주말 제외)은 **국내 시간외단일가(~18:00)와 겹치는 유일한 실시간 거래창**이었는데,
 16:00 R2가 오더북을 내도 앱을 직접 열어야만 알 수 있었다. 윈도우 토스트는 **PC 앞에 있을 때만** 보인다.
 
 - **경로**: `notify.py` — **카카오톡 → 텔레그램 순서**로 시도(둘 다 stdlib urllib·서버 불요).

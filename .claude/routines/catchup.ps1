@@ -18,14 +18,44 @@
   판정 규율:
     · **놓친 것만 돌린다.** 이미 오늘 돈 루틴은 건드리지 않는다(로그 파일·report_guard로 판정).
     · **늦으면 포기한다.** R1은 20:00까지(9/28 15:30→20:00), R2는 23:00까지. 그 뒤엔 다음날 정규 실행이 낫다
-      (한밤중에 보고서를 내봐야 정훈 폰창 20:50이 이미 닫혔다 = 읽는 사람이 없다).
+      (한밤중에 보고서를 내봐야 읽는 사람이 없다 — 舊 근거 '폰창 20:50 마감'은 9/3 폐기·평일 상시로 바뀌었지만 결론은 같다).
     · **주말엔 R3만.** 평일 루틴을 주말에 소급 실행하지 않는다.
 
   사용:
     powershell -ExecutionPolicy Bypass -File catchup.ps1
     powershell -ExecutionPolicy Bypass -File catchup.ps1 -WhatIf   # 판정만, 실행 안 함
+    powershell -ExecutionPolicy Bypass -File catchup.ps1 -SelfTest # 의미검색 인덱스 판정기 자가검증(부작용 없음)
 #>
-param([switch]$WhatIf)
+param([switch]$WhatIf, [switch]$SelfTest)
+
+# ── 의미검색 인덱스(memory_embed) 주인 ★[2026-11-22 감사 D7] ─────────────────────────
+#   docs/routines.md R3 ④가 `memory_embed.py --build`를 '주간 R3'에 두었는데 R3는 클라우드로 갔고
+#   memory_embed(로컬 bge-m3 모델)는 클라우드 금지 도구다 → **실행 주체가 없었다**(마지막 빌드 11/9 ·
+#   check_memory_index WARN '보고서 165→168편'). ⇒ 로컬 캐치업이 맡는다. 단 CPU 임베딩은 수 분이라:
+#     · 인덱스가 원장보다 낡았을 때만(`memory_embed.py --status` exit 1 — 1.5초·네트워크 없음)
+#     · 하루 1회 시도(오늘 memory_embed_<날짜>.log가 있으면 건너뜀 — 실패해도 하루 한 번)
+#     · 부팅 직후가 아닌 평일 13:20 이후 회차부터(로그온 +3분 회차에 부하를 얹지 않는다 · 주말은 낮 12시 이후)
+#     · **백그라운드·낮은 우선순위**로 띄우고 기다리지 않는다(R1 캐치업을 늦추지 않는다). 인덱스는 data/cache(.gitignore) = 커밋 대상 없음.
+function Test-MemoryEmbedDue([int]$StatusExit, [bool]$TriedToday, [int]$Mins, [bool]$Weekend) {
+  if ($TriedToday) { return $false }
+  if ($StatusExit -ne 1) { return $false }            # 0 = 최신 · 그 밖(2 등) = 판정 불가(라이브러리 없음 등) → 손대지 않는다
+  $from = if ($Weekend) { 720 } else { 800 }           # 평일 13:20 · 주말 12:00
+  return ($Mins -ge $from)
+}
+if ($SelfTest) {
+  $cases = @(
+    @{ n='낡음 + 오늘 미시도 + 평일 13:20 → 빌드'; r=(Test-MemoryEmbedDue 1 $false 800 $false); w=$true },
+    @{ n='최신(exit 0) → 안 함'; r=(Test-MemoryEmbedDue 0 $false 900 $false); w=$false },
+    @{ n='판정 불가(exit 2) → 안 함'; r=(Test-MemoryEmbedDue 2 $false 900 $false); w=$false },
+    @{ n='오늘 이미 시도 → 안 함'; r=(Test-MemoryEmbedDue 1 $true 900 $false); w=$false },
+    @{ n='부팅 직후 평일 오전(로그온 +3분) → 안 함'; r=(Test-MemoryEmbedDue 1 $false 560 $false); w=$false },
+    @{ n='주말 정오 이후 → 빌드'; r=(Test-MemoryEmbedDue 1 $false 730 $true); w=$true }
+  )
+  $f = 0
+  foreach ($c in $cases) { $ok = ($c.r -eq $c.w); if (-not $ok) { $f++ }; Write-Output ("{0} {1}" -f $(if ($ok) { 'PASS' } else { 'FAIL' }), $c.n) }
+  Write-Output $(if ($f -eq 0) { 'SELFTEST PASS' } else { "SELFTEST FAIL ($f)" })
+  exit $(if ($f -eq 0) { 0 } else { 1 })
+}
 
 $ErrorActionPreference = 'Stop'
 
@@ -116,6 +146,27 @@ else {
     }
   }
 }
+
+# ★[2026-11-22 감사 D7] 의미검색 인덱스 — 낡았으면 백그라운드로 증분 빌드(위 §memory_embed 주인). 실패해도 캐치업은 계속.
+try {
+  $meLog = Join-Path $LogDir "memory_embed_$stamp.log"
+  $weekend = ($dow -eq 'Saturday' -or $dow -eq 'Sunday')
+  $prevE = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+  $env:PYTHONUTF8 = '1'; $env:PYTHONIOENCODING = 'utf-8'
+  $env:Path = "$env:LOCALAPPDATA\Programs\Python\Python312;$env:Path"   # 스케줄러 세션 PATH 보강(run_routine.ps1과 같은 처리)
+  $meOut = & python (Join-Path $Scripts 'memory_embed.py') --status 2>&1
+  $meCode = $LASTEXITCODE
+  $ErrorActionPreference = $prevE
+  if (Test-MemoryEmbedDue $meCode (Test-Path $meLog) $mins $weekend) {
+    Say "의미검색 인덱스 낡음 — $((($meOut | Out-String).Trim()) -replace '\s+', ' ') → 백그라운드 증분 빌드(로그 $meLog)"
+    if (-not $WhatIf) {
+      $pr = Start-Process -FilePath 'python' -ArgumentList @("`"$(Join-Path $Scripts 'memory_embed.py')`"", '--build', '--quiet') `
+              -WorkingDirectory $Repo -WindowStyle Hidden -RedirectStandardOutput $meLog `
+              -RedirectStandardError (Join-Path $LogDir "memory_embed_$stamp.err.log") -PassThru
+      try { $pr.PriorityClass = 'BelowNormal' } catch { }
+    }
+  }
+} catch { Say "의미검색 인덱스 점검 실패(무시): $($_.Exception.Message)" }
 
 if ($todo.Count -eq 0) { Say "따라잡을 것 없음"; Say "=== 종료 ==="; exit 0 }
 

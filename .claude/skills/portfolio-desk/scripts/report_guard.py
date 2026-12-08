@@ -19,9 +19,18 @@
      세션/보고서 시작 시 PM이 '재개 원샷 트리거'를 리셋 추정시각(reset_est)에 걸어둔다(arm)
      → 안 막히고 완주하면 그 트리거를 스스로 삭제(disarm) → 막히면 트리거가 남아 리셋 때 발동.
      이 스크립트는 그 트리거 id를 마커에 보관(--set-trigger)·조회(--get-trigger)해 접착제 역할.
-     실제 트리거 생성/삭제는 MCP 도구(create_trigger/delete_trigger)라 PM이 호출한다.
-  B. 고정 파수꾼 폴백 [R4a/R4b cron]: 무인 루틴은 트리거 자가생성 권한이 불안정하므로,
-     미리 한 번 등록해둔 저녁 파수꾼이 --check로 판정해 미완이면 완주(성공한 날은 즉시 종료).
+     ★[2026-11-22 감사 AX-F-10] 舊 문구 *"트리거 생성/삭제는 MCP 도구(create_trigger/delete_trigger)"*는 틀렸다 —
+       그 이름의 도구는 이 환경에 없다. 있는 것 = **`RemoteTrigger`(클라우드 원샷) · scheduled-tasks MCP
+       (`create_scheduled_task`·`delete_scheduled_task`)** — 둘 다 **세션에 실제로 있을 때만**(ToolSearch로 확인) 쓴다.
+       없으면 arm을 건너뛴다(필수 단계가 아니다): **대화형 세션은 사용량 리셋 뒤 스스로 이어간다**
+       (CLI 자동 재개 — autoContinueAtUsageLimit · v2.1.234+ · 설치본 2.1.251). arm이 의미 있는 건 터미널이 닫힐 때뿐이다.
+       ⚠️ 무인 `-p` 세션에서 mcp__ 도구는 허용목록에 없어 승인 게이트에 막힌다 — 허용 추가는 권한 확대라 정훈 승인 사항.
+  B. 고정 파수꾼 폴백 [R4a/R4b/R4c cron] — ★[2026-11-22 감사 AX-F-10·E6] **2026-09-10부터 비활성(Disabled)이다.**
+     9/10 분업 전환(클라우드 = 재료·보고서 C2/C3 · 로컬 = R1 + R2 배달부) 뒤 작업 스케줄러에서 꺼졌고
+     register_tasks.ps1의 `$Retired`가 끈다(Disable · 삭제 아님). ⇒ **지금은 무인 토큰 리셋 폴백이 없다.**
+     무인 실패는 런처 상태파일(last_status.json · verdict TOKEN_LIMIT·BILLING …) → 카톡 알림과
+     validate_report.check_routine_health WARN으로만 드러난다 — 이어 쓰는 건 사람이 연 대화형 세션이다.
+     `--check`는 그대로 남긴다(대화형 세션이 '오늘 보고서가 났나'를 싸게 판정하는 용도 · R4 재가동 시 그대로 쓴다).
 
 이 스크립트는 판정·상태보관을 오프라인·결정적·무네트워크(<0.1초)로 제공한다.
 
@@ -146,9 +155,32 @@ def cmd_start(args):
     save_marker(marker)
     print(f"[report_guard] START {args.kind} {day} v{args.version or '?'} "
           f"@ {now.strftime('%H:%M')} · 추정 리셋 {marker['reset_est'][11:16]} (첫사용+5h)")
-    print(f"[report_guard] arm 안내: 재개 원샷 트리거를 run_once_at={marker['reset_est']} 로 걸고 "
-          f"--set-trigger <id> 로 보관하라(완주 시 --get-trigger→delete).")
+    print(arm_hint(marker["reset_est"]))
     return 0
+
+
+def arm_hint(reset_est: str) -> str:
+    """★[2026-11-22 감사 AX-F-10] arm 안내 — 없는 도구(create_trigger)를 지시하지 않는다 · 무인 폴백(R4)이 꺼져 있음을 말한다."""
+    return (f"[report_guard] arm(선택): 세션에 원샷 예약 도구가 **있으면**(RemoteTrigger · scheduled-tasks "
+            f"create_scheduled_task — ToolSearch로 확인) {reset_est}에 재개를 걸고 --set-trigger <id>로 보관 "
+            f"(완주 시 --get-trigger → 그 도구로 삭제). 없으면 건너뛴다 — 대화형 세션은 사용량 리셋 뒤 스스로 이어간다. "
+            f"⚠️ 무인 폴백 R4a/R4b/R4c는 9/10부터 비활성 = 무인 세션이 막히면 이어 쓸 주체가 없다(알림·validate WARN으로만 보인다).")
+
+
+def selftest() -> int:
+    """★[2026-11-22 감사 AX-F-10] 안내 문구 — 없는 도구 이름을 지시하지 않고, R4 비활성을 말한다(오프라인)."""
+    fails = []
+    h = arm_hint("2026-11-25T18:00:00+09:00")
+    for ok, msg in ((("create_trigger" not in h), "없는 도구 이름(create_trigger)을 지시하지 않는다"),
+                    (("RemoteTrigger" in h and "있으면" in h), "실제 도구(RemoteTrigger·scheduled-tasks)를 '있으면'으로만 안내"),
+                    (("비활성" in h and "R4" in h), "무인 폴백 R4 비활성을 밝힌다"),
+                    (("2026-11-25T18:00" in h), "reset_est를 그대로 싣는다"),
+                    (("create_trigger(" not in (__doc__ or "")), "docstring이 create_trigger를 현행 도구로 적지 않는다")):
+        print(("PASS " if ok else "FAIL ") + msg)
+        if not ok:
+            fails.append(msg)
+    print("SELFTEST " + ("PASS" if not fails else f"FAIL ({len(fails)})"))
+    return 0 if not fails else 1
 
 
 def cmd_set_trigger(args):
@@ -166,7 +198,7 @@ def cmd_get_trigger(args):
     marker = load_marker()
     tid = marker.get("resume_trigger_id")
     if tid:
-        print(tid)  # stdout = 삭제할 trigger_id 한 줄(PM이 delete_trigger에 사용)
+        print(tid)  # stdout = 삭제할 trigger id 한 줄(PM이 arm에 쓴 그 도구로 삭제)
         return 0
     return 1
 
@@ -236,10 +268,13 @@ def main():
                    help="arm한 재개 트리거 id를 마커에 보관")
     g.add_argument("--get-trigger", dest="get_trigger", action="store_true",
                    help="보관된 재개 트리거 id 출력(없으면 exit 1)")
+    g.add_argument("--selftest", action="store_true", help="안내 문구 자가검증(오프라인 · 마커 무변경)")
     ap.add_argument("--kind", default="R2", help="세션 종류 R2|R4 (기본 R2)")
     ap.add_argument("--version", type=int, default=None, help="보고서 번호(참고)")
     args = ap.parse_args()
 
+    if args.selftest:
+        return selftest()
     if args.start:
         return cmd_start(args)
     if args.done:

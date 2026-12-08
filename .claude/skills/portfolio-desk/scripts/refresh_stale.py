@@ -77,27 +77,101 @@ TIMEOUTS: dict[str, int] = {
 }
 DEFAULT_TIMEOUT = 420
 
+# ★[2026-11-22 감사 D2] **매 거래일 스냅샷이 쌓여야 하는 레이어**는 달력일이 아니라 거래일(평일)로 본다.
+#   eps_revisions.json의 정본 작성자 = **클라우드 C2(평일 16:00 · `eps_revisions.py --save` · 같은 날 덮어쓰기)**.
+#   그런데 C2는 Yahoo crumb 거부로 자주 실패했고(prep 15편 '❌ crumb' · 10/13~11/19 40일 중 12회 저장),
+#   舊 임계(허용 7일 - 2 = 달력 5일)는 그 결손을 '✅ 3일 경과'로 가렸다. 룰8 ⓐ 사후 검정(2027-05)의 일별 표본이 빈다.
+#   ⇒ 직전 거래일 스냅샷이 없으면(거래일 경과 ≥ 2) 여기서 보충한다 — 로컬 Yahoo는 정상이다(대화형 보고서·R2가 부른다).
+#   ⚠️ **두 번째 상시 작성자를 만들지 않는다**(마감 대사 20:10에 붙이면 C2와 같은 파일을 매일 둘이 써 병합 충돌이 난다) —
+#     여기는 C2가 빠뜨린 날만 메우는 백스톱이다. 주말은 세지 않는다(금요일 스냅샷은 월요일까지 신선).
+#   ⚠️ 한국·미국 공휴일은 모른다 — 연휴 뒤 하루 일찍 보충할 수 있다(무해 · 같은 날 덮어쓰기).
+TRADING_DAY_LAYERS: dict[str, int] = {
+    "eps_revisions.json": 2,     # 거래일 경과 ≥ 2 = 직전 거래일 스냅샷 결손 → 보충
+}
 
-def _layer_age(fn: str) -> int | None:
-    """레이어 파일의 경과일. validate_report.check_coverage와 같은 규칙으로 읽는다."""
+
+def _layer_date(fn: str):
+    """레이어 파일의 갱신일(date) · 없음/손상 = 'missing' · 날짜 필드 없음 = None."""
     p = os.path.join(APP, fn)
     if not os.path.exists(p):
-        return 10**6  # 파일 자체가 없으면 최대 stale = 무조건 갱신 대상
+        return "missing"
     try:
         with open(p, encoding="utf-8") as f:
             d = json.load(f)
     except Exception:
-        return 10**6  # 손상 = 갱신해서 복구 시도
+        return "missing"
     raw = str((d.get("updated") or d.get("as_of") or d.get("date") or ""))[:10]
     m = re.match(r"\d{4}-\d{2}-\d{2}", raw)
     if not m:
+        return None
+    return dt.date.fromisoformat(m.group(0))
+
+
+def _layer_age(fn: str) -> int | None:
+    """레이어 파일의 경과일(달력). validate_report.check_coverage와 같은 규칙으로 읽는다."""
+    d = _layer_date(fn)
+    if d == "missing":
+        return 10**6  # 파일 자체가 없거나 손상 = 최대 stale = 무조건 갱신 대상
+    if d is None:
         return None  # 날짜 필드 없음 = 판정 불가(임의 갱신하지 않는다)
-    return (dt.date.today() - dt.date.fromisoformat(m.group(0))).days
+    return (dt.date.today() - d).days
+
+
+def _trading_age(last: dt.date, today: dt.date | None = None) -> int:
+    """last 다음 날부터 today까지의 평일 수(= 그 사이 놓친 거래일 수 + 오늘이 평일이면 1)."""
+    today = today or dt.date.today()
+    n, d = 0, last
+    while d < today:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5:
+            n += 1
+    return n
+
+
+def _decide(fn: str, max_age: int, last, today: dt.date | None = None) -> tuple[bool, str, int | None]:
+    """(갱신 대상?, 표시 문구, 경과일) — 거래일 레이어는 거래일 임계, 나머지는 달력 임계(max_age-2)."""
+    today = today or dt.date.today()
+    if last == "missing":
+        return True, "없음/손상", 10**6
+    if last is None:
+        return False, "날짜 필드 없음", None
+    cal = (today - last).days
+    if fn in TRADING_DAY_LAYERS:
+        tage, thr = _trading_age(last, today), TRADING_DAY_LAYERS[fn]
+        return tage >= thr, f"{cal}일 · 거래일 {tage} (임계 거래일 {thr}/허용 {max_age}일)", cal
+    thr = _threshold(max_age)
+    return cal >= thr, f"{cal}일 (임계 {thr}일/허용 {max_age}일)", cal
 
 
 def _threshold(max_age: int) -> int:
     """FAIL(age > max_age) 전에 손대는 임계. 하루 걸러도 게이트가 안 터지도록 -2일."""
     return max_age - 2 if max_age >= 5 else max_age
+
+
+def selftest() -> int:
+    """★[2026-11-22 감사 D2] 거래일 임계 — 오프라인·파일 무변경."""
+    fails = []
+
+    def chk(ok, msg):
+        print(("PASS " if ok else "FAIL ") + msg)
+        if not ok:
+            fails.append(msg)
+    D = dt.date
+    chk(_trading_age(D(2026, 11, 20), D(2026, 11, 23)) == 1, "금 → 월 = 거래일 1(주말 제외)")
+    chk(_trading_age(D(2026, 11, 23), D(2026, 11, 25)) == 2, "월 → 수 = 거래일 2")
+    chk(_trading_age(D(2026, 11, 25), D(2026, 11, 25)) == 0, "같은 날 = 0")
+    up, _, _ = _decide("eps_revisions.json", 7, D(2026, 11, 20), D(2026, 11, 23))
+    chk(not up, "EPS 금요일 스냅샷 → 월요일 = 신선(직전 거래일 스냅샷 있음)")
+    up, _, _ = _decide("eps_revisions.json", 7, D(2026, 11, 19), D(2026, 11, 21) + dt.timedelta(days=2))
+    chk(up, "EPS 목(11/19) → 월(11/23) = 금요일 스냅샷 결손 → 보충 (舊 달력 임계 5일이면 4일 = 놓침)")
+    up_old = (D(2026, 11, 23) - D(2026, 11, 19)).days >= _threshold(7)
+    chk(not up_old, "(대조) 舊 달력 임계는 같은 결손을 못 잡는다")
+    up, _, _ = _decide("sentiment.json", 7, D(2026, 11, 19), D(2026, 11, 23))
+    chk(not up, "거래일 레이어가 아닌 것은 달력 임계 그대로(4일 < 5)")
+    up, _, _ = _decide("eps_revisions.json", 7, "missing", D(2026, 11, 23))
+    chk(up, "파일 없음·손상 = 갱신 대상")
+    print("SELFTEST " + ("PASS" if not fails else f"FAIL ({len(fails)})"))
+    return 0 if not fails else 1
 
 
 def main() -> int:
@@ -109,7 +183,10 @@ def main() -> int:
                     help="신선도와 무관하게 등록된 레이어 전부 갱신")
     ap.add_argument("--only", metavar="LAYER",
                     help="특정 레이어만 (예: eps_revisions.json)")
+    ap.add_argument("--selftest", action="store_true", help="거래일 임계 자가검증(오프라인 · 파일 무변경)")
     args = ap.parse_args()
+    if args.selftest:
+        return selftest()
 
     print("=" * 62)
     print("  refresh_stale — stale 레이어 자동 갱신")
@@ -124,17 +201,15 @@ def main() -> int:
         if fn not in RUNNERS:
             skipped.append(fn)
             continue
-        age = _layer_age(fn)
+        up, shown, age = _decide(fn, max_age, _layer_date(fn))
         if age is None:
             print(f"  ⚠️  {fn:<20} 날짜 필드 없음 — 판정 불가, 건너뜀")
             continue
-        thr = _threshold(max_age)
-        shown = "없음/손상" if age >= 10**6 else f"{age}일"
-        if args.force or age >= thr:
-            targets.append((fn, age, thr))
-            print(f"  🔄 {fn:<20} {shown} (임계 {thr}일/허용 {max_age}일) → 갱신 대상")
+        if args.force or up:
+            targets.append((fn, age, max_age))
+            print(f"  🔄 {fn:<20} {shown} → 갱신 대상")
         else:
-            print(f"  ✅ {fn:<20} {shown} (임계 {thr}일) — 신선, 건너뜀")
+            print(f"  ✅ {fn:<20} {shown} — 신선, 건너뜀")
 
     if skipped:
         print(f"\n  ℹ️  갱신 주체가 다른 레이어(여기서 안 돌림): {', '.join(skipped)}")

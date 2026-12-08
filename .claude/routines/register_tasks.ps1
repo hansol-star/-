@@ -140,10 +140,15 @@ if (Test-Path $Watcher) {
 $CloseName = 'JD-close-reconcile'
 $Closer = Join-Path $Repo '.claude\skills\portfolio-desk\scripts\close_reconcile.py'
 if (Test-Path $Closer) {
+  # ★[2026-11-22 감사 D8] 舊 `python ... *>> close_reconcile.log`는 **판독 불가 로그**를 만들었다 — PowerShell 5.1이
+  #   python의 UTF-8 출력을 콘솔 코드페이지(cp949)로 읽고 `*>>`가 UTF-16LE로 써서 한글이 이중 인코딩됐다
+  #   (머리 0xFF 0xFE · '?좑툘 ?쇰큺 罹먯떆'). 그 안에 '로컬 main skipped(브랜치 ≠ main)'가 20회 찍혀 있었는데 아무도 못 읽었다.
+  #   ⇒ PowerShell 리다이렉트를 없애고 python이 직접 UTF-8(BOM 없음)로 덧붙인다(`--log`). 옛 UTF-16 파일은 첫 실행이 옆으로 치운다.
+  #   ⚠️ 이 파일을 고쳐도 **작업을 다시 등록해야** 적용된다(이 스크립트 재실행 — docs/routines.md 「실제 스케줄 등록」).
   $cAction = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument (
     "-ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -Command " +
-    "`"& { `$env:Path='$env:LOCALAPPDATA\Programs\Python\Python312;' + `$env:Path; `$env:PYTHONIOENCODING='utf-8'; " +
-    "python '$Closer' --commit *>> '$Repo\data\logs\routines\close_reconcile.log' }`"") -WorkingDirectory $Repo
+    "`"& { `$env:Path='$env:LOCALAPPDATA\Programs\Python\Python312;' + `$env:Path; `$env:PYTHONIOENCODING='utf-8'; `$env:PYTHONUTF8='1'; " +
+    "python '$Closer' --commit --log '$Repo\data\logs\routines\close_reconcile.log' }`"") -WorkingDirectory $Repo
   $cTriggers = @(
     (New-ScheduledTaskTrigger -Weekly -DaysOfWeek $Weekdays -At '16:10'),
     (New-ScheduledTaskTrigger -Weekly -DaysOfWeek $Weekdays -At '20:10')

@@ -20,11 +20,18 @@
   사용:
     powershell -ExecutionPolicy Bypass -File run_routine.ps1 -Kind r2
     powershell -ExecutionPolicy Bypass -File run_routine.ps1 -Kind r2 -DryRun
+    powershell -ExecutionPolicy Bypass -File run_routine.ps1 -SelfTest   # 판정기(verdict) 픽스처 자가검증 — claude·git 호출 없음
 #>
+[CmdletBinding(DefaultParameterSetName='Run')]
 param(
-  [Parameter(Mandatory=$true)]
+  [Parameter(Mandatory=$true, ParameterSetName='Run')]
   [ValidateSet('r1','r2','r3','r4a','r4b','r4c')]
   [string]$Kind,
+
+  # ★[2026-11-22 감사 C6/D3] 판정기 자가검증 — 로그 샘플(구독 결제 연체·로그인 만료·한도·일반 실패·모델 산문의
+  #   'subscription' 오탐)을 Get-RoutineVerdict에 넣어 기대 판정과 대조한다. 부작용 없음(로그·상태파일·알림 안 씀).
+  [Parameter(Mandatory=$true, ParameterSetName='SelfTest')]
+  [switch]$SelfTest,
 
   # 무인 기본값 = acceptEdits. 권한에 막히면 **조용히 넘어가지 말고** settings.json
   # allow 목록에 추가하는 것이 정답이다(bypassPermissions는 최후수단·정훈 판단).
@@ -44,6 +51,138 @@ $ErrorActionPreference = 'Stop'
 $Repo = 'C:\Users\sd182\portfolio-desk'
 $Scripts = Join-Path $Repo '.claude\skills\portfolio-desk\scripts'
 $LogDir = Join-Path $Repo 'data\logs\routines'
+
+# ── 판정기 — "돌았다"가 아니라 "쓸 것을 냈나"로 본다(8/22 교훈) ─────────────────
+# ★[2026-11-22 감사 C6/D3] 舊 판정은 실행 끝에 인라인 정규식 4개로만 갈랐고, **구독 결제 연체**
+#   ("Claude Code can't use your Claude subscription, usually because a payment is past due")를 아무 것도 못 잡아
+#   11/10~11/18 R1·R2 9건이 원인 없는 'FAILED 0분'으로 카톡에 나갔다(정훈이 할 일 = 결제 갱신이 8일 늦어졌다).
+#   ⇒ 판정을 함수로 떼어 -SelfTest가 로그 샘플로 검증하게 했고, 'BILLING'을 **최우선**으로 둔다
+#     (결제 문구의 링크가 로그인 정규식 '/login'류와 섞여도 원인이 가려지지 않게 notLogged보다 앞).
+#   ⚠️ 정규식은 일반어 'subscription|billing'이 아니라 **CLI 고유 문구**로 좁힌다 — 출력엔 모델 응답이 섞이고,
+#     보고서가 '구독비 33,000원(subscription)'을 서술하면 오탐이 난다(검증자 지적).
+#   cause = 사람이 할 일 한 줄. last_status.json·notify 카톡·validate가 그대로 읽는다.
+$BillingRe = "can.t use your Claude subscription|payment is past due"
+function Get-RoutineVerdict([string]$OutText, [int]$Code, [int]$Uncommitted = 0, [bool]$Unpushed = $false, [bool]$NoOutput = $false) {
+  # ★[2026-09-17] 백그라운드 강제 종료 — 9/14·9/15 R1의 진짜 사인. 舊 판정은 이걸 UNCOMMITTED로 뭉갰고
+  #   validate 힌트는 '권한 누락'을 원인으로 적었다(실제로는 권한이 아니었다).
+  # ★[2026-11-25 감사 C6 마무리] BILLING은 **CLI가 실패로 끝났을 때만**(exit≠0 — 실측 r1_2026-11-12 exit=1).
+  #   정상 완주(exit 0)한 세션의 출력이 그 문구를 인용(routine-fail-billing 메모·감사 서술)해도 결제 실패로 찍지 않는다.
+  $billing  = ($Code -ne 0) -and ($OutText -match $BillingRe)
+  $bgKilled = $OutText -match 'Background tasks still running|background (fetch|task|job)[^.\n]{0,80}still running|wait for (its|the) completion notification|ScheduleWakeup'
+  # ★[2026-10-20] 'weekly limit' 추가 — 10/16 R1("You've hit your weekly limit")이 FAILED로 찍혀 원인이 가려졌다.
+  # ★[2026-11-22 감사 C6 후속 · 11/24 실측] 'hit your [a-z ]{0,20}limit'은 **숫자·하이픈을 못 넘었다** —
+  #   11/24 R2 "You've hit your 5-hour limit · resets 9:10pm"이 FAILED로 찍혔다(원인 없는 실패 카톡). [\w -]로 넓힌다.
+  $hitLimit = $OutText -match 'session limit|weekly limit|usage limit|rate limit|hit your [\w -]{0,20}limit'
+  $permBlock = $OutText -match 'permission denied|requires approval|not allowed'
+  $notLogged = $OutText -match 'Not logged in|/login|Failed to authenticate|OAuth session expired|could not be refreshed'
+  $v = if ($billing) { 'BILLING' }
+       elseif ($notLogged) { 'NOT_LOGGED_IN' }
+       elseif ($hitLimit) { 'TOKEN_LIMIT' }
+       elseif ($bgKilled) { 'BG_KILLED' }
+       elseif ($Code -ne 0) { 'FAILED' }
+       elseif ($permBlock) { 'PERMISSION_BLOCKED' }
+       elseif ($Uncommitted -gt 0) { 'UNCOMMITTED' }
+       elseif ($Unpushed) { 'UNPUSHED' }
+       elseif ($NoOutput) { 'NO_OUTPUT' }
+       else { 'OK' }
+  $lines = @(($OutText -split "`r?`n") | ForEach-Object { $_.Trim() } | Where-Object { $_ -and $_ -notmatch '^\[\d{4}-\d{2}-\d{2} ' })
+  $cause = ''
+  if ($v -eq 'BILLING') {
+    $sig = @($lines | Where-Object { $_ -match $BillingRe } | Select-Object -First 1)
+    $cause = "구독 결제 확인 — claude.ai/settings/billing (Claude Code가 구독을 못 쓴다 = 결제 연체 · 클라우드 C2·C3·R3도 같이 멈춤 추정)"
+    if ($sig.Count -gt 0) { $cause += " · 로그: " + $sig[0].Substring(0, [Math]::Min(140, $sig[0].Length)) }
+  } elseif ($v -eq 'NOT_LOGGED_IN') {
+    $cause = "PC의 claude CLI 로그인 만료 — 터미널에서 claude 실행 후 /login 1회"
+  } elseif ($v -eq 'TOKEN_LIMIT') {
+    # 리셋 시각이 사람이 할 일(기다릴지·대화형으로 이어 쓸지)의 근거다 — 한도 문구 그대로 붙인다.
+    $sig = @($lines | Where-Object { $_ -match 'limit' } | Select-Object -First 1)
+    $cause = "토큰 한도" + $(if ($sig.Count -gt 0) { " · 로그: " + $sig[0].Substring(0, [Math]::Min(140, $sig[0].Length)) } else { '' })
+  } elseif ($v -eq 'FAILED') {
+    # 사인을 모르는 실패 — 로그 끝 줄을 그대로 붙인다(원인 미상을 '원인 없음'으로 보이지 않게).
+    $tail = @($lines | Select-Object -Last 2) -join ' / '
+    $cause = "원인 미분류(exit $Code) · 로그 끝: " + $tail.Substring(0, [Math]::Min(200, $tail.Length))
+  }
+  return [pscustomobject]@{ verdict = $v; cause = $cause }
+}
+
+# ── 해석된 모델 ID ★[2026-11-22 감사 AX-F-03 · AX-F-12] ─────────────────────────────
+#   런처 로그의 `model=`은 **별칭**(sonnet/opus)뿐이다. 별칭은 조용히 다음 버전으로 넘어가고(로컬 transcript 실측:
+#   마지막 claude-sonnet-5 = 10/31 · 첫 claude-sonnet-5-5 = 11/02), CLI 2.1.280+는 Pro 기본 모델 자체가 Opus 5.5다.
+#   ⇒ 실행이 끝나면 이 실행의 세션 transcript(`~/.claude/projects/<레포>/*.jsonl` — entrypoint sdk-cli + 머리말
+#     '[무인 루틴 <kind>')에서 assistant `message.model`을 읽어 로그·상태파일에 남긴다(stream-json 전환 없이 — 출력 파싱 불변).
+#   불일치(별칭 계열 ≠ 해석 ID 계열 — 예: sonnet을 줬는데 opus)는 `model_mismatch=true`로 상태파일에 남긴다.
+#   ⚠️ 판정 불가(transcript 없음·'<synthetic>'뿐 — 0분 실패)는 불일치가 아니다(빈 값).
+function Get-TranscriptModels([string[]]$Lines) {
+  $ids = @()
+  foreach ($l in $Lines) {
+    if ($l -notmatch '"type":"assistant"') { continue }
+    $m = [regex]::Match($l, '"message":\{.*?"model":"([^"]+)"')
+    if ($m.Success -and $m.Groups[1].Value -ne '<synthetic>') { $ids += $m.Groups[1].Value }
+  }
+  return @($ids | Select-Object -Unique)
+}
+function Test-ModelMismatch([string]$Alias, [string[]]$Ids) {
+  $known = @($Ids | Where-Object { $_ })
+  if ($known.Count -eq 0 -or $Alias -notin 'sonnet','opus','haiku') { return $false }
+  return (@($known | Where-Object { $_ -notmatch $Alias }).Count -gt 0)
+}
+function Find-RoutineModels([datetime]$SinceUtc, [string]$KindTag) {
+  $dir = Join-Path $env:USERPROFILE ('.claude\projects\' + ($Repo -replace '[:\\]', '-'))
+  if (-not (Test-Path $dir)) { return @() }
+  $ids = @()
+  foreach ($f in @(Get-ChildItem $dir -Filter *.jsonl -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTimeUtc -ge $SinceUtc })) {
+    # 대화형 세션(entrypoint claude-desktop·cli)이 이 머리말 문구를 인용해도 걸리지 않게 sdk-cli + 머리말 둘 다 본다.
+    if (-not (Select-String -Path $f.FullName -SimpleMatch -Pattern '"entrypoint":"sdk-cli"' -List -Encoding UTF8 -ErrorAction SilentlyContinue)) { continue }
+    if (-not (Select-String -Path $f.FullName -SimpleMatch -Pattern $KindTag -List -Encoding UTF8 -ErrorAction SilentlyContinue)) { continue }
+    $lines = @(Select-String -Path $f.FullName -SimpleMatch -Pattern '"type":"assistant"' -Encoding UTF8 -ErrorAction SilentlyContinue | ForEach-Object { $_.Line })
+    $ids += Get-TranscriptModels $lines
+  }
+  return @($ids | Select-Object -Unique)
+}
+
+if ($SelfTest) {
+  # 픽스처 = 실제 로그 문구(r1_2026-11-12.log:6 · 10/16 weekly limit · 9/1 NOT_LOGGED_IN) + 오탐 함정.
+  $bill = "Claude Code can't use your Claude subscription, usually because a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly), or use an Anthropic API key instead"
+  $cases = @(
+    @{ name='구독 결제 연체 → BILLING(최우선)'; text=$bill; code=1; want='BILLING'; cause='claude.ai/settings/billing' },
+    @{ name='결제 문구 + /login 링크가 섞여도 BILLING'; text="$bill`nPlease run /login"; code=1; want='BILLING'; cause='결제' },
+    @{ name='로그인 만료 → NOT_LOGGED_IN'; text='Invalid API key · Please run /login'; code=1; want='NOT_LOGGED_IN'; cause='/login' },
+    @{ name='주간 한도 → TOKEN_LIMIT'; text="You've hit your weekly limit · resets Oct 19, 10pm"; code=1; want='TOKEN_LIMIT'; cause='' },
+    @{ name='5시간 한도(숫자·하이픈) → TOKEN_LIMIT (11/24 R2 실측)'; text="You've hit your 5-hour limit · resets 9:10pm (Asia/Seoul)"; code=1; want='TOKEN_LIMIT'; cause='resets 9:10pm' },
+    @{ name="모델 산문의 '구독비 33,000원 subscription'은 BILLING 아님"; text='보고서: 구독비 33,000원(subscription billing) 순가치 차감 완료'; code=0; want='OK'; cause='' },
+    @{ name='사인 없는 실패 → FAILED + 로그 끝 줄'; text="something\nError: boom"; code=1; want='FAILED'; cause='boom' },
+    @{ name='정상 완주(exit 0) 출력이 결제 문구를 인용해도 BILLING 아님'; text="메모 인용: $bill"; code=0; want='OK'; cause='' }
+  )
+  $fail = 0
+  foreach ($c in $cases) {
+    $r = Get-RoutineVerdict -OutText ($c.text -replace '\\n', "`n") -Code $c.code
+    $ok = ($r.verdict -eq $c.want) -and (-not $c.cause -or $r.cause.Contains($c.cause))
+    if (-not $ok) { $fail++ }
+    Write-Output ("{0} {1} — got {2} · cause='{3}'" -f $(if ($ok) { 'PASS' } else { 'FAIL' }), $c.name, $r.verdict, $r.cause)
+  }
+  # 해석 모델 ID(AX-F-03) — transcript 줄 픽스처
+  $tl = @(
+    '{"parentUuid":null,"type":"user","message":{"role":"user","content":"\"model\":\"claude-opus-5-5\" 인용"}}',
+    '{"parentUuid":"a","isSidechain":false,"type":"assistant","message":{"id":"x","container":null,"model":"claude-sonnet-5-5","role":"assistant"}}',
+    '{"parentUuid":"b","isSidechain":false,"type":"assistant","message":{"id":"y","container":null,"model":"<synthetic>","role":"assistant"}}',
+    '{"parentUuid":"c","isSidechain":false,"type":"assistant","message":{"id":"z","container":null,"model":"claude-sonnet-5-5","role":"assistant"}}'
+  )
+  $mids = @(Get-TranscriptModels $tl)
+  $mcases = @(
+    @{ name='transcript → assistant message.model만(사용자 인용·synthetic 제외 · 중복 제거)'; ok=(($mids -join ',') -eq 'claude-sonnet-5-5') },
+    @{ name='sonnet 별칭 + sonnet ID = 불일치 아님'; ok=(-not (Test-ModelMismatch 'sonnet' $mids)) },
+    @{ name='sonnet 별칭인데 opus로 돌았으면 불일치'; ok=(Test-ModelMismatch 'sonnet' @('claude-opus-5-5')) },
+    @{ name='R3 opus 별칭 + opus ID = 불일치 아님(루틴별 별칭 대조)'; ok=(-not (Test-ModelMismatch 'opus' @('claude-opus-5-5'))) },
+    @{ name='ID 없음(0분 실패 = synthetic뿐) = 판정 불가 → 불일치 아님'; ok=(-not (Test-ModelMismatch 'sonnet' @())) }
+  )
+  foreach ($c in $mcases) {
+    if (-not $c.ok) { $fail++ }
+    Write-Output ("{0} {1}" -f $(if ($c.ok) { 'PASS' } else { 'FAIL' }), $c.name)
+  }
+  Write-Output $(if ($fail -eq 0) { 'SELFTEST PASS' } else { "SELFTEST FAIL ($fail)" })
+  exit $(if ($fail -eq 0) { 0 } else { 1 })
+}
+
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 
 # ── KST (UTC+9 고정 — 한국은 서머타임 없음. 로컬 시계 설정에 기대지 않는다) ──
@@ -105,6 +244,10 @@ $SchedMap = @{ r1='10:00'; r2='17:40'; r3='09:00'; r4a='20:00'; r4b='21:15'; r4c
 # 왜: 런처가 `--model`을 안 줘서 **루틴 7개가 전부 기본값(opus)으로** 돌고 있었다.
 #     🔴[9/10 정정] 이 전제는 틀렸다 — 9/1~9/9 루틴 24세션·1,469턴이 전부 sonnet-5(opus 0턴).
 #     `claude -p` 기본값이 이미 sonnet이었다. 명시 지정은 기본값 변동 방어로만 의미가 있다(절감 0).
+#     🔴★[2026-11-22 감사 AX-F-12] **그 '절감 0'은 CLI 버전 조건부다.** Claude Code **v2.1.280부터 Pro 기본 모델 = Opus 5.5**
+#     (그 전엔 Pro 기본이 Sonnet으로 해석됐다 — 9월 실측이 sonnet이었던 이유). 설치본은 11/22 현재 2.1.251이라 아직은
+#     빼도 sonnet이지만, **CLI를 2.1.280 이상으로 올리는 순간 `--model sonnet`이 Opus 과금(단가 약 2배)을 막는 실질 장치가 된다.**
+#     ⇒ **`--model $Model`을 지우지 말 것.** 업그레이드 점검표 = docs/routines.md 「CLI 업그레이드 점검표」.
 #     데스크 9개는 이미 sonnet인데(7/15 정훈 지시) 정작 그걸 부르는 세션이 opus였다.
 #
 # 배분 원칙 — **판단의 무게로 가른다**:
@@ -120,6 +263,8 @@ $SchedMap = @{ r1='10:00'; r2='17:40'; r3='09:00'; r4a='20:00'; r4b='21:15'; r4c
 #    별점·스코어·PM 종합의 **품질 저하 징후가 R3 주간 캘리브레이션에서 감지되면 R2를 opus로 즉시 복귀**한다.
 #    (`target_score` 낙관편향·`star_validate`·밴드 적중률이 그 감시 지표다)
 # ⚠️ 모델 이름은 별칭을 쓴다 — 버전이 올라가도 런처를 안 고쳐도 되게.
+#    ★[2026-11-22 감사 AX-F-03] 별칭은 조용히 다음 버전으로 넘어간다(sonnet = 9월 Sonnet 5 → 11월 Sonnet 5.5).
+#    로그의 `model=`은 별칭뿐이라 실행 뒤 세션 transcript(message.model)에서 **해석된 모델 ID**를 읽어 함께 남긴다(아래 §모델 확인).
 $ModelMap = @{ r1='sonnet'; r2='sonnet'; r3='opus'; r4a='sonnet'; r4b='sonnet'; r4c='sonnet' }
 $Model = $ModelMap[$Kind]
 if (-not $Model) { $Model = 'sonnet' }
@@ -174,6 +319,49 @@ if ($MaxLate -and $LateMin -gt $MaxLate -and -not $Force) {
   exit 0
 }
 
+# ── 체크아웃 동기화 — 레포 파일을 읽기 전에 origin/main을 따라간다 ★[2026-11-22 감사 K1] ──────────
+#   舊: R2만, 그것도 체크아웃이 'main'일 때만 `git merge --ff-only`를 했다. 공유 체크아웃은 11/5부터
+#   `claude/report-1105-sync`에 있었고 → **어느 루틴도 ff를 한 번도 안 했다**(17일·15커밋 뒤처짐).
+#   그동안 R1은 낡은 docs/routines.md·hunter 캐시 위에서 돌았고, R2 배달부·카톡(notify)은 로컬 tasks.json을 읽어
+#   11/20 v141(origin)이 있는데 '보고서 미완'을 보낼 수 있었다(D5).
+#   ⇒ **모든 루틴**이 프롬프트 추출(= 레포 파일 읽기) 전에 `git_sync.py --ff-only --json`을 부른다:
+#     지금 체크아웃된 브랜치를 옮기고, 다른 세션이 고치던 dirty 파일은 3-way 병합이 깨끗할 때만 반영·충돌이면 보존한다.
+#   ⚠️ 실패해도 루틴은 멈추지 않는다(로그에만 남긴다) — 아래 R2의 origin/main 확인은 로컬 ff와 무관하게 산다.
+$SyncState = ''
+function Invoke-GitSync([string]$Why, [switch]$NoFetch) {
+  $prevE = $ErrorActionPreference
+  try {
+    $ErrorActionPreference = 'Continue'
+    # ★[2026-11-24 K1 배치1 요청] fetch·잠금 대기를 30초로 묶는다 — 기본값(fetch 120초·잠금 대기)이면 다른 세션의
+    #   publish가 잠금을 쥔 동안 루틴 시작이 수 분 멈출 수 있다. 막히면 그냥 넘어간다(루틴은 계속 · 아래 origin 확인은 산다).
+    $gArgs = @((Join-Path $Scripts 'git_sync.py'), '--ff-only', '--json', '--fetch-timeout', '30', '--lock-wait', '30')
+    if ($NoFetch) { $gArgs += '--no-fetch' }
+    $gOut = & python3 @gArgs 2>&1
+    $gCode = $LASTEXITCODE
+    $ErrorActionPreference = $prevE
+    $gLines = @($gOut | ForEach-Object { "$_" })
+    $js = @($gLines | Where-Object { $_.TrimStart().StartsWith('{') } | Select-Object -Last 1)
+    $state = "exit $gCode"
+    if ($js.Count -gt 0) {
+      try {
+        $o = $js[0] | ConvertFrom-Json
+        $state = "$($o.local)"
+        if ($o.kept_dirty -and @($o.kept_dirty).Count -gt 0) { $state += " · 보존 $(@($o.kept_dirty).Count)건" }
+        if ($o.fetch) { $state += " · $($o.fetch)" }
+      } catch { }
+    }
+    # 두 번째 호출(R2 prep 확인 후)이 첫 결과를 지우지 않게 잇는다 — 상태파일 sync = '시작 결과 → prep 후 결과'.
+    $script:SyncState = if ($script:SyncState) { "$($script:SyncState) → $state" } else { $state }
+    Write-Log "체크아웃 동기화($Why · git_sync --ff-only): exit=$gCode · $state · $((($gLines -join ' ').Trim()) -replace '\s+', ' ')"
+  } catch {
+    $ErrorActionPreference = $prevE
+    $script:SyncState = 'error'
+    Write-Log "체크아웃 동기화 실패(무시 — 루틴은 계속): $($_.Exception.Message)"
+  }
+}
+if ($DryRun) { Write-Log "DryRun — 체크아웃 동기화(git_sync --ff-only) 생략" }
+else { Invoke-GitSync -Why '루틴 시작' }
+
 # ── 프롬프트 = docs/routines.md 정본에서 직접 ───────────────────────────
 # ⚠️ 파일 경유로 읽는다. 네이티브 stdout을 PowerShell 5.1이 콘솔 코드페이지(cp949)로
 # 디코딩해 **한글 프롬프트가 통째로 깨진 채 모델에 전달**된다(첫 구현에서 실측).
@@ -202,12 +390,9 @@ if ($Kind -eq 'r2') {
   #   9/21부터 보고서 본체는 클라우드 C3(17:00)가 내고 로컬 R2(17:40)는 배달부다. 로컬만 보면
   #   배달부가 같은 날 보고서를 **한 편 더** 쓴다(번호 중복 + 토스 미대조본이 대화형 보강본을 덮을 위험).
   #   ⇒ fetch → ff → 로컬·origin 양쪽 확인. ff가 막혀도(미완 파일과 겹침) origin 쪽 확인은 살아 있다.
+  #   ★[2026-11-22 감사 K1] 舊 'branch가 main일 때만 merge --ff-only'는 지웠다 — 체크아웃이 11/5부터 다른 브랜치라
+  #   한 번도 안 돌았다. 로컬 따라가기는 위 §체크아웃 동기화(git_sync, 브랜치 무관)가 맡고, 여기선 origin만 새로 받는다.
   & git -C $Repo fetch origin main --quiet 2>$null | Out-Null
-  $branch0 = (& git -C $Repo symbolic-ref --short HEAD 2>$null | Out-String).Trim()
-  if (-not $DryRun -and $branch0 -eq 'main') {
-    & git -C $Repo merge --ff-only --quiet origin/main 2>$null | Out-Null
-    Write-Log "로컬 main ← origin/main fast-forward(보고서 확인 전): $(if ($LASTEXITCODE -eq 0) { '완료' } else { "불가(exit $LASTEXITCODE)" })"
-  }
   $todayRep = @(Get-ChildItem (Join-Path $Repo 'docs\reports') -Filter "report_v*_$stamp.md" -ErrorAction SilentlyContinue)
   $originRep = @(& git -C $Repo ls-tree --name-only origin/main docs/reports/ 2>$null |
                  Where-Object { $_ -match ('report_v\d+_' + $stamp + '\.md$') })
@@ -240,7 +425,7 @@ if ($Kind -eq 'r2') {
     Write-Log "오늘 보고서 이미 있음($repName) — 무인 작성 생략, 할 일 알림만"
     $exStatus = [ordered]@{ kind=$Kind; verdict='REPORT_EXISTS'; exit_code=0
                             kst=(Get-Kst).ToString('yyyy-MM-dd HH:mm:ss'); minutes=0; log=$LogFile
-                            scheduled=$Scheduled; late_min=$LateMin }
+                            scheduled=$Scheduled; late_min=$LateMin; sync=$SyncState; report=$repName }
     [IO.File]::WriteAllText($StatusFile, ($exStatus | ConvertTo-Json -Depth 3), (New-Object System.Text.UTF8Encoding($false)))
     $nOut = & python3 (Join-Path $Scripts 'notify.py') --routine $Kind --verdict REPORT_EXISTS --status $StatusFile 2>&1
     Write-Log "폰 알림: exit=$LASTEXITCODE $(($nOut | Out-String).Trim() -replace '\s+', ' ')"
@@ -259,11 +444,9 @@ if ($Kind -eq 'r2') {
   $waited = [int]((Get-Date) - $waitStart).TotalMinutes
   if ($found) {
     $PrepState = "$((Get-Kst).ToString('HH:mm')) 확인(대기 ${waited}분)"
-    $branch = (& git -C $Repo symbolic-ref --short HEAD 2>$null | Out-String).Trim()
-    if (-not $DryRun -and $branch -eq 'main') {
-      & git -C $Repo merge --ff-only --quiet origin/main 2>$null | Out-Null
-      Write-Log "로컬 main ← origin/main fast-forward: $(if ($LASTEXITCODE -eq 0) { '완료' } else { "불가(exit $LASTEXITCODE — 갈라졌거나 미완 파일과 겹침, 사본으로 진행)" })"
-    }
+    # ★[2026-11-22 감사 K1] prep은 대기 중(최대 60분)에 올라온다 — 시작 때 동기화로는 못 받는다. 브랜치와 무관하게
+    #   git_sync로 한 번 더 따라간다(방금 fetch했으므로 --no-fetch). 막히면(갈라짐·충돌) 아래 data/tmp 사본으로 진행.
+    if (-not $DryRun) { Invoke-GitSync -Why 'C2 prep 확인 후' -NoFetch }
     $PrepPath = $prepRel
     if (-not (Test-Path (Join-Path $Repo ($prepRel -replace '/', '\')))) {
       $PrepPath = "data/tmp/prep_$stamp.md"
@@ -316,8 +499,8 @@ if ($DryRun) {
 # (9/1 실측: npm 전역 설치가 사용자 셸에 안 보이는 상태가 실제로 있었다.)
 $claudeCmd = (Get-Command claude -ErrorAction SilentlyContinue)
 if (-not $claudeCmd) {
-  Write-Log "claude 실행 파일을 찾을 수 없다 (PATH: %APPDATA%
-pm 확인 · npm install -g @anthropic-ai/claude-code)"
+  # ★[2026-11-22 감사] 舊 문자열의 '\npm'이 어느 편집에서 실제 개행으로 바뀌어 'PATH: %APPDATA%⏎pm'으로 찍혔다 — 복원.
+  Write-Log "claude 실행 파일을 찾을 수 없다 (PATH: %APPDATA%\npm 확인 · npm install -g @anthropic-ai/claude-code)"
   $status = [ordered]@{ kind=$Kind; verdict='CLAUDE_NOT_FOUND'; exit_code=127
                         kst=(Get-Kst).ToString('yyyy-MM-dd HH:mm:ss'); minutes=0
                         log=$LogFile; toss_scrubbed=$scrubbed }
@@ -338,6 +521,10 @@ $headBefore = (& git -C $Repo rev-parse HEAD 2>$null | Out-String).Trim()
 #   9/14 R1의 '미커밋' 목록(financials·disclosures 등)은 R1이 아니라 그 전 대화형 세션의 것이었다.
 $dirtyBefore = @(& git -C $Repo status --porcelain 2>$null | Where-Object { $_ -ne '' })
 $sw = [Diagnostics.Stopwatch]::StartNew()
+$runStartUtc = (Get-Date).ToUniversalTime().AddMinutes(-1)   # transcript 탐색 하한(§모델 확인)
+# ⚠️ `--model $Model`을 지우지 말 것 — CLI 2.1.280+는 Pro 기본 모델이 Opus 5.5다(AX-F-12 · 위 §모델 배분).
+# ⚠️ `--permission-prompts none`(2.1.259+)·`--bare` 기본화는 docs/routines.md 「CLI 업그레이드 점검표」를 따른다 —
+#    설치본(2.1.251)에 없는 플래그를 넣으면 unknown-option으로 루틴 전체가 죽는다.
 $out = $prompt | & claude -p --permission-mode $PermissionMode --model $Model --output-format text 2>&1
 $code = $LASTEXITCODE
 $attempts = 1
@@ -364,13 +551,15 @@ $outText = ($out | Out-String)
 Add-Content -Path $LogFile -Value $outText -Encoding utf8
 
 # ── 판정 — "돌았다"가 아니라 "쓸 것을 냈나"로 본다(8/22 교훈) ───────────
-# ★[2026-09-17] 백그라운드 강제 종료 — 9/14·9/15 R1의 진짜 사인. 舊 판정은 이걸 UNCOMMITTED로 뭉갰고
-#   validate 힌트는 '권한 누락'을 원인으로 적었다(실제로는 권한이 아니었다).
-$bgKilled = $outText -match 'Background tasks still running|background (fetch|task|job)[^.\n]{0,80}still running|wait for (its|the) completion notification|ScheduleWakeup'
-# ★[2026-10-20] 'weekly limit' 추가 — 10/16 R1("You've hit your weekly limit")이 FAILED로 찍혀 원인이 가려졌다.
-$hitLimit = $outText -match 'session limit|weekly limit|usage limit|rate limit|hit your [a-z ]{0,20}limit'
-$permBlock = $outText -match 'permission denied|requires approval|not allowed'
-$notLogged = $outText -match 'Not logged in|/login|Failed to authenticate|OAuth session expired|could not be refreshed'
+# ★[2026-11-22 감사 C6/D3] 문자열 사인(BILLING·로그인·한도·백그라운드·권한)은 맨 위 Get-RoutineVerdict 한 벌로만 판정한다.
+#   舊엔 여기 인라인 정규식이 따로 있어 함수(-SelfTest 대상)를 고쳐도 실제 판정이 안 바뀌었다(11/22 중단본 상태).
+
+# ── 모델 확인 ★[2026-11-22 감사 AX-F-03] — 별칭이 아니라 실제로 돈 모델 ID ──────────
+$ModelIds = @()
+try { $ModelIds = @(Find-RoutineModels -SinceUtc $runStartUtc -KindTag "[무인 루틴 $Kind") } catch { }
+$ModelMismatch = Test-ModelMismatch $Model $ModelIds
+Write-Log ("모델: 별칭 {0} → 해석 {1}{2}" -f $Model, $(if ($ModelIds.Count) { $ModelIds -join ',' } else { '확인 불가(transcript 없음·0분 실패)' }),
+           $(if ($ModelMismatch) { " ⚠️ 별칭과 다른 모델로 돌았다 — --model 플래그·CLI 버전 확인" } else { '' }))
 
 # ★[9/1 신설] 산출물 검사 — 문자열 매칭이 아니라 **워킹트리**로 판정한다.
 #   왜: 9/1 R1이 영상 6편을 분석해놓고 git add/commit/push가 allow에 없어 커밋을 못 했는데
@@ -440,17 +629,13 @@ if ($headBefore -and $headAfter -and $headBefore -ne $headAfter) {
 }
 $unpushed = $pushed -notin 'NOTHING','OK','OK_REBASED'
 
-$verdict = if ($notLogged) { 'NOT_LOGGED_IN' }
-           elseif ($hitLimit) { 'TOKEN_LIMIT' }
-           elseif ($bgKilled) { 'BG_KILLED' }
-           elseif ($code -ne 0) { 'FAILED' }
-           elseif ($permBlock) { 'PERMISSION_BLOCKED' }
-           elseif ($uncommitted -gt 0) { 'UNCOMMITTED' }
-           elseif ($unpushed) { 'UNPUSHED' }
-           elseif ($noOutput) { 'NO_OUTPUT' }
-           else { 'OK' }
+# ★[2026-11-22 감사 C6/D3] 판정 = Get-RoutineVerdict 한 벌(-SelfTest가 검증하는 그 함수). BILLING이 최우선이고 cause가 같이 나온다.
+$vr = Get-RoutineVerdict -OutText $outText -Code $code -Uncommitted $uncommitted -Unpushed $unpushed -NoOutput $noOutput
+$verdict = $vr.verdict
+$cause = $vr.cause
 
 Write-Log "=== 종료 verdict=$verdict exit=$code 소요=$([int]$sw.Elapsed.TotalMinutes)분 시도=$attempts 푸시=$pushed ==="
+if ($cause) { Write-Log "원인: $cause" }
 
 $status = [ordered]@{
   kind = $Kind; verdict = $verdict; exit_code = $code
@@ -465,13 +650,18 @@ $status = [ordered]@{
   scheduled = $Scheduled
   late_min = $LateMin
   prep = $PrepState
+  cause = $cause                     # ★[2026-11-22 C6/D3] 사람이 할 일 한 줄(BILLING = 결제 확인 · 한도 = 리셋 시각 · FAILED = 로그 끝)
+  sync = $SyncState                  # ★[2026-11-22 K1] 시작 시 git_sync --ff-only 결과(ff·already·skipped(...))
+  model = $Model                     # 별칭
+  model_ids = @($ModelIds)           # ★[2026-11-22 AX-F-03] transcript에서 읽은 실제 모델 ID
+  model_mismatch = [bool]$ModelMismatch
 }
 # BOM 없는 UTF-8 — Out-File -Encoding utf8은 5.1에서 BOM을 붙여 python json.load가 깨진다.
 [IO.File]::WriteAllText($StatusFile, ($status | ConvertTo-Json -Depth 3),
                         (New-Object System.Text.UTF8Encoding($false)))
 
 # ── 알림 ①폰(텔레그램) — 웹 Routines push의 실제 대체재 [9/1 신설] ──────
-#   토스트는 PC 앞에 있을 때만 보인다. 정훈 폰창(평일 17:30~20:50)이 열리기 전에
+#   토스트는 PC 앞에 있을 때만 보인다. 舊 정훈 폰창(평일 17:30~20:50 · 9/3 폐기 → 평일 상시)이 열리기 전에
 #   R2의 오더북이 폰에 닿아야 국내 시간외단일가(~18:00)를 쓸 수 있다.
 #   ⚠️ 미설정이면 notify.py가 exit 3으로 **미발송을 분명히 말한다** — 성공한 척하지 않는다.
 try {

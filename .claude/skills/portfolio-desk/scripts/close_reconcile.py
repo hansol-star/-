@@ -16,6 +16,8 @@
   ③ 외인 연속 순매도/순매수 일수 재계산
   ④ data/app/close_recon.json에 결과 기록(보고서·브리핑이 읽는 정본) · 시장 누적(market_flows.jsonl) 갱신
   ⑤ --commit이면 자기 파일만 커밋·푸시(작업트리의 다른 변경은 건드리지 않는다)
+     · ★[11/22 감사 K1] 파일을 쓰기 **전에** git_sync.sync_checkout으로 체크아웃을 origin/main에 맞추고,
+       publish 결과(git_sync.describe)를 close_recon.json `git`에 남긴다 — `stale_conflict`는 ⚠️로 드러낸다
   ⑥ [10/13] 국내 보유·워치 일봉 재수집 + 최근 7거래일 캐시를 토스 1분봉(KRX 정규장 종가)과 대조
      · 읽기 전용 — 고치지 않는다. 불일치·**감사를 못 돌린 것**·본 게 거의 없는 것 모두 notes로 올라가 WARN이 된다
      · ①~④를 저장한 뒤에 돈다 — 토스가 늦어 스케줄러 제한시간(10분)에 걸려도 수급·낙폭 대사는 남는다
@@ -39,6 +41,7 @@
 사용:
   close_reconcile.py                 # 대사만(파일 갱신)
   close_reconcile.py --commit        # + 자기 파일 커밋·푸시 (스케줄러용)
+  close_reconcile.py --commit --log data/logs/routines/close_reconcile.log   # 스케줄러 — UTF-8 로그(11/22 D8)
   close_reconcile.py --status        # 마지막 결과 한 줄
 """
 from __future__ import annotations
@@ -488,17 +491,105 @@ def reconcile(today: str | None = None) -> dict:
     return out
 
 
-def commit(msg: str) -> str:
-    """자기 파일만 **origin/main 위에** 커밋해 올린다(git_sync).
+def sync_first() -> str:
+    """`--commit`이면 파일을 쓰기 **전에** 체크아웃을 origin/main으로 따라가게 한다 → 한 줄 요약.
+
+    ★[2026-11-22 감사 K1] 舊엔 대사가 지금 체크아웃(11/5부터 origin보다 15커밋 뒤의 다른 브랜치) 위에서
+      flows.json·close_recon.json을 고친 뒤 publish만 했다 — 옛 판 위의 수정이라 병합·충돌로 막힐 수 있고,
+      로그엔 '로컬 main skipped'가 20회 찍혔는데(D8 판독 불가 로그) 아무도 못 봤다.
+      ⇒ 쓰기 전에 git_sync.sync_checkout(ROOT)(fetch → 브랜치 무관 ff · 다른 세션의 dirty는 깨끗하게 병합될 때만 반영).
+      실패해도 대사는 계속한다(측정이 우선 — 결과는 로그와 close_recon.json `git_sync`에 남는다).
+    """
+    try:
+        import git_sync
+        # fetch·잠금 대기를 30초로 묶는다 — 스케줄러 제한시간(10분·BUDGET_SEC) 안에서 대사가 먼저다(11/24 배치1 요청)
+        try:
+            o = git_sync.sync_checkout(ROOT, fetch_timeout=30, lock_wait=30)
+        except TypeError:                     # 옛 시그니처(lock_wait 없음) — 계약 변경 중에도 대사는 돈다
+            o = git_sync.sync_checkout(ROOT)
+    except Exception as e:  # noqa: BLE001
+        return f"오류({type(e).__name__}: {str(e)[:120]})"
+    s = str(o.get("local"))
+    if o.get("merged_dirty"):
+        s += f" · dirty 병합 {len(o['merged_dirty'])}건"
+    if o.get("kept_dirty"):
+        s += f" · 다른 세션 수정 보존 {len(o['kept_dirty'])}건"
+    if o.get("fetch"):
+        s += f" · {o['fetch']}"
+    return s
+
+
+def commit(msg: str) -> tuple[str, str]:
+    """자기 파일만 **origin/main 위에** 커밋해 올린다(git_sync) → (git_sync.describe 문자열, status).
 
     ★[2026-10-16] 舊 = 로컬에 커밋 → origin/main이 앞서 있으면 *"푸시 보류(다음 세션이 합친다)"*.
       클라우드 keyless 시세 갱신이 하루 두 번 origin에 커밋하므로 이 분기가 사실상 매번 탔고,
       10/15~10/16 대사 4커밋(코스피 -7.57% 신저점 · 외인 -3.7조 · 13일 연속 끝)이 로컬에만 쌓였다.
       다음 세션은 합치지 않았다 — 로컬 main이 갈라져 R2 런처 ff도 매일 exit 128로 실패했다.
+    ★[2026-11-22 감사 K1] status도 돌려준다 — main()이 close_recon.json `git`에 남기고, `stale_conflict`(옛 판 충돌로
+      아무것도 안 올림)·`push_failed`면 ⚠️로 화면·로그에 드러낸다(舊엔 describe 문자열이 화면에만 찍히고 사라졌다).
+    ★[2026-12-01 감사 K1 후속 · 실측] **충돌 파일 하나가 대사 전체를 막았다** — 11/30 20:10 `stale_conflict`
+      (옛 판 위 보존 파일 `_KQ11.csv`·`_KS11.csv`·`_manifest.json` — 일봉 캐시)로 close_recon.json·market_flows까지
+      아무것도 안 올라갔다(validate '보존된 파일 4개' WARN이 며칠째). ⇒ 충돌 파일을 **뺀 나머지**로 한 번 더 올리고
+      status = `partial_conflict`(⚠️ — 충돌 파일은 그대로 남아 사람이 `git_sync.py --resolved`로 푼다).
+      충돌 목록이 요청 전체(보존 기록 손상 등)면 재시도하지 않는다.
     """
-    import git_sync
-    ex = [f for f in own_files() if os.path.exists(os.path.join(ROOT, f))]
-    return git_sync.describe(git_sync.publish(ROOT, ex, msg))
+    try:
+        import git_sync
+        ex = [f for f in own_files() if os.path.exists(os.path.join(ROOT, f))]
+        o = git_sync.publish(ROOT, ex, msg)
+        st = str(o.get("status"))
+        conf = [c for c in (o.get("conflicts") or []) if c in ex]
+        rest = [f for f in ex if f not in set(conf)]
+        if st == "stale_conflict" and conf and rest:
+            o2 = git_sync.publish(ROOT, rest, msg + f" (옛 판 충돌 {len(conf)}개 제외)")
+            st2 = str(o2.get("status"))
+            tail = f" · ⚠️ 옛 판 충돌 {len(conf)}개 제외(수동 병합 후 `git_sync.py --resolved`): {', '.join(conf[:6])}"
+            if st2 in GIT_OK:
+                return git_sync.describe(o2) + tail, "partial_conflict"
+            return git_sync.describe(o) + f" · 나머지 재시도도 실패({git_sync.describe(o2)})", st
+        return git_sync.describe(o), st
+    except Exception as e:  # noqa: BLE001
+        return f"푸시 호출 실패 — {type(e).__name__}: {str(e)[:160]}", "error"
+
+
+GIT_OK = ("pushed", "nochange")
+
+
+def record_git(desc: str, st: str, synced: str, path: str | None = None) -> None:
+    """publish 결과를 close_recon.json `git`(정본 계약 = describe 문자열)·`git_status`·`git_sync`·`git_at`에 남긴다.
+
+    ★[2026-11-22 감사 K1] 커밋 **뒤에** 쓰므로 이 필드는 로컬 워킹트리에만 있다(다음 대사가 파일을 새로 쓰며 지운다) —
+      validate_report가 로컬에서 읽어 `stale_conflict`·실패를 WARN으로 올리는 용도다. 커밋본엔 없는 게 정상이다.
+    """
+    p = path or RECON
+    rec = _load(p)
+    if not isinstance(rec, dict):
+        return
+    rec.update({"git": desc, "git_status": st, "git_sync": synced, "git_at": now().strftime("%Y-%m-%d %H:%M")})
+    _dump(p, rec)
+
+
+def open_log(path: str) -> None:
+    """stdout·stderr를 UTF-8(BOM 없음) 파일에 **덧붙인다**(스케줄러용 `--log`).
+
+    ★[2026-11-22 감사 D8] 舊 스케줄러 작업은 PowerShell `*>>`로 로그를 남겼다 — PS 5.1이 python의 UTF-8 출력을
+      cp949로 읽고 UTF-16LE로 써서 한글이 이중 인코딩된 **판독 불가 로그**(머리 0xFF 0xFE)가 됐다.
+      ⇒ python이 직접 쓴다. 옛 UTF-16 파일엔 이어 쓰지 않는다(섞이면 둘 다 못 읽는다) — `.utf16-YYYYMMDD.log`로 치운다.
+    """
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    try:
+        with open(path, "rb") as f:
+            head = f.read(2)
+    except OSError:
+        head = b""
+    if head in (b"\xff\xfe", b"\xfe\xff"):
+        base = path[:-4] if path.lower().endswith(".log") else path
+        os.replace(path, f"{base}.utf16-{now():%Y%m%d}.log")
+    fh = open(path, "a", encoding="utf-8", newline="\n", buffering=1)
+    fh.write(f"\n===== {now():%Y-%m-%d %H:%M:%S} KST · close_reconcile {' '.join(sys.argv[1:])} =====\n")
+    sys.stdout = fh
+    sys.stderr = fh
 
 
 def line(o: dict) -> str:
@@ -529,7 +620,11 @@ def main() -> int:
     ap.add_argument("--status", action="store_true", help="마지막 결과 한 줄만")
     ap.add_argument("--date", help="대사 대상일(YYYY-MM-DD · 기본 오늘 KST)")
     ap.add_argument("--selftest", action="store_true", help="감사 결과를 메모로 올리는 배선 자가검증(오프라인)")
+    ap.add_argument("--log", metavar="PATH",
+                    help="출력을 이 파일에 UTF-8로 덧붙인다(스케줄러용 · 옛 UTF-16 로그는 옆으로 치운다 — 11/22 D8)")
     a = ap.parse_args()
+    if a.log:
+        open_log(a.log)
     if a.selftest:
         return selftest()
     if a.status:
@@ -539,6 +634,11 @@ def main() -> int:
     if now().weekday() >= 5 and not a.date:
         print("주말 — 대사 없음")
         return 0
+    synced = ""
+    if a.commit:
+        # ★[2026-11-22 감사 K1] 쓰기 전에 origin을 따라간다 — 아래 reconcile()부터 파일을 고친다.
+        synced = sync_first()
+        print("  git sync:", synced)
     o = reconcile(a.date)
     if o.get("status") == "ok":
         # 감사는 본 대사를 저장한 **뒤에** 돈다 — 토스가 늦어 스케줄러 제한시간에 걸려도 수급·낙폭 대사는 디스크에 남는다.
@@ -565,9 +665,12 @@ def main() -> int:
     if a.commit and o.get("status") == "ok":
         s = o["streak"]
         st = "연속 판정 보류" if s.get("side") == "보류" else f"{s['days']}일 연속 순{s['side']}"
-        print("  git:", commit(f"마감 대사 자동 {o['date']} [{o['grade']}] — 코스피 {o['kospi']['close']:,.2f}"
-                               f"·외인 {o['flows']['foreign']:+,}억({'정규장' if o.get('basis') == 'regular' else '통합'})"
-                               f"·{st}"))
+        desc, gst = commit(f"마감 대사 자동 {o['date']} [{o['grade']}] — 코스피 {o['kospi']['close']:,.2f}"
+                           f"·외인 {o['flows']['foreign']:+,}억({'정규장' if o.get('basis') == 'regular' else '통합'})"
+                           f"·{st}")
+        record_git(desc, gst, synced)
+        # stale_conflict·실패는 눈에 띄게 — 이 줄이 스케줄러 로그(--log)와 close_recon.json `git`에 남는다
+        print(("  git: " if gst in GIT_OK else "  ⚠️ git: ") + desc)
     return 0
 
 
@@ -854,6 +957,108 @@ def selftest() -> int:
                    lg["grade"] == "확정" and lg["flows"]["foreign"] == -323 and row19()["foreign"] == -323)
         finally:
             _NF.market, _NF.append_market = keep_nf
+
+        # ★[2026-11-22 감사 K1] --commit = ①쓰기 전에 체크아웃 동기화 ②publish 결과를 close_recon.json `git`에 ③stale_conflict는 ⚠️
+        import types
+        order: list = []
+        fake = types.ModuleType("git_sync")
+        fake.sync_checkout = lambda root, **k: order.append(("sync", os.path.exists(RECON), k)) or {       # noqa: E731
+            "local": "ff", "kept_dirty": [], "merged_dirty": []}
+        fake.publish = lambda root, paths, msg, **k: order.append(("publish", len(paths))) or {             # noqa: E731
+            "status": "stale_conflict", "conflicts": ["data/app/flows.json"], "error": "옛 판 충돌"}
+        fake.describe = lambda o: f"푸시 중단(옛 판 충돌) — {o.get('error')}"                               # noqa: E731
+        keep_gs = sys.modules.get("git_sync")
+        sys.modules["git_sync"] = fake
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                RECON, FLOWS = os.path.join(td, "close_recon.json"), os.path.join(td, "flows.json")
+                reconcile = lambda d=None: order.append(("reconcile", None)) or {                         # noqa: E731
+                    "date": d, "run_at": d + " 20:10", "status": "ok", "notes": [], "grade": "확정",
+                    "kospi": {"close": 1.0, "pct": 0.0, "peak": 1.0, "peak_date": d, "dd_pct": 0.0},
+                    "flows": {"foreign": 0, "inst": 0, "indiv": 0}, "streak": {"days": 0, "side": "보류", "cum_eok": 0}}
+                audit_history = lambda **k: {"days": 7, "checked": 1, "unresolved": 0, "mismatch": [], "error": None}  # noqa: E731
+                audit_yahoo_cache = lambda **k: dict(base)                                                 # noqa: E731
+                kr_symbols = lambda: []                                                                    # noqa: E731
+                sys.argv = ["close_reconcile.py", "--date", "2026-11-24", "--commit"]
+                with contextlib.redirect_stdout(io.StringIO()) as gbuf:
+                    main()
+                grec = _load(RECON, {}) or {}
+                sys.argv = ["close_reconcile.py", "--date", "2026-11-24"]
+                n0 = len(order)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    main()
+                no_commit_calls = [x for x in order[n0:] if x[0] != "reconcile"]
+        finally:
+            if keep_gs is None:
+                sys.modules.pop("git_sync", None)
+            else:
+                sys.modules["git_sync"] = keep_gs
+        ok("--commit: 대사가 파일을 쓰기 전에 체크아웃 동기화(sync → reconcile → publish 순서 · 동기화 시점엔 기록 파일 없음)",
+           [x[0] for x in order[:3]] == ["sync", "reconcile", "publish"] and order[0][1] is False)
+        ok("--commit: 동기화는 fetch·잠금 대기 30초 상한으로(스케줄러 예산 보호)",
+           order[0][2].get("fetch_timeout") == 30 and order[0][2].get("lock_wait") == 30)
+        ok("--commit: publish에는 파일 경로만(디렉터리 금지 — git_sync가 거부한다)",
+           all(not os.path.isdir(os.path.join(ROOT, f)) and not f.endswith("/") for f in own_files()))
+        ok("--commit: publish 결과가 close_recon.json `git`(describe)·`git_status`·`git_sync`에 남는다",
+           grec.get("git", "").startswith("푸시 중단(옛 판 충돌)") and grec.get("git_status") == "stale_conflict"
+           and grec.get("git_sync") == "ff")
+        ok("--commit: stale_conflict는 ⚠️로 화면·로그에 드러난다", "⚠️ git: 푸시 중단(옛 판 충돌)" in gbuf.getvalue())
+        ok("--commit 없으면 동기화·publish를 부르지 않는다", no_commit_calls == [])
+
+        # ★[2026-12-01 K1 후속] 충돌 파일 하나가 전체를 막지 않는다 — 충돌 뺀 나머지로 재시도(partial_conflict · ⚠️)
+        pub_calls: list = []
+        ex_now = [f for f in own_files() if os.path.exists(os.path.join(ROOT, f))]
+        bad = ex_now[-1] if ex_now else "data/app/flows.json"
+
+        def _pub(root, paths, msg, **k):
+            pub_calls.append(list(paths))
+            if len(pub_calls) == 1:
+                return {"status": "stale_conflict", "conflicts": [bad], "error": "옛 판 충돌"}
+            return {"status": "pushed", "commit": "abc12345"}
+        fake2 = types.ModuleType("git_sync")
+        fake2.publish = _pub
+        fake2.describe = lambda o: "푸시 완료" if o.get("status") == "pushed" else "푸시 중단(옛 판 충돌)"   # noqa: E731
+        sys.modules["git_sync"] = fake2
+        try:
+            pdesc, pst = commit("m")
+            pub_calls_partial = [list(x) for x in pub_calls]
+            pub_calls.clear()
+            fake2.publish = lambda root, paths, msg, **k: pub_calls.append(list(paths)) or {             # noqa: E731
+                "status": "stale_conflict", "conflicts": list(paths), "error": "보존 기록 손상"}
+            adesc, ast_ = commit("m")
+        finally:
+            if keep_gs is None:
+                sys.modules.pop("git_sync", None)
+            else:
+                sys.modules["git_sync"] = keep_gs
+        ok("--commit: 충돌 파일만 빼고 나머지를 다시 올린다(partial_conflict · 충돌 파일 이름이 ⚠️로 남는다)",
+           len(ex_now) < 2 or (pst == "partial_conflict" and len(pub_calls_partial) == 2
+                               and bad not in pub_calls_partial[1] and len(pub_calls_partial[1]) == len(ex_now) - 1
+                               and "⚠️ 옛 판 충돌 1개 제외" in pdesc and bad in pdesc))
+        ok("--commit: 충돌이 요청 전체(보존 기록 손상)면 재시도하지 않는다(stale_conflict 그대로)",
+           ast_ == "stale_conflict" and len(pub_calls) == 1)
+
+        # ★[2026-11-22 감사 D8] --log = UTF-8 덧붙이기 · 옛 UTF-16 로그는 옆으로 치운다
+        keep_out, keep_err = sys.stdout, sys.stderr
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                lp = os.path.join(td, "close_reconcile.log")
+                with open(lp, "w", encoding="utf-16") as f:
+                    f.write("옛 로그\n")
+                open_log(lp)
+                print("마감 대사 한글 줄")
+                sys.stdout.flush()
+                sys.stdout.close()
+                sys.stdout, sys.stderr = keep_out, keep_err
+                raw = open(lp, "rb").read()
+                rotated = [n for n in os.listdir(td) if ".utf16-" in n]
+                text = raw.decode("utf-8")
+        except Exception as e:  # noqa: BLE001
+            text, rotated, raw = f"오류 {e}", [], b""
+        finally:
+            sys.stdout, sys.stderr = keep_out, keep_err
+        ok("--log: UTF-8(BOM 없음)로 한글이 그대로 읽히고 옛 UTF-16 파일은 .utf16-*.log로 치운다",
+           "마감 대사 한글 줄" in text and not raw.startswith((b"\xff\xfe", b"\xef\xbb\xbf")) and len(rotated) == 1)
         RECON, reconcile, audit_history, kr_symbols, sys.argv = keep_fn
         _T0 = time.monotonic() - (BUDGET_SEC - 30)
         ok("예산이 30초 남으면 감사 몫(60초 예비)은 0 → 생략", _left(reserve=60) == 0

@@ -1,22 +1,22 @@
 // 자동 생성 — build_app_data.py. 직접 수정 금지.
 window.APP_DATA = {
-  "generated_at": "2026-12-08 19:20 KST",
+  "generated_at": "2026-12-08 20:00 KST",
   "as_of": "2026-12-08 18:12",
   "source_report": "docs/reports/report_v152_2026-12-08-r2.md",
   "offline": false,
   "fx": {
-    "usdkrw": 1320.41
+    "usdkrw": 1320.74
   },
   "totals": {
-    "assets_krw": 5371547,
-    "stocks_value_krw": 5051185,
+    "assets_krw": 5372890,
+    "stocks_value_krw": 5052448,
     "cash_krw": 17,
     "cash_usd": 242.61,
-    "cash_usd_krw": 320345,
-    "day_change_krw": -88495,
+    "cash_usd_krw": 320425,
+    "day_change_krw": -88517,
     "day_change_pct": -1.72,
-    "total_pnl_krw": -1548014,
-    "total_pnl_pct": -23.46
+    "total_pnl_krw": -1546752,
+    "total_pnl_pct": -23.44
   },
   "safety": {
     "price": 5328.41,
@@ -133,7 +133,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[급락 TF] 유가 쇼크 전 수준(7/11 종가 71.41) 복귀 = 조건③ 프록시 점등(crash_tf.md §5) — 이란 헤드라인 완화 여부 PM 판단 병기 후 게이트 판정",
-      "price": 81.73,
+      "price": 82.27,
       "fired": false
     },
     {
@@ -351,9 +351,9 @@ window.APP_DATA = {
       "cost": 192.341441,
       "price": 130.87,
       "change_pct": -5.72,
-      "value_krw": 1114902,
+      "value_krw": 1115180,
       "pnl_pct": -31.96,
-      "pnl_krw": -698028,
+      "pnl_krw": -697750,
       "outlook": "core",
       "stars": 4,
       "score": 76,
@@ -524,9 +524,9 @@ window.APP_DATA = {
       "cost": 668.357145,
       "price": 662.89,
       "change_pct": -0.97,
-      "value_krw": 1568890,
+      "value_krw": 1569282,
       "pnl_pct": -0.82,
-      "pnl_krw": -181244,
+      "pnl_krw": -180852,
       "outlook": "core",
       "stars": 4,
       "score": null,
@@ -640,9 +640,9 @@ window.APP_DATA = {
       "cost": 329.362571,
       "price": 287.75,
       "change_pct": 0.83,
-      "value_krw": 1572071,
+      "value_krw": 1572464,
       "pnl_pct": -12.63,
-      "pnl_krw": -418798,
+      "pnl_krw": -418405,
       "outlook": "core",
       "stars": 3,
       "score": 64,
@@ -793,9 +793,9 @@ window.APP_DATA = {
       "cost": 138.924697,
       "price": 94.8,
       "change_pct": -2.79,
-      "value_krw": 152111,
+      "value_krw": 152149,
       "pnl_pct": -31.76,
-      "pnl_krw": -94518,
+      "pnl_krw": -94480,
       "outlook": "hold",
       "stars": 2,
       "score": 52,
@@ -941,9 +941,9 @@ window.APP_DATA = {
       "cost": 749.239988,
       "price": 678.12,
       "change_pct": -6.73,
-      "value_krw": 17909,
+      "value_krw": 17913,
       "pnl_pct": -9.49,
-      "pnl_krw": -3984,
+      "pnl_krw": -3979,
       "outlook": "core",
       "stars": 5,
       "score": 85,
@@ -1069,9 +1069,9 @@ window.APP_DATA = {
       "cost": 356.4675,
       "price": 310.22,
       "change_pct": -2.19,
-      "value_krw": 438773,
+      "value_krw": 438883,
       "pnl_pct": -12.97,
-      "pnl_krw": -119057,
+      "pnl_krw": -118947,
       "outlook": "hold",
       "stars": 4,
       "score": 72,
@@ -1197,9 +1197,9 @@ window.APP_DATA = {
       "cost": 140.18,
       "price": 128.2,
       "change_pct": -2.89,
-      "value_krw": 120636,
+      "value_krw": 120666,
       "pnl_pct": -8.55,
-      "pnl_krw": -25308,
+      "pnl_krw": -25278,
       "outlook": "momentum",
       "stars": 2,
       "score": 48,
@@ -1268,9 +1268,9 @@ window.APP_DATA = {
       "cost": 349.779999,
       "price": 349.46,
       "change_pct": 1.04,
-      "value_krw": 65894,
+      "value_krw": 65911,
       "pnl_pct": -0.09,
-      "pnl_krw": -7078,
+      "pnl_krw": -7061,
       "outlook": "core",
       "stars": 3,
       "score": 60,
@@ -2078,7 +2078,7 @@ window.APP_DATA = {
       1325.58,
       1316.39,
       1315.91,
-      1320.66
+      1320.18
     ]
   },
   "kospi_history": {
@@ -36523,14 +36523,16 @@ window.APP_DATA = {
       {
         "id": "w1208-pricecache",
         "added": "2026-12-08",
-        "done": false,
-        "text": "[dev] 클라우드 C2·C3에서 history_backfill을 exit_rules·chart_read보다 먼저 돌리게 배선(v152 원가대비가 12/4 캐시) — docs/routines.md의 미커밋 수정 정리 뒤"
+        "done": true,
+        "text": "[dev] 클라우드 C2·C3에서 history_backfill을 exit_rules·chart_read보다 먼저 돌리게 배선(v152 원가대비가 12/4 캐시) — docs/routines.md의 미커밋 수정 정리 뒤",
+        "done_note": "12/8 밤 반영: routines.md R2·C3 3b에 history_backfill 선행 추가(e36b1b34)"
       },
       {
         "id": "w1208-uncommitted",
         "added": "2026-12-08",
-        "done": false,
-        "text": "[PM] 이 PC에만 있고 main엔 없는 스크립트·문서 수정 40여 파일(11/22 감사 표기 포함) — 반영할지 버릴지 정리. 클라우드는 옛 코드로 돈다. selfcheck 가드 2건 실패(check_prose_order_link 무력 · check_claude_map 오판) 같이 확인"
+        "done": true,
+        "text": "[PM] 이 PC에만 있고 main엔 없는 스크립트·문서 수정 40여 파일(11/22 감사 표기 포함) — 반영할지 버릴지 정리. 클라우드는 옛 코드로 돈다. selfcheck 가드 2건 실패(check_prose_order_link 무력 · check_claude_map 오판) 같이 확인",
+        "done_note": "12/8 밤 반영: 게이트(--slow 포함) PASS 후 main 4커밋(af2a53a7·e36b1b34·26d5d34e·d93b93fc). 전 줄 검토는 아님 · 런처 -SelfTest 미실행"
       }
     ],
     "month": [
@@ -36689,7 +36691,7 @@ window.APP_DATA = {
       "total": 6
     },
     "week": {
-      "done": 35,
+      "done": 37,
       "total": 59
     },
     "month": {
@@ -42615,16 +42617,16 @@ window.APP_DATA = {
     "reconcile": []
   },
   "fx_exposure": {
-    "fx_rate": 1320.41,
+    "fx_rate": 1320.74,
     "fx_cost_basis": 1460.9,
-    "total_krw": 5371548,
+    "total_krw": 5372890,
     "buckets": [
       {
         "currency": "USD",
-        "value_krw": 5371531,
+        "value_krw": 5372873,
         "weight": 100.0,
-        "stock_krw": 5051186,
-        "cash_krw": 320345
+        "stock_krw": 5052448,
+        "cash_krw": 320425
       },
       {
         "currency": "KRW",
@@ -42634,78 +42636,78 @@ window.APP_DATA = {
         "cash_krw": 17
       }
     ],
-    "sensitivity_1pct_krw": 53715,
+    "sensitivity_1pct_krw": 53729,
     "attribution": {
       "price_krw": -1010575,
-      "fx_krw": -634624,
-      "cross_krw": 97184,
-      "total_krw": -1548014,
+      "fx_krw": -633133,
+      "cross_krw": 96955,
+      "total_krw": -1546752,
       "note": "미국주만 분해 · F₀=us_avg_fx_cost(체결 실측·시장종가 기준)라 환 기여 절대액에 잔여 오차"
     },
     "by_stock": [
       {
         "label": "GOOGL",
         "ticker": "GOOGL",
-        "total_krw": -418798,
+        "total_krw": -418405,
         "price_krw": -251532,
-        "fx_krw": -191455,
-        "cross_krw": 24189
+        "fx_krw": -191006,
+        "cross_krw": 24132
       },
       {
         "label": "NVDA",
         "ticker": "NVDA",
-        "total_krw": -698028,
+        "total_krw": -697750,
         "price_krw": -579404,
-        "fx_krw": -174344,
-        "cross_krw": 55719
+        "fx_krw": -173934,
+        "cross_krw": 55589
       },
       {
         "label": "VOO",
         "ticker": "VOO",
-        "total_krw": -181244,
+        "total_krw": -180852,
         "price_krw": -14316,
-        "fx_krw": -168305,
-        "cross_krw": 1377
+        "fx_krw": -167909,
+        "cross_krw": 1373
       },
       {
         "label": "AVGO",
         "ticker": "AVGO",
-        "total_krw": -119057,
+        "total_krw": -118947,
         "price_krw": -72372,
-        "fx_krw": -53645,
-        "cross_krw": 6960
+        "fx_krw": -53519,
+        "cross_krw": 6943
       },
       {
         "label": "ORCL",
         "ticker": "ORCL",
-        "total_krw": -94518,
+        "total_krw": -94480,
         "price_krw": -78333,
-        "fx_krw": -23718,
-        "cross_krw": 7533
+        "fx_krw": -23662,
+        "cross_krw": 7515
       },
       {
         "label": "SpaceX",
         "ticker": "SPCX",
-        "total_krw": -25308,
+        "total_krw": -25278,
         "price_krw": -12473,
-        "fx_krw": -14035,
-        "cross_krw": 1199
+        "fx_krw": -14002,
+        "cross_krw": 1197
       },
       {
         "label": "AAPL",
         "ticker": "AAPL",
-        "total_krw": -7078,
+        "total_krw": -7061,
         "price_krw": -67,
-        "fx_krw": -7017,
+        "fx_krw": -7001,
         "cross_krw": 6
       },
       {
         "label": "MU",
         "ticker": "MU",
-        "total_krw": -3984,
+        "total_krw": -3979,
         "price_krw": -2078,
-        "fx_krw": -2105,
-        "cross_krw": 200
+        "fx_krw": -2100,
+        "cross_krw": 199
       }
     ],
     "percentile": {
@@ -42724,15 +42726,15 @@ window.APP_DATA = {
           "n": 756
         },
         "5y": {
-          "percentile": 28.7,
+          "percentile": 28.6,
           "low": 1192.4,
           "high": 1554.48,
           "n": 1260
         }
       },
       "status": "live",
-      "current": 1320.66,
-      "chg_3m_pct": -1.85
+      "current": 1320.35,
+      "chg_3m_pct": -1.88
     },
     "status": "live"
   },
@@ -43052,7 +43054,7 @@ window.APP_DATA = {
         "level": "warning",
         "category": "currency",
         "title": "통화 쏠림 — 달러 편중",
-        "detail": "달러 자산 100.0% · 원/달러 5년 28.7%ile 저평가. 환율 1% 변동 = 총자산 +53,715원. 룰6 통화 판정 = 저평가 — 조정 경로 검토."
+        "detail": "달러 자산 100.0% · 원/달러 5년 28.6%ile 저평가. 환율 1% 변동 = 총자산 +53,729원. 룰6 통화 판정 = 저평가 — 조정 경로 검토."
       },
       {
         "level": "warning",
@@ -43082,7 +43084,7 @@ window.APP_DATA = {
         "level": "info",
         "category": "currency",
         "title": "환손익이 종목손익을 잠식 중",
-        "detail": "미국주 종목 기여 -1,010,575원인데 환 기여 -634,624원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +97,184원)."
+        "detail": "미국주 종목 기여 -1,010,575원인데 환 기여 -633,133원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +96,955원)."
       },
       {
         "level": "info",
@@ -43096,7 +43098,7 @@ window.APP_DATA = {
     "status": "live"
   },
   "performance": {
-    "generated_at": "2026-12-08 19:20",
+    "generated_at": "2026-12-08 20:00",
     "from": "2026-06-15",
     "to": "2026-12-08",
     "days": 126,

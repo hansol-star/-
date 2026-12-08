@@ -15,10 +15,14 @@ selfcheck.py — 데스크 품질 게이트 (dev 작업 커밋·머지 전 스�
   5) lookahead   — lookahead_guard.py 실행(미래참조 회귀 가드·FAIL 단계)
   6) guard-self  — guard_selftest.py 실행(가드가 실제로 위반을 잡는지·FAIL 단계)
                    ★9/1: `--selftest`(메타 가드 자신의 검증)를 먼저 돌린다
+  7) hooks-self  — .claude/hooks/hooks_selftest.py(git-write-guard 차단·통과 세트 · session-start 경계 ·
+                   validate-on-stop · FAIL 단계 · ~3분) ★[2026-11-25 감사 C7]
+  8) git-sync    — git_sync.py --selftest(임시 저장소 · ~6분) — **--slow일 때만**(기본은 SKIP으로 표시) ★[감사 C9]
 
 사용:
   python3 .claude/skills/portfolio-desk/scripts/selfcheck.py
   python3 .claude/skills/portfolio-desk/scripts/selfcheck.py --no-validate   # 1~3만
+  python3 .claude/skills/portfolio-desk/scripts/selfcheck.py --slow          # + git_sync --selftest(git_sync·훅 수정 시)
   python3 .claude/skills/portfolio-desk/scripts/selfcheck.py --json
 
 종료코드: 0=전부 통과, 1=하나라도 실패. (커밋/머지 전 이게 0인지 확인.)
@@ -184,6 +188,64 @@ def run_guard_selftest(timeout: float = 240.0) -> tuple[str, str]:
     return "FAIL", (r.stdout or r.stderr or "").strip()[-1200:]
 
 
+def _utf8_env() -> dict:
+    """자식 파이썬의 출력 인코딩을 UTF-8로 고정 — 윈도우 파이프 기본(cp949)과 디코딩이 어긋나지 않게."""
+    e = dict(os.environ)
+    e["PYTHONIOENCODING"] = "utf-8"
+    return e
+
+
+def run_hooks_selftest(timeout: float = 480.0) -> tuple[str, str]:
+    """훅 자가검증 — .claude/hooks/hooks_selftest.py.
+
+    ★[2026-11-25 감사 C7] git-write-guard.sh는 9/1부터 '되돌릴 수 없는 git'을 막는다고 적혀 있었지만 자기 테스트가
+    없었다 — 11/22 주입 결과 `push origin +HEAD:main`·`git -C <경로> reset --hard`·`stash`·`add -A`가 전부 통과했다.
+    훅은 무인 루틴에도 걸리므로 회귀하면 공유 워킹트리·origin이 같이 깨진다 → **FAIL 단계**.
+    bash가 없는 환경(클라우드 CI 등)이면 SKIP으로 **표시**한다(안 돈 검사를 통과처럼 보이게 하지 않는다)."""
+    hp = os.path.join(REPO, ".claude", "hooks", "hooks_selftest.py")
+    if not os.path.exists(hp):
+        return "SKIP", "hooks_selftest.py 없음"
+    import shutil as _sh
+    if not (_sh.which(os.environ.get("HOOK_BASH", "bash"))):
+        return "SKIP", "bash 없음 — 훅 자가검증 미실행"
+    try:
+        r = subprocess.run([sys.executable, hp], capture_output=True, text=True,
+                           timeout=timeout, cwd=REPO, encoding="utf-8", errors="replace",
+                           env=_utf8_env())
+    except subprocess.TimeoutExpired:
+        return "FAIL", f"hooks_selftest timeout >{timeout:.0f}s"
+    out = (r.stdout or r.stderr or "").strip()
+    if r.returncode == 0:
+        m = re.search(r"hooks selftest: .*", out)
+        return "PASS", (m.group(0) if m else "")
+    return "FAIL", out[-1500:]
+
+
+def run_git_sync_selftest(enabled: bool, timeout: float = 900.0) -> tuple[str, str]:
+    """git_sync.py --selftest — **opt-in(--slow)**.
+
+    ★[2026-11-25 감사 C9] K1·C1을 만든 바로 그 도구의 회귀가 게이트에 없었다. 다만 임시 저장소에서 git을 수백 번
+    띄워 ~6분이 걸린다 — 매 커밋 게이트에 넣으면 게이트를 건너뛰는 습관이 생긴다(그게 더 위험하다).
+    ⇒ 기본은 SKIP으로 **보이게** 남기고, git_sync·훅·루틴 런처를 고친 커밋은 `--slow`로 돌린다(docs/dev_workflow.md).
+    켜면 FAIL 단계다."""
+    gp = os.path.join(HERE, "git_sync.py")
+    if not os.path.exists(gp):
+        return "SKIP", "git_sync.py 없음"
+    if not enabled:
+        return "SKIP", "기본 생략(~6분) — git_sync·훅·런처를 고쳤으면 `selfcheck.py --slow`"
+    try:
+        r = subprocess.run([sys.executable, gp, "--selftest"], capture_output=True, text=True,
+                           timeout=timeout, cwd=REPO, encoding="utf-8", errors="replace",
+                           env=_utf8_env())
+    except subprocess.TimeoutExpired:
+        return "FAIL", f"git_sync --selftest timeout >{timeout:.0f}s"
+    out = (r.stdout or r.stderr or "").strip()
+    if r.returncode == 0:
+        m = re.search(r"git_sync selftest: .*", out)
+        return "PASS", (m.group(0) if m else "")
+    return "FAIL", out[-1500:]
+
+
 def run_wiring(timeout: float = 90.0) -> tuple[str, str]:
     """배선 감사 — '만들었는데 아무 데스크도 안 부르는' 스크립트 검출.
     ★[8/22 신설] broker_reports가 7/30부터 멀쩡히 돌면서(60일 89건) 어떤 데스크도
@@ -212,6 +274,10 @@ def main() -> int:
     ap.add_argument("--no-import", action="store_true", help="import 단계 생략(문법만)")
     ap.add_argument("--no-cli", action="store_true", help="--help(argparse) 스모크 생략")
     ap.add_argument("--json", action="store_true", help="JSON 출력")
+    ap.add_argument("--slow", action="store_true",
+                    help="git_sync.py --selftest(~6분)까지 돌린다 — git_sync·훅·루틴 런처를 고친 커밋용(감사 C9)")
+    ap.add_argument("--no-hooks", action="store_true",
+                    help="hooks_selftest 단계 생략(~3분 · 생략하면 SKIP으로 표시된다)")
     ap.add_argument("-q", "--quiet", action="store_true",
                     help="통과한 항목은 숨기고 문제·결론만 (세션 토큰 절감 — 규약: docs/dev_workflow.md §1c)")
     args = ap.parse_args()
@@ -241,12 +307,17 @@ def main() -> int:
     fails = [r for r in results if failed(r)]
     la_status, la_out = run_lookahead()
     gs_status, gs_out = run_guard_selftest()
+    # ★[2026-11-25 감사 C7·C9] 훅 자가검증(FAIL 단계) · git_sync 자가검증(--slow 옵트인 · 켜면 FAIL 단계)
+    hk_status, hk_out = ("SKIP", "--no-hooks로 생략") if args.no_hooks else run_hooks_selftest()
+    sy_status, sy_out = run_git_sync_selftest(args.slow)
     gate_ok = (not fails and val_status in ("PASS", "SKIP")
-               and la_status in ("PASS", "SKIP") and gs_status in ("PASS", "SKIP"))
+               and la_status in ("PASS", "SKIP") and gs_status in ("PASS", "SKIP")
+               and hk_status in ("PASS", "SKIP") and sy_status in ("PASS", "SKIP"))
 
     if args.json:
         print(json.dumps({"scripts": results, "validate": val_status,
-                          "validate_out": val_out, "lookahead": la_status, "guard_selftest": gs_status, "ok": gate_ok},
+                          "validate_out": val_out, "lookahead": la_status, "guard_selftest": gs_status,
+                          "hooks_selftest": hk_status, "git_sync_selftest": sy_status, "ok": gate_ok},
                          ensure_ascii=False, indent=2))
         return 0 if gate_ok else 1
 
@@ -300,6 +371,20 @@ def main() -> int:
     elif gs_out:
         print(f"   {gs_out}")
 
+    # 훅·git_sync 자가검증 — SKIP도 quiet에서 반드시 보인다(안 돈 검사를 통과처럼 보이게 하지 않는다 · §1c)
+    for title, st, out, hint in (
+            ("훅 자가검증(hooks_selftest)", hk_status, hk_out,
+             "git-write-guard 차단·통과 세트나 session-start 경계가 깨졌다 — `python .claude/hooks/hooks_selftest.py`"),
+            ("git_sync 자가검증(--slow)", sy_status, sy_out,
+             "체크아웃 동기화·발행 시나리오가 깨졌다 — `python .claude/skills/portfolio-desk/scripts/git_sync.py --selftest`")):
+        icon = {"PASS": "✅", "FAIL": "❌", "SKIP": "·"}[st]
+        print(f"\n=== {title}: {icon} {st} ===")
+        if st == "FAIL":
+            print(out)
+            print(f"   ({hint})")
+        elif out:
+            print(f"   {out}")
+
     w_status, w_out = run_wiring()
     if w_status == "WARN":
         print("\n=== 배선 감사: ⚠️ WARN — 아무 데스크도 안 부르는 스크립트가 있다 ===")
@@ -310,7 +395,11 @@ def main() -> int:
 
     print("\n" + ("✅ GATE PASS — 커밋·머지 OK" if gate_ok
                   else f"❌ GATE FAIL — {len(fails)}개 스크립트 오류"
-                       + ("" if val_status != "FAIL" else " + validate FAIL")))
+                       + ("" if val_status != "FAIL" else " + validate FAIL")
+                       + ("" if la_status != "FAIL" else " + 룩어헤드 FAIL")
+                       + ("" if gs_status != "FAIL" else " + 가드 자가검증 FAIL")
+                       + ("" if hk_status != "FAIL" else " + 훅 자가검증 FAIL")
+                       + ("" if sy_status != "FAIL" else " + git_sync 자가검증 FAIL")))
     return 0 if gate_ok else 1
 
 

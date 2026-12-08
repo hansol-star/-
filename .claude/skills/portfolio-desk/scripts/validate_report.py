@@ -17,6 +17,12 @@ import argparse, ast, datetime as dt, json, os, re, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 
+
+def _kst_now() -> "dt.datetime":
+    """KST 현재 시각(naive). ★[2026-11-25] 舊 `datetime.utcnow()`는 3.12에서 DeprecationWarning을 매 실행 5줄씩 찍었다
+    (경고가 validate 출력 맨 위를 덮는다) — 시간대 인지형으로 같은 값을 만든다."""
+    return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) + dt.timedelta(hours=9)
+
 # 보유 12종목 정본 (티커 → 보고서 본문에서 찾을 별칭들). 변동 시 여기 + master.md 동시 갱신. [7/7 TSLA 전량 매도 → 제외]
 # [9/23] AAPL(d210)·META(d211) 잔량 전량 매도 체결(토스 API 01:40·01:43) → 보유 14 → 12종목. watch_retired로 사후 추적.
 HOLDINGS = {
@@ -371,6 +377,20 @@ def _verify_market_files() -> set:
     return set()
 
 
+def _traded_tickers() -> list:
+    """★[2026-11-22 감사 A1] 거래 이력 유니버스 — market_data.traded_tickers(ROOT의 체결 원장).
+    측정 시작 보유 ∪ 그 뒤 체결(원장 접미사 그대로 · 만료 없음). 모듈·원장이 없으면 빈 목록(조용히 건너뜀)."""
+    p = os.path.join(ROOT, "data", "app", "trades.jsonl")
+    if not os.path.exists(p):
+        return []
+    try:
+        import market_data as _md
+        fn = getattr(_md, "traded_tickers", None)
+        return [str(t) for t in (fn(ledger=p) if fn else [])]
+    except Exception:                            # noqa: BLE001 — 상대편 미배포·원장 손상이면 건너뜀
+        return []
+
+
 def check_history_cache():
     """data/history 일봉 캐시의 정지 여부 검사 [8/12 신설].
 
@@ -398,6 +418,13 @@ def check_history_cache():
     for it in pf.get("watch_retired") or []:
         if (it or {}).get("ticker") and str(it.get("track_until") or "") >= today.isoformat():
             tracked.add(it["ticker"])
+    # ★[2026-11-22 감사 A1] 거래 이력 유니버스(측정 시작 보유 ∪ 그 뒤 체결 · 만료 없음)도 추적 대상이다.
+    #   舊 = 11/20 매도한 NAVER·현대차·두산로보·TSLA 캐시를 '추적목록 밖 잔존 파일 — 정리 대상'으로 분류해
+    #   **삭제를 권하고 정지 검사에서 뺐다.** 그 캐시는 룰7 '가만히' 다리·매도 기여·별점 채점이 읽는다(동결가 전진채움).
+    #   ⇒ 고아에서 빼고 **정지 검사에 넣는다**(빼기만 하면 정지돼도 아무도 모른다 — 검증자 지적).
+    held_now = set(tracked)
+    traded = set(_traded_tickers()) - held_now
+    tracked |= traded
     stale, orphan = [], []
     for fp in files:
         sym = os.path.basename(fp)[:-4]
@@ -422,7 +449,19 @@ def check_history_cache():
         info = ", ".join(sorted(orphan)[:6])
         warn(f"history 캐시에 추적목록 밖 잔존 파일 {len(orphan)}개 — {info}"
              f"{' 외' if len(orphan) > 6 else ''} (워치 편입이면 portfolio.json에 등록, "
-             f"아니면 정리 대상 — 8/12 ANET '워치 전환' 미배선이 이렇게 발각됐다)")
+             f"아니면 정리 대상 — 8/12 ANET '워치 전환' 미배선이 이렇게 발각됐다 · "
+             f"매도 종목(체결 원장 거래 이력)은 여기 안 나온다 = 정리 금지)")
+    if not stale:
+        return
+    # ★[2026-11-22 감사 A1] 매도 종목(거래 이력만 남은 티커)은 룰 판정 경로(vol_gauge·하드플로어·가격밴드)가
+    #   안 읽는다 — 읽는 건 측정 경로(performance '가만히' 다리·매도 기여·별점 채점)다. 그래서 WARN으로 따로 낸다
+    #   (FAIL이면 고칠 수 없는 날 보고서 커밋이 막힌다 · 고치는 길 = history_backfill이 거래 이력 유니버스를 수집).
+    tstale = [x for x in stale if x[0] in traded]
+    stale = [x for x in stale if x[0] not in traded]
+    if tstale:
+        warn("history 캐시 정지 — 매도 종목(거래 이력 · 측정 경로) "
+             + ", ".join(f"{n}({a}d · 끝 {d})" for n, d, a in sorted(tstale, key=lambda x: -x[2]))
+             + f" — 룰7 '가만히' 다리·매도 기여·채점이 동결가로 계산된다. `{HISTORY_CMD}`(거래 이력 유니버스 포함) 확인")
     if not stale:
         return
     # [10/29] 룰 검증 표본(VERIFY_MARKETS)은 판정 경로에 안 들어간다 — vol_gauge·하드플로어·
@@ -608,7 +647,7 @@ def check_kr_price_band(now: dt.datetime | None = None):
         #   ⇒ 시행일로 갈라 자동 전환한다. 날짜가 지나면 이 분기는 죽은 코드가 되지만
         #     **언제 무엇이 바뀌었는지의 기록**으로 남긴다(폐기룰 잔존과 다르다 — 이건 이력이다).
         AFTER_MKT_REFORM = dt.date(2026, 9, 14)
-        _today_kst = (dt.datetime.utcnow() + dt.timedelta(hours=9)).date()
+        _today_kst = _kst_now().date()
         if _today_kst >= AFTER_MKT_REFORM:
             # 애프터마켓이 정규장과 같은 밴드를 쓰므로 별도 경고가 불필요하다.
             # 남는 제약은 '지정가만 가능'과 제외종목인데, 우리 국내 오더는 전부 지정가이고
@@ -956,6 +995,7 @@ def check_claude_map():
     """
     cp = os.path.join(ROOT, "CLAUDE.md")
     if not os.path.exists(cp):
+        _check_agent_holdings()              # ★[감사 C3] 데스크 보유 줄은 CLAUDE.md 유무와 무관하게 본다
         return
     txt = open(cp, encoding="utf-8").read()
     # 굵게 표시된 지도 줄(**보유 N종목**)만 본다 — 가드 표·이력 서술의 '보유 15종목 판독 불변'
@@ -980,6 +1020,166 @@ def check_claude_map():
                 fail(f"CLAUDE.md 보유 줄에 이미 정리된 '{gone}'이 현재 보유로 남아 있다 "
                      f"(HOLDINGS에 없다 — 숫자만 고치고 이름을 안 고친 절반 수정)")
                 break
+    _check_agent_holdings()
+
+
+# ★[2026-11-22 감사 C3] 데스크 에이전트의 보유 줄 — 계약(11/22): `- **Holdings**:` 줄엔 **현재 보유만**
+#   (국내 = 한글명(티커) · 미국 = 티커), 정리한 이름은 따로 `- **정리(추적만)**:` 줄에.
+_AGENT_HOLD_LINE = re.compile(r"^\s*-\s*\*\*Holdings\*\*\s*[:：]\s*(.*)$")
+_SECTOR_DESKS = ("semi-ai-desk.md", "power-physical-desk.md", "bigtech-platform-desk.md")
+_TICKER_TOKEN = re.compile(r"^(?:\d{6}(?:\.K[SQ])?|[A-Z][A-Z0-9]{0,5}(?:[.\-][A-Z])?)$")
+
+
+def _agent_holding_tokens(rest: str) -> list:
+    """`- **Holdings**:` 뒤 본문 → 정규화된 토큰 목록. ※·' — ' 뒤 주석은 버린다(이력 서술 위양성 방지 —
+    check_claude_map의 '—' 앞 자르기와 같은 규칙). 토큰 = 괄호 안 티커가 있으면 그것, 없으면 맨 이름/티커."""
+    head = re.split(r"※|\s[—–]\s|\(정본|\s\*\(", rest)[0]
+    out = []
+    for tok in re.split(r"[,，、/]|\s·\s|·", head):
+        tok = tok.strip().strip("*`").strip()
+        if not tok or re.fullmatch(r"(?:없음|none|n/?a|-)", tok, re.I):
+            continue
+        m = re.search(r"\(([0-9A-Za-z.\-]+)\)", tok)
+        if m and _TICKER_TOKEN.match(m.group(1).upper()):
+            out.append(m.group(1).upper())
+            continue
+        out.append(re.sub(r"\(.*?\)", "", tok).strip())
+    return [t for t in out if t]
+
+
+def _check_agent_holdings():
+    """★[2026-11-22 감사 C3] .claude/agents/*.md의 `- **Holdings**:` 줄을 HOLDINGS 정본과 대조한다.
+
+    舊 check_claude_map은 CLAUDE.md 굵은 줄 하나만 봤다 — 11/22 실측 bigtech-platform-desk.md
+    'META, MSFT, AAPL, GOOGL, ORCL, NAVER' · power-physical 두산로보·현대차 · 보유 중인 SPCX는 담당 데스크가
+    없었다. 데스크는 그 줄을 지시로 읽고 판 종목을 보유로 분석한다(11/21 R3 사고의 서브에이전트 층 재현).
+      ① 줄에 HOLDINGS에 없는 이름·티커 = FAIL(낡은 데스크 지시)
+      ② ETF 외 보유 종목이 섹터 데스크 3개 어느 줄에도 없음 = WARN(담당 없음 · 배정은 PM)
+    `- **정리(추적만)**:` 줄은 보지 않는다(계약)."""
+    adir = os.path.join(ROOT, ".claude", "agents")
+    if not os.path.isdir(adir):
+        return
+    names = {}
+    for t, al in HOLDINGS.items():
+        for k in [t, t.split(".")[0]] + list(al):
+            names[k.upper()] = t
+    covered, seen_sector = set(), False
+    for fn in sorted(os.listdir(adir)):
+        if not fn.endswith(".md"):
+            continue
+        try:
+            lines = open(os.path.join(adir, fn), encoding="utf-8").read().splitlines()
+        except OSError:
+            continue
+        for i, ln in enumerate(lines, 1):
+            m = _AGENT_HOLD_LINE.match(ln)
+            if not m:
+                continue
+            if fn in _SECTOR_DESKS:
+                seen_sector = True
+            gone = []
+            for tok in _agent_holding_tokens(m.group(1)):
+                key = tok.upper()
+                tk = names.get(key) or names.get(key.split(".")[0])
+                if tk is None:
+                    gone.append(tok)
+                elif fn in _SECTOR_DESKS:
+                    covered.add(tk)
+            if gone:
+                fail(f".claude/agents/{fn}:{i} Holdings 줄에 보유 아닌 이름 {', '.join(gone[:6])} — "
+                     f"HOLDINGS 정본에 없다(낡은 데스크 지시 · 판 종목은 '- **정리(추적만)**:' 줄로 옮길 것)")
+    if not seen_sector:
+        return
+    lost = [t for t in HOLDINGS if t not in ETF_NO_SCORE and t not in covered]
+    if lost:
+        warn(f"보유 종목 담당 섹터 데스크 없음 — {', '.join(lost)} "
+             f"(semi-ai·power-physical·bigtech-platform 어느 Holdings 줄에도 없다 · 배정은 PM — portfolio.json desk 필드)")
+
+
+# ★[2026-11-22 감사 C4·C8·AX-F-07 · K1] 체크아웃 동기화 — 이 워킹트리가 origin/main보다 뒤처졌거나
+#   정본이 로컬에만 있는지(오프라인 · fetch 없음 · 마지막 fetch/publish 기준).
+#   K1 실사고: 11/20 17:01 뒤 로컬 HEAD가 이틀 멈춘 동안 refs/remotes/origin/main은 git_sync 덕에 신선했다(v141 수신).
+#   그런데 세션 훅·validate는 로컬 glob만 봐서 v140을 최신으로 안내했다 — `rev-list HEAD..origin/main` 하나로 보였다.
+CANON_PATHS = ("data/app/trades.jsonl", ".claude/skills/portfolio-desk/portfolio.json", "data/app/decisions.jsonl",
+               "data/app/tasks.json", "data/app/stocks.json", "CLAUDE.md", "docs/master.md")
+CANON_DIRTY_WARN_H = 3.0
+
+
+def _canon_dirty_hours(now_ts=None) -> dict:
+    """정본 중 워킹트리에서 수정 중인 파일 → 마지막 수정 후 경과 시간(h). git 불가면 빈 dict."""
+    import time as _time
+    try:
+        r = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--"] + list(CANON_PATHS),
+                           capture_output=True, text=True, timeout=30, encoding="utf-8", errors="replace")
+    except Exception:                            # noqa: BLE001
+        return {}
+    if r.returncode != 0:
+        return {}
+    now_ts = now_ts or _time.time()
+    out = {}
+    for ln in r.stdout.splitlines():
+        if len(ln) < 4:
+            continue
+        rel = ln[3:].split(" -> ")[-1].strip().strip('"')
+        try:
+            out[rel] = (now_ts - os.path.getmtime(os.path.join(ROOT, rel))) / 3600.0
+        except OSError:
+            continue
+    return out
+
+
+def check_checkout_sync(state=None, dirty=None):
+    """★[2026-11-22 감사 C4·C8·AX-F-07 · K1] 체크아웃이 origin/main과 맞는가 — 오프라인 판정.
+
+      ① origin 최신 보고서 > 로컬 최신 = FAIL — 지금 쓰는 보고서는 번호가 겹치거나 옛 판 위에서 되돌린다
+      ② 사람이 쓴 커밋(봇 제외)에 뒤처짐 = WARN → `git_sync.py --ff-only`
+      ③ git_sync가 옛 판 위 수정으로 보존한 파일(kept) = WARN — 그대로 커밋하면 업스트림 변경을 되돌린다
+      ④ 정본 경로를 건드린 로컬 커밋이 origin에 없음(ahead_canon) = WARN — 다음 세션·클라우드가 못 본다
+      ⑤ 정본 파일이 3시간 넘게 미커밋 = WARN(**FAIL 아님** — 공유 워킹트리에서 다른 세션이 작업 중일 수 있다)
+    state = git_sync.status() 형식(주입 테스트용) · dirty = {경로: 경과h}(주입 테스트용).
+    ⚠️ origin ref는 마지막 fetch/publish 시각까지만 신선하다 — 메시지에 ref 나이를 적는다.
+    git·모듈이 없는 환경(클라우드 CI·임시 픽스처)이면 조용히 건너뛴다."""
+    import time as _time
+    if state is None:
+        if not os.path.exists(os.path.join(ROOT, ".git")):
+            return
+        try:
+            import git_sync as _gs
+            state = _gs.status(ROOT)
+        except Exception:                        # noqa: BLE001 — 모듈 미배포·git 오류 = 건너뜀
+            return
+    st = state or {}
+    age = ""
+    lf = st.get("last_fetch_ok")
+    if isinstance(lf, (int, float)) and lf > 0:
+        age = f" · origin ref = 마지막 fetch {(_time.time() - lf) / 3600:.1f}h 전 기준"
+    br = st.get("branch") or "detached"
+    ol, ll = st.get("origin_latest"), st.get("local_latest")
+    if isinstance(ol, int) and isinstance(ll, int) and ol > ll:
+        fail(f"origin/main에 보고서 v{ol}가 있는데 이 체크아웃의 최신은 v{ll} — 지금 쓰면 번호가 겹치거나 옛 판 위에서 "
+             f"되돌린다(K1). 먼저 `python3 .claude/skills/portfolio-desk/scripts/git_sync.py --ff-only` "
+             f"(브랜치 {br}{age})")
+    nb = st.get("behind_nonbot")
+    if isinstance(nb, int) and nb > 0:
+        warn(f"체크아웃이 origin/main보다 {st.get('behind')}커밋 뒤(사람 커밋 {nb}) — 브랜치 {br}. "
+             f"`git_sync.py --ff-only`로 따라갈 것{age}")
+    kept = st.get("kept") or {}
+    if kept:
+        ks = sorted(kept)
+        warn(f"옛 판 위 수정으로 보존된 파일 {len(ks)}개 — {', '.join(ks[:5])}{' 외' if len(ks) > 5 else ''} "
+             f"(git_sync kept · 그대로 커밋하면 업스트림 변경을 되돌린다 → 최신 판 위에 다시 적용)")
+    if st.get("kept_corrupt"):
+        warn("git_sync kept 기록이 깨졌다 — 옛 판 위 수정 여부를 판정할 수 없다(.git/ 안 git_sync 상태 파일 확인)")
+    ac = st.get("ahead_canon") or []
+    if ac:
+        warn(f"정본 경로를 건드린 로컬 커밋이 origin/main에 없다 — {', '.join(ac[:5])}{' 외' if len(ac) > 5 else ''} "
+             f"(정본 미푸시 · 다음 세션·클라우드가 못 본다 · 브랜치 {br}{age})")
+    if dirty is None:
+        dirty = _canon_dirty_hours()
+    old = sorted(((p, h) for p, h in (dirty or {}).items() if h > CANON_DIRTY_WARN_H), key=lambda x: -x[1])
+    if old:
+        warn("정본 미커밋 " + ", ".join(f"{p}({h:.0f}h)" for p, h in old[:5])
+             + f" — {CANON_DIRTY_WARN_H:.0f}시간 넘게 워킹트리에만 있다(다른 세션 작업 중이 아니면 커밋·푸시)")
 
 
 # ── E. 보고서 파일(선택): 디스클레이머 1회·STATE SNAPSHOT·보유 전종목 등장 ──────
@@ -1537,6 +1737,51 @@ REPEALED_RULES = [
      "CXMT는 삼성보다 **비싸게** 판다 — 우위는 가격이 아니라 물량"),
 ]
 
+# ★[2026-11-22 감사 AX-F-01·B8·B7] **절(clause) 단위** 폐기 표식 판정 규칙 — 같은 줄의 다른 구절에 붙은 '舊'가
+#   현행형 서술을 면제하지 않게 한다(desk_playbook:526 '… → 사다리 전면 정지.** 舊 7,500 안전핀의 역할을 여기가 승계'는
+#   舊가 7,500에 붙은 말인데 줄 단위 판정이 '사다리 전면 정지'까지 면제했다). 절 = 문장부호(. 。 ;)·' · '·'→' 경계.
+#   _HISTORICAL(날짜 표 행 등)·<details> 이력 블록 면제는 줄 단위 그대로.
+_CLAUSE_SPLIT = re.compile(r"[.。;](?=\s|\*|$)|\s·\s|→|⇒")
+# 줄 머리의 이력 표지 — '- **(舊 — …)**'·'(舊 ~9/13: …)'·'~~취소선~~' = 그 줄 전체가 이력 항목(master.md 이력 정리 형식)
+_LINE_HEAD_HIST = re.compile(r"^\s*(?:[-*>|·]\s*)*(?:\*\*)?\s*(?:~~|\(\s*舊|\[\s*舊|舊)")
+# ★[2026-11-25] 절 단위 면제 표식은 _REPEAL_MARK보다 좁다 — 거기 든 '아니다·였다·금지·대체'는 흔한 서술어라
+#   절 하나에도 우연히 든다(routines.md '…편의가 아니다 — 정훈 폰창(평일 17:30~20:50)은 … 유일한 실시간 거래창인데'가
+#   '아니다' 하나로 면제됐다). 여기선 **폐기 사실을 말하는 단어**만 면제한다.
+_LOCAL_REPEAL_MARK = re.compile(r"폐기|폐지|舊|❌|정정|승계|삭제|이력|종료")
+REPEALED_RULES_LOCAL = [
+    ("폰창 17:30~20:50 (9/3 정훈 갱신 — 평일 상시·주말 제외)",
+     re.compile(r"17:30\s*[~～\-–]\s*20:50|(?:폰|phone)[^\n]{0,24}17:30\s*[~～\-–]\s*18:00"
+                r"|겹침\s*17:30\s*[~～\-–]\s*18:00", re.I),
+     # 그 주의 임시 창 기록(7/6~7/17 휴가·낮창)은 그때의 사실이다
+     re.compile(r"임시|이번주만|원복|폐지"),
+     "warn",
+     "폰 가용 = 평일 상시·주말 제외(9/3) — 즉시성이 필요한 액션만 실시간 · 국내 애프터마켓 16:00~20:00(9/14)"),
+
+    ("미국 트랙 'GOOGL 18% → VOO' 단계 (11/20 d284 안 C로 삭제)",
+     re.compile(r"GOOGL\s*(?:비중\s*)?18\s*%\s*(?:까지|상한까지)?\s*(?:→|->|⇒)\s*(?:나머지\s*)?VOO"),
+     re.compile(r"삭제"),
+     "warn",
+     "VOO 45% 전엔 회차의 절반 이상 VOO · 나머지 절반 = 존 안 최상위 1종목(없으면 전액 VOO · 룰6 ⓸ · d284)"),
+
+    ("'사다리 전면 정지' (10/1 d223 사다리 폐지 — 하드플로어 = 그 회차 연기)",
+     re.compile(r"사다리\s*전면\s*정지"),
+     None,
+     "warn",
+     "하드플로어(S&P500 폭풍 ≥70%ile) = 국내·미국 트랙 **그 회차 연기**(룰1)"),
+]
+
+
+def _clause_at(ln: str, start: int, end: int) -> str:
+    """ln에서 [start, end) 매치가 든 절을 돌려준다(_CLAUSE_SPLIT 경계)."""
+    a = 0
+    for m in _CLAUSE_SPLIT.finditer(ln):
+        if m.end() <= start:
+            a = m.end()
+        elif m.start() >= end:
+            return ln[a:m.start()]
+    return ln[a:]
+
+
 # 데스크·PM이 실제로 읽는 정본만 스캔한다(보고서 본문은 그날의 기록이므로 제외 —
 # 과거 보고서를 고치면 그날의 판단 기록을 위조하는 셈이다).
 REPEAL_SCAN = [
@@ -1998,6 +2243,11 @@ def check_close_recon(today=None):
         warn(f"마감 대사 {o.get('date')} 메모: {n}")
 
 
+# ★[2026-11-22 감사 C6·D3] 구독 결제 연체 사인 — Claude CLI 고유 문구만(일반어 'subscription|billing'은 모델 응답의
+#   '구독비 33,000원' 서술에 걸린다 · 검증자 지적). 런처(run_routine.ps1)와 같은 두 문구.
+_BILLING_SIG = re.compile(r"can['’]t use your Claude subscription|payment is past due", re.I)
+
+
 def check_routine_health(today=None):
     """무인 루틴이 실제로 돌고 있나 — 경로 B(로컬 스케줄러)의 유일한 감시자.
 
@@ -2048,6 +2298,12 @@ def check_routine_health(today=None):
         # 9/10 R1: 프롬프트 정상 수신 후 도구 0회로 "대기 중입니다"만 답하고 OK로 기록됐다.
         warn(f"무인 루틴이 아무것도 안 남겼다 — {kind} @ {when} (HEAD 불변·워킹트리 깨끗). "
              f"로그의 모델 응답을 볼 것 — 프롬프트를 작업이 아니라 인사로 받았을 가능성 (로그 {st.get('log')})")
+    elif verdict == "BILLING" or (verdict not in ("OK", "REPORT_EXISTS")
+                                  and _BILLING_SIG.search(str(st.get("cause") or ""))):
+        # ★[2026-11-22 감사 C6·D3] 구독 결제 연체 — 11/10~11/18 R1·R2 9건이 '원인 없는 FAILED 0분'으로만 보였고
+        #   원인 확정은 8일 뒤 사람이 했다(클라우드 C2·C3도 같은 날 같이 멈췄다). 런처가 BILLING verdict + cause를 남긴다.
+        warn(f"구독 결제 문제(payment past due) — claude.ai/settings/billing 확인 · {kind} @ {when} "
+             f"(클라우드 C2·C3도 같이 멈췄을 가능성 · 원인: {st.get('cause') or _routine_log_cause(st.get('log'))})")
     elif verdict not in ("OK", "REPORT_EXISTS"):
         # ★[9/30] REPORT_EXISTS = 클라우드 C3가 먼저 보고서를 내서 R2가 작성을 생략하고 할 일 알림만 보낸 **정상 종료**(exit 0).
         #   이걸 '실패'로 올리면 매 평일 거짓 경보가 한 줄씩 쌓인다 — 경보 피로가 진짜 실패를 묻는다.
@@ -2063,7 +2319,7 @@ def check_routine_health(today=None):
              f"'절전'으로 두면 WakeToRun이 동작한다(9/17 이벤트로그 확정)")
     try:
         last = _dt.datetime.strptime(st.get("kst", "")[:10], "%Y-%m-%d").date()
-        base = today or (_dt.datetime.utcnow() + _dt.timedelta(hours=9)).date()
+        base = today or _kst_now().date()
         gap = (base - last).days
         if gap > 3:
             warn(f"무인 루틴이 {gap}일째 안 돌았다 (마지막 {kind} @ {when}) — "
@@ -2071,6 +2327,7 @@ def check_routine_health(today=None):
     except Exception:
         pass
     _check_r1_streak(today)
+    _check_r2_streak(today)
 
 
 def _routine_log_cause(log_path):
@@ -2079,6 +2336,9 @@ def _routine_log_cause(log_path):
         text = open(log_path, encoding="utf-8", errors="replace").read()
     except (OSError, TypeError):
         return "로그를 못 읽음"
+    # ★[2026-11-22 감사 C6·D3] 결제 연체 사인을 맨 먼저 — CLI 고유 문구로만 좁힌다(모델 응답의 '구독비' 서술 오탐 방지)
+    if _BILLING_SIG.search(text):
+        return "구독 결제 연체(payment past due) — claude.ai/settings/billing에서 결제 후 재시도(11/10~18 사인)"
     if "Background tasks still running" in text:
         return "백그라운드 에이전트 강제 종료(600초) — 9/14·9/15 R1 사인"
     if re.search(r"requires approval|승인 대기|허용목록", text):
@@ -2096,7 +2356,7 @@ def _check_r1_streak(today=None, window=5):
       (8/22 '메타 성공 ≠ 생존' — 런처 판정이 OK여도 main에 블록이 없으면 실패다. 9/9·9/10이 OK였다).
     """
     import datetime as _dt
-    now = _dt.datetime.utcnow() + _dt.timedelta(hours=9)
+    now = _kst_now()
     base = today or now.date()
     logdir = os.path.join(ROOT, "data", "logs", "routines")
     try:
@@ -2152,6 +2412,185 @@ def _check_r1_streak(today=None, window=5):
         if len(gap) >= 2:
             warn(f"hunter_log.md 최신 블록이 {last} — 그 뒤 {len(gap)}평일 동안 영상 기록이 없다"
                  f"({', '.join(f'{x.month}/{x.day}' for x in sorted(gap))}). 루틴 판정과 무관하게 산출물이 비었다")
+
+R2_OK_VERDICTS = ("OK", "REPORT_EXISTS", "C3대체")   # C3대체 = 로그 없음(PC 꺼짐)이지만 그날 보고서 있음
+R2_JUDGE_AFTER_MIN = 22 * 60     # R2(17:40 · prep 최대 60분 대기 + 작성)가 끝났다고 볼 시각 — 그 전엔 오늘을 판정하지 않는다
+
+
+def _check_r2_streak(today=None, window=5):
+    """★[2026-11-22 감사 C6] R2도 **하루 단위로** 본다 — _check_r1_streak의 R2판.
+
+    11/10·11·12·13·17·18 R2 6회가 전부 'verdict=FAILED 소요=0분'(구독 결제 연체)이었는데 연속 검사는 R1에만 있었다.
+    last_status.json 한 장은 R1·R2가 번갈아 덮어써 연속 실패가 안 보인다. 평일·KRX 휴장일 제외(R2는 거래일 루틴).
+    판정: 종료줄 verdict(OK·REPORT_EXISTS = 정상) · '오늘 보고서 이미 있음'(舊 로그 = 정상 생략) · 지각 건너뜀 ·
+    결제 사인 · 종료줄 없음 · 로그 없음(미실행)."""
+    import datetime as _dt
+    now = _kst_now()
+    base = today or now.date()
+    logdir = os.path.join(ROOT, "data", "logs", "routines")
+    try:
+        have = sorted(fn[3:13] for fn in os.listdir(logdir) if re.match(r"r2_\d{4}-\d{2}-\d{2}\.log$", fn))
+    except OSError:
+        have = []
+    if not have:
+        return
+    first = _dt.date.fromisoformat(have[0])
+    hol = _kr_holidays()
+    days, d = [], base
+    if not (today is None and now.hour * 60 + now.minute >= R2_JUDGE_AFTER_MIN):
+        d -= _dt.timedelta(days=1)
+    while len(days) < window and d >= first:
+        if d.weekday() < 5 and d.isoformat() not in hol:
+            days.append(d)
+        d -= _dt.timedelta(days=1)
+    # ★[2026-11-25] PC가 꺼져 R2가 안 돈 날(로그 없음)이라도 그날 마감 보고서가 있으면(클라우드 C3 등) 산출물은
+    #   났다 — '미실행'을 실패로 세면 PC를 매일 끄는 운영(정상)에서 매주 거짓 경보가 쌓인다. 보고서까지 없으면
+    #   그대로 '미실행' 실패다(산출물 공백 자체는 check_cloud_output이 따로 센다).
+    try:
+        rep_days = {m.group(1) for n in os.listdir(os.path.join(ROOT, "docs", "reports"))
+                    if (m := _RPT_DATE_RE.match(n))}
+    except OSError:
+        rep_days = set()
+    outcomes = []
+    for day in reversed(days):
+        try:
+            text = open(os.path.join(logdir, f"r2_{day.isoformat()}.log"), encoding="utf-8", errors="replace").read()
+        except OSError:
+            outcomes.append((day, "C3대체" if day.isoformat() in rep_days else "미실행"))
+            continue
+        vs = re.findall(r"=== 종료 verdict=(\w+)", text)
+        bill = bool(_BILLING_SIG.search(text))
+        if vs:
+            v = vs[-1]
+            outcomes.append((day, "BILLING" if (bill and v not in R2_OK_VERDICTS) else v))
+        elif "오늘 보고서 이미 있음" in text:
+            outcomes.append((day, "REPORT_EXISTS"))
+        elif "지각 한도 초과" in text:
+            outcomes.append((day, "SKIPPED_LATE"))
+        elif bill:
+            outcomes.append((day, "BILLING"))
+        else:
+            outcomes.append((day, "중단(종료줄 없음)"))
+    bad = [o for o in outcomes if o[1] not in R2_OK_VERDICTS]
+    streak = 0
+    for _, v in reversed(outcomes):
+        if v in R2_OK_VERDICTS:
+            break
+        streak += 1
+    if len(bad) >= 3 or streak >= 2:
+        seq = " · ".join(f"{day.month}/{day.day} {v}" for day, v in outcomes)
+        bill = [f"{day.month}/{day.day}" for day, v in outcomes if v == "BILLING"]
+        warn(f"R2 무인 보고서가 최근 {len(outcomes)}거래일 중 {len(bad)}일 실패(연속 {streak}) — {seq}. "
+             f"할 일 카톡·보고서가 낡는다"
+             + (f" · 결제 사인({'·'.join(bill)}) → claude.ai/settings/billing 확인" if bill else
+                " · 로그(data/logs/routines/r2_*.log)로 원인 확인 후 대화형 '보고서 작성'으로 보강"))
+
+
+CLOUD_JUDGE_AFTER_MIN = 22 * 60     # C2(16:00 prep)·C3(~17:30 보고서)가 끝났다고 볼 시각 — 그 전엔 오늘을 판정하지 않는다
+_PREP_RE = re.compile(r"^prep_(\d{4}-\d{2}-\d{2})\.md$")
+_RPT_DATE_RE = re.compile(r"^report_v\d+_(\d{4}-\d{2}-\d{2})(?:[-_][^/]*)?\.md$")
+
+
+def _cloud_listing():
+    """(prep 날짜 집합, {보고서 파일명: 최초 추가 epoch|None}, 출처) — origin/main 우선, 안 되면 워킹트리.
+
+    origin/main을 보는 이유 = K1(로컬 체크아웃이 뒤처진 동안 클라우드 산출물이 '없는' 것처럼 보였다)에 속지 않으려고.
+    워킹트리 폴백에선 커밋 시각을 모른다(None = 시각 판정 생략)."""
+    names_p, names_r, rtimes, src = None, None, {}, "워킹트리"
+    if os.path.exists(os.path.join(ROOT, ".git")):
+        try:
+            ref = "refs/remotes/origin/main"
+            a = subprocess.run(["git", "-C", ROOT, "ls-tree", "--name-only", ref, "docs/prep/"],
+                               capture_output=True, text=True, timeout=30, encoding="utf-8", errors="replace")
+            b = subprocess.run(["git", "-C", ROOT, "ls-tree", "--name-only", ref, "docs/reports/"],
+                               capture_output=True, text=True, timeout=30, encoding="utf-8", errors="replace")
+            if a.returncode == 0 and b.returncode == 0 and b.stdout.strip():
+                names_p = [os.path.basename(x) for x in a.stdout.split("\n") if x.strip()]
+                names_r = [os.path.basename(x) for x in b.stdout.split("\n") if x.strip()]
+                lg = subprocess.run(["git", "-C", ROOT, "log", ref, "--format=@%ct", "--diff-filter=A",
+                                     "--name-only", "--since=40 days ago", "--", "docs/reports"],
+                                    capture_output=True, text=True, timeout=60, encoding="utf-8", errors="replace")
+                cur = None
+                for ln in (lg.stdout or "").splitlines():
+                    ln = ln.strip()
+                    if ln.startswith("@") and ln[1:].isdigit():
+                        cur = int(ln[1:])
+                    elif ln and cur is not None:
+                        bn = os.path.basename(ln)
+                        rtimes[bn] = min(cur, rtimes.get(bn, cur))
+                src = "origin/main"
+        except Exception:                        # noqa: BLE001
+            names_p = names_r = None
+    if names_r is None:
+        try:
+            names_p = os.listdir(os.path.join(ROOT, "docs", "prep"))
+        except OSError:
+            names_p = []
+        try:
+            names_r = os.listdir(os.path.join(ROOT, "docs", "reports"))
+        except OSError:
+            names_r = []
+    preps = {m.group(1) for n in names_p if (m := _PREP_RE.match(n))}
+    reps = {n: (rtimes.get(n) if src == "origin/main" else None) for n in names_r if _RPT_DATE_RE.match(n)}
+    return preps, reps, src
+
+
+def check_cloud_output(today=None, window=5, listing=None):
+    """★[2026-11-22 감사 D4] 클라우드 C2(prep)·C3(보고서) **산출물** 공백을 거래일 단위로 센다 — R1 streak·R3
+    calibration_debt와 대칭.
+
+    10/15~10/26 prep 7거래일 공백, 11/10~11/18 prep·보고서 동시 공백(구독 결제 연체)이 경보 없이 지나갔다 —
+    런처가 그날그날 'C2 prep 없음'을 카톡에 실었지만 **연속 일수**를 세는 장치가 없었다.
+    최근 `window` 거래일(주말·KRX 휴장 제외 · 22:00 전엔 오늘 제외) 중
+      · docs/prep/prep_{날짜}.md 결측 ≥2 → WARN
+      · 그날 15:30 KST 이후 처음 커밋된 report_v*_{날짜}.md 결측 ≥2 → WARN(장중 보고서는 그날 마감 보고서가 아니다)
+    listing = (prep 날짜 집합, {보고서 파일명: epoch|None}, 출처) — 주입 테스트용."""
+    import datetime as _dt
+    now = _kst_now()
+    base = today or now.date()
+    preps, reps, src = listing if listing is not None else _cloud_listing()
+    if not preps and not reps:
+        return
+    first = min([_dt.date.fromisoformat(x) for x in preps] or [base])
+    hol = _kr_holidays()
+    days, d = [], base
+    if not (today is None and now.hour * 60 + now.minute >= CLOUD_JUDGE_AFTER_MIN):
+        d -= _dt.timedelta(days=1)
+    while len(days) < window and d >= first:
+        if d.weekday() < 5 and d.isoformat() not in hol:
+            days.append(d)
+        d -= _dt.timedelta(days=1)
+    if not days:
+        return
+    rep_days = set()
+    for n, ts in reps.items():
+        m = _RPT_DATE_RE.match(n)
+        if not m:
+            continue
+        day = _dt.date.fromisoformat(m.group(1))
+        if ts is None:
+            rep_days.add(day)
+            continue
+        t = _dt.datetime.fromtimestamp(ts, _dt.timezone.utc).replace(tzinfo=None) + _dt.timedelta(hours=9)
+        if t.date() > day or (t.date() == day and t.hour * 60 + t.minute >= 15 * 60 + 30):
+            rep_days.add(day)
+
+    def _run(missing):
+        best = cur = 0
+        for x in days:                           # days = 최근 먼저 → 이웃한 거래일 연속 결측
+            cur = cur + 1 if x in missing else 0
+            best = max(best, cur)
+        return best
+
+    for what, have, hint in (("C2 prep(docs/prep/prep_{날짜}.md)", {_dt.date.fromisoformat(x) for x in preps},
+                              "클라우드 C2 트리거 상태(RemoteTrigger) 확인"),
+                             ("15:30 이후 마감 보고서(report_v*_{날짜}.md)", rep_days,
+                              "C3·R2 상태 확인 · 대화형 '보고서 작성'으로 보강")):
+        miss = [x for x in days if x not in have]
+        if len(miss) >= 2 or _run(set(miss)) >= 2:
+            warn(f"클라우드 산출물 공백 — {what}가 최근 {len(days)}거래일 중 {len(miss)}일 없음"
+                 f"(연속 {_run(set(miss))} · {', '.join(f'{x.month}/{x.day}' for x in sorted(miss))} · 기준 {src}). {hint}")
+
 
 def check_watch_calls(latest=None):
     """[9/14 신설] 워치 콜 원장이 최신 보고서를 담고 있는지 — 채점 표본이 조용히 새는 것을 막는다.
@@ -2723,7 +3162,14 @@ def check_pre_report(latest=None):
 
 # 라벨·action 어느 쪽이든 이 표현이면 기한이 달린 홀드다.
 _HOLD_DATED = re.compile(r"기한부|조건부\s*트리거|양방향\s*트리거")
-_ORDER_CLOSED = re.compile(r"^\s*⚪|종결|폐기|체결|취소")
+# ★[2026-11-22 감사 C2 · 배치1 요청(1)] 닫힘 표지는 **상태 머리**에서만 읽는다.
+#   舊 r"^\s*⚪|종결|폐기|체결|취소"는 '^'가 ⚪에만 걸리고 나머지 단어는 문장 어디서나 맞았다 —
+#   o-kr-proceeds-voo '계획 — 국내 매도 3건(d280) 체결 + 결제(T+2) 후 …'가 닫힌 오더로 읽혀 감시에서 빠졌다
+#   (11/19 check_exit_rules '미체결이면 재주문' 거짓 경보와 같은 계열). 머리 = 앞 공백·굵게(**) 뒤 첫 표지.
+#   '체결 대기'·'체결되면'처럼 미래형은 닫힘이 아니다. ⚠️ 체결됨(취소 실패)은 닫힘이다(이미 체결).
+_CLOSED_HEAD = (r"^\s*(?:\*\*)?\s*(?:[⚪⛔✅⌛❌]|⚠️?\s*체결됨|종결|폐기|철회|취소"
+                r"|체결(?!\s*(?:대기|전|되면|시\b|예정|확인\s*전)))")
+_ORDER_CLOSED = re.compile(_CLOSED_HEAD)
 
 
 def check_lapsed_holds(today=None):
@@ -2758,7 +3204,8 @@ def check_lapsed_holds(today=None):
                  f"{str(o.get('label'))[:50]} — 조건 판정을 `resolved_note`에 남길 것(미충족도 판정이다)")
 
 
-_EXIT_ORDER_CLOSED = re.compile(r"^\s*⚪|종결|폐기|(?<!미)체결|취소")
+# ★[2026-11-22 감사 C2] 같은 머리 판정(舊 = '(?<!미)체결'을 문장 어디서나 — '계획 — … 체결 + 결제 후'를 닫힘으로 읽었다).
+_EXIT_ORDER_CLOSED = _ORDER_CLOSED
 
 
 def check_exit_rules(today=None):
@@ -2797,7 +3244,9 @@ def check_exit_rules(today=None):
 
 
 _ORDER_CARD_FROM = dt.date(2026, 11, 2)
-_ORDER_DONE = re.compile(r"^\s*⚪|^\s*⛔|^\s*❌|종결|폐기|체결|취소|대체됨|미접수|건너뜀")
+# ★[2026-11-22 감사 C2] 머리 판정으로 통일 — 舊는 '체결·미접수'를 문장 중간에서도 읽어 살아 있는 오더
+#   (o-anet-p3-0917 '10/21 밤 미접수 → 2회차 미집행 · 오더 유지')를 카드 검사에서 뺐다.
+_ORDER_DONE = re.compile(_CLOSED_HEAD[:-1] + r"|대체됨|미접수|건너뜀)")
 _ORDER_BUY = re.compile(r"매수|적립")
 _ORDER_SELL = re.compile(r"매도|트림|익절")
 _EXIT_REASONS = {"룰2훼손", "논지무효", "목표초과_이익전망하향", "룰6", "세금", "집중도상한"}
@@ -2820,11 +3269,17 @@ def check_order_cards():
         except ValueError:
             new = True
         say = fail if new else warn
-        if _ORDER_BUY.search(act) and o.get("ticker") not in _CARD_EXEMPT:
-            miss = [k for k in ("thesis", "target", "invalidation", "expires") if not o.get(k)]
-            if miss:
-                say(f"논지 카드 누락 [{o.get('id')}] 매수 — {'·'.join(miss)}")
-        elif _ORDER_SELL.search(act) and o.get("exit_reason") not in _EXIT_REASONS:
+        # ★[2026-11-25 감사 C2 후속] 방향 = action에서 **먼저 나오는** 동사. 舊는 '매수' 분기가 카드 면제(VOO 등)로
+        #   빠지면 elif로 내려가 '매수(VOO … · 국내 매도 대금 …)'의 '매도'를 매도 오더로 읽었다(o-kr-proceeds-voo 거짓 FAIL —
+        #   닫힘 머리 판정을 고치자 드러났다).
+        mb, ms = _ORDER_BUY.search(act), _ORDER_SELL.search(act)
+        is_buy = bool(mb) and (not ms or mb.start() <= ms.start())
+        if is_buy:
+            if o.get("ticker") not in _CARD_EXEMPT:
+                miss = [k for k in ("thesis", "target", "invalidation", "expires") if not o.get(k)]
+                if miss:
+                    say(f"논지 카드 누락 [{o.get('id')}] 매수 — {'·'.join(miss)}")
+        elif ms and o.get("exit_reason") not in _EXIT_REASONS:
             say(f"매도 사유 누락 [{o.get('id')}] — exit_reason은 {'·'.join(sorted(_EXIT_REASONS))} 중 하나")
 
 
@@ -2937,6 +3392,154 @@ def check_dead_alerts():
              + " → portfolio.json alerts_archive로 이관(사유·날짜 기록). 남겨두면 오탐 발동·목록 오염")
 
 
+# ★[2026-11-22 감사 C2·A6] 보유 0주 종목의 살아 있는 매도 오더·알림 ──────────────────────────
+_ORPHAN_SELL = re.compile(r"매도|트림|익절|청산|처분|정리|\bsell\b|\btrim\b", re.I)
+_ORPHAN_NOT_STOCK = re.compile(r"^(?:\^|KRW$|USD$|MULTI$|CASH$)|/")
+# 이력 서술(이미 끝난 일)을 오더로 읽지 않는다 — '①현대차 = 11/20 매도 완료 · 대상 재결정 대기'
+_ORPHAN_DONE_NEAR = re.compile(r"완료|체결|종결|보유\s*0\s*주|재결정|정리됨|매도됨|청산됨|이미|舊|폐기|전량\s*정리")
+
+
+def _tk_norm(t) -> str:
+    """티커 정규화 — 대문자 · 국내 6자리는 접미사(.KS/.KQ)를 떼고 코드로 비교한다."""
+    t = str(t or "").strip().upper()
+    m = re.match(r"^(\d{6})(?:\.K[SQ])?$", t)
+    return m.group(1) if m else t
+
+
+def _held_and_labels():
+    """(보유 정규화 집합, {이름·티커 → 정규화 티커}, 체결 원장 정규화 티커 집합) — portfolio.json 보유(shares>0)·
+    워치·퇴역 워치 + 체결 원장 label. MU 0.02주 같은 잔여도 보유다(shares > 0)."""
+    pf = _json_opt(".claude/skills/portfolio-desk/portfolio.json") or {}
+    held, names, ledger = set(), {}, set()
+    for reg in ("kr", "us"):
+        for h in ((pf.get("holdings") or {}).get(reg) or []):
+            try:
+                sh = float(h.get("shares") or 0)
+            except (TypeError, ValueError):
+                sh = 0.0
+            if h.get("ticker") and sh > 1e-9:
+                held.add(_tk_norm(h["ticker"]))
+    rows = []
+    for sec in ("watchlist", "watch_retired"):
+        rows += [x for x in (pf.get(sec) or []) if isinstance(x, dict)]
+    for reg in ("kr", "us"):
+        rows += [x for x in ((pf.get("holdings") or {}).get(reg) or []) if isinstance(x, dict)]
+    try:
+        with open(os.path.join(ROOT, "data", "app", "trades.jsonl"), encoding="utf-8") as f:
+            for ln in f:
+                try:
+                    r = json.loads(ln)
+                except ValueError:
+                    continue
+                if isinstance(r, dict) and r.get("ticker"):
+                    rows.append(r)
+                    ledger.add(_tk_norm(r["ticker"]))
+    except OSError:
+        pass
+    for r in rows:
+        tk, lb = r.get("ticker"), str(r.get("label") or "").strip()
+        if not tk:
+            continue
+        n = _tk_norm(tk)
+        names.setdefault(n, n)
+        if lb:
+            names.setdefault(lb.upper(), n)
+            if re.search(r"[가-힣]", lb) and len(lb) > 4:
+                names.setdefault(lb[:4].upper(), n)        # 두산로보틱스 → 두산로보
+    return held, names, ledger
+
+
+def check_orphan_orders():
+    """★[2026-11-22 감사 C2·A6] 보유 0주 종목의 **살아 있는 매도·트림 오더**(FAIL)와 **알림 문구의 매도 대상**(WARN).
+
+    C2 실사고: 11/20 두산로보 1주를 47,400원에 다 팔았는데 o-drb-trim-78k(register_policy always)가 '계획'으로
+    되살아나 09:05 브리핑 재등록 목록에 올랐다. check_order_feasibility는 held를 만들고도 이 경우를 안 봤다.
+    A6: 코스피 7,747 트림 알림의 1순위가 이미 판 현대차였다(대상 재결정은 정훈 — 이 검사는 표지만 한다).
+    닫힘 = 상태 머리 판정(_ORDER_CLOSED — '미체결이면 재주문'의 '체결'을 닫힘으로 읽은 11/19 위양성 선례).
+    MU 0.02주 같은 잔여 보유는 보유다. 지수(^KS11)·통화·MULTI는 대상 밖."""
+    held, names, ledger = _held_and_labels()
+    if not held:
+        return
+    tasks = _json_opt("data/app/tasks.json") or {}
+    bad = []
+    for o in tasks.get("orders") or []:
+        if not isinstance(o, dict):
+            continue
+        tk = str(o.get("ticker") or "").strip()
+        if not tk or _ORPHAN_NOT_STOCK.search(tk.upper()):
+            continue
+        if _ORDER_CLOSED.search(str(o.get("status", ""))):
+            continue
+        if not _ORPHAN_SELL.search(str(o.get("action", ""))):
+            continue
+        n = names.get(tk.upper(), _tk_norm(tk))
+        if n not in held:
+            bad.append(f"{o.get('id')}({tk})")
+    if bad:
+        fail(f"보유 0주 종목에 살아 있는 매도·트림 오더 {len(bad)}건 — {', '.join(bad[:5])} "
+             f"→ 체결 원장대로 '✅ 체결'/'⚪ 종결' 처리(브리핑 재등록 목록에 오른다 · C2)")
+    pf = _json_opt(".claude/skills/portfolio-desk/portfolio.json") or {}
+    # 판 종목 = 체결 원장에 있고 지금 0주(한 번도 안 산 워치 이름은 대상 밖 — '익절 후보' 같은 문구 위양성 방지)
+    sold = {k: v for k, v in names.items() if v in ledger and v not in held and len(k) >= 2}
+    hits = []
+    for a in pf.get("alerts") or []:
+        if not isinstance(a, dict) or a.get("cond") == "done":
+            continue
+        txt = str(a.get("action") or "")
+        for key, n in sold.items():
+            pat = (re.escape(key) if re.search(r"[가-힣]", key)
+                   else r"(?<![A-Z0-9])" + re.escape(key) + r"(?![A-Z0-9])")
+            occ = [(txt[max(0, m.start() - 40):m.start()], txt[m.end():m.end() + 30])
+                   for m in re.finditer(pat, txt.upper() if not re.search(r"[가-힣]", key) else txt)]
+            # ★[2026-11-25 감사 A6 후속] 같은 알림 어딘가에 '①현대차 = 11/20 매도 완료 · 대상 재결정 대기' 사실 표기가
+            #   있으면 그 알림은 표기 완료다 — 舊는 첫 등장('①현대차 1주 → …')만 봐서 표기를 덧붙인 뒤에도 계속 경보했다.
+            #   (대상·순서를 바꾸는 건 정훈 몫 · 도구가 요구하는 건 사실 표기까지다.)
+            if any(_ORPHAN_DONE_NEAR.search(af) for _, af in occ):
+                continue
+            for before, after in occ:
+                if not _ORPHAN_SELL.search(before + " " + after[:20]):
+                    continue
+                if "舊" in before[-12:]:
+                    continue
+                hits.append(f"[{str(a.get('id'))[:30]}] {key}")
+                break
+    if hits:
+        uniq = list(dict.fromkeys(hits))
+        warn(f"알림 문구가 보유 0주 종목을 매도 대상으로 적고 있다 {len(uniq)}건 — {' / '.join(uniq[:4])} "
+             f"(대상·순서 재결정은 정훈 · 그 전엔 '①X = 매도 완료 · 대상 재결정 대기' 사실 표기 — A6)")
+
+
+def check_zone_alerts():
+    """★[2026-11-22 감사 A9] 미국 트랙 존 종목(US_ZONE_TICKERS)마다 비접근 below 알림은 **정확히 1건**.
+
+    11/22 실측 LLY·BRK-B가 '🎯 … (d278)'와 '… (d276)' 두 건씩 같은 레벨로 등록돼 있었다 — 같은 실행에서
+    같은 줄이 두 번 나가고, 한쪽 레벨만 고치면 존 판정(min)과 알림 문구가 갈린다. 0건 = 존 미배선.
+    '👀 … 접근' 알림은 예약 점검용이라 세지 않는다(tranche_rules.APPROACH_MARK)."""
+    try:
+        import tranche_rules as _T
+        zone = tuple(getattr(_T, "US_ZONE_TICKERS"))
+        mark = getattr(_T, "APPROACH_MARK", "접근")
+    except Exception:                            # noqa: BLE001
+        zone, mark = ("GEV", "ANET", "CDNS", "LLY", "BRK-B"), "접근"
+    pf = _json_opt(".claude/skills/portfolio-desk/portfolio.json")
+    if not pf:
+        return
+    cnt = {t: [] for t in zone}
+    for a in pf.get("alerts") or []:
+        if not isinstance(a, dict) or a.get("cond") != "below":
+            continue
+        t = str(a.get("ticker") or "").upper()
+        aid = str(a.get("id") or "")
+        if t in cnt and "👀" not in aid and mark not in aid:
+            cnt[t].append(a.get("level"))
+    for t, lv in cnt.items():
+        if not lv:
+            warn(f"존 종목 {t}에 매수존 알림(below)이 없다 — 존 미배선(tranche_rules._us_zone_levels가 존을 못 읽는다 · A9)")
+        elif len(lv) > 1:
+            warn(f"존 종목 {t} 매수존 알림 {len(lv)}건 중복(레벨 {lv}) — 한 건만 남기고 alerts_archive로(같은 줄이 두 번 나가고 "
+                 f"한쪽만 고치면 존 판정과 문구가 갈린다 · A9)")
+
+
 _GURU_VERB = [(r"청산|매도", "EXIT"), (r"트림|축소|감축", "TRIM"), (r"재진입|신규", "NEW"),
               (r"증액|증량|확대|순증|매수|편입", "ADD"), (r"홀드|불변", "HOLD")]
 _GURU_OK = {"NEW": {"NEW", "ADD"}, "ADD": {"ADD"}, "TRIM": {"TRIM"}, "EXIT": {"EXIT"}, "HOLD": {"HOLD"}}
@@ -2976,8 +3579,52 @@ def check_guru_consistency():
              + " (재수집 후 문장이 이전 분기 것으로 남았을 수 있다)")
 
 
-def check_allocation_band():
+# ★[2026-11-22 감사 A8] 룰6 상한·명단의 폴백 — tranche_rules import가 실패할 때만 쓴다(정본은 tranche_rules).
+_SEMI_FALLBACK = ("005930.KS", "000660.KS", "NVDA", "AVGO", "MU", "AMD", "TSM", "AMAT", "ASML", "LRCX",
+                  "KLAC", "INTC", "QCOM", "ARM", "MRVL", "TXN", "ADI", "NXPI", "ON", "MCHP")
+
+
+def _rule_caps():
+    """(반도체 명단, 반도체 상한 %, 국내 상한 %, 재량 칸 명단, 재량 칸 상한 %, 오류문|None) — tranche_rules 정본.
+
+    ★[2026-11-22 감사 A8] 舊 check_allocation_band는 같은 튜플·22·35를 리터럴로 들고 있었다."""
+    try:
+        import tranche_rules as _T
+        return (tuple(_T.SEMI_TICKERS), float(_T.SEMI_CAP) * 100, float(_T.RULE6_KR_HI),
+                tuple(getattr(_T, "US_DISC_TICKERS", ("ORCL", "SPCX"))),
+                float(getattr(_T, "US_DISC_CAP", 0.05)) * 100, None)
+    except Exception as e:                       # noqa: BLE001 — validate는 죽지 않는다
+        return _SEMI_FALLBACK, 35.0, 22.0, ("ORCL", "SPCX"), 5.0, f"{type(e).__name__}: {str(e)[:80]}"
+
+
+def _check_disc_bucket(weights, disc, cap_pct):
+    """★[2026-11-22 감사 B4] 룰6 ⓸ⓔ(d284) 소액·재량 칸(ORCL·SPCX) 합계 > 5% → WARN.
+
+    CLAUDE.md가 '⚠️ ⓔ 5% 칸은 기계 검사가 없다(사람이 본다)'고 적어 둔 공백이었다 — 11/22 실측 ORCL 3.1+SPCX 2.3 = 5.4%.
+    비중 = tranche_rules.us_weights(False)(캐시 종가 · 시세 조회 없음). 주입 테스트는 weights를 직접 넘긴다.
+    validate가 다른 ROOT(임시 픽스처)에서 돌면 tranche_rules는 진짜 portfolio.json을 읽으므로 그때는 건너뛴다.
+    ⚠️ WARN이다 — 초과의 효과는 '추가 없음'뿐이다(팔지 않는다 · d284)."""
+    if weights is None:
+        try:
+            import tranche_rules as _T
+            if os.path.normcase(os.path.abspath(getattr(_T, "ROOT", ""))) != os.path.normcase(os.path.abspath(ROOT)):
+                return
+            weights = _T.us_weights(False)
+        except Exception:                        # noqa: BLE001
+            return
+    pct = (weights or {}).get("pct") or {}
+    if not pct or (weights or {}).get("hold"):
+        return
+    got = {t: float(pct.get(t) or 0.0) for t in disc if pct.get(t)}
+    tot = sum(got.values())
+    if tot > cap_pct:
+        warn(f"재량 칸 상한 초과 — {'+'.join(f'{t} {v:.1f}%' for t, v in got.items())} = {tot:.1f}% > {cap_pct:.0f}% "
+             f"(d284 ⓔ) · 추가 없음·팔지 않음(룰6 ⓸ⓔ) · 정훈 계획 밖 매수도 이 칸 안에서")
+
+
+def check_allocation_band(weights=None):
     """[8/30 신설 · 정훈 승인] 리스크룰 6 — 지역 배분 상한(국내주 22%) 초과 감지.
+    ★[2026-11-22 감사 B4] + 재량 칸(ORCL·SPCX) 5% 상한 WARN · weights = us_weights 형식(주입 테스트용).
     ★[11/20 d284 안 C 정훈 승인 "안 C로 확정"] **하한(舊 18%) 폐지** — 국내가 22% 아래면 몇 %든 경고하지 않는다
        (원화는 달러로 · 국내 매도 대금 → VOO · 정본 = docs/research/core_satellite_2026-11-19.md §7).
 
@@ -2991,6 +3638,13 @@ def check_allocation_band():
        그래서 이 검사는 **이탈 사실과 조정 경로를 상기시키는 역할**만 한다.
     ⚠️ 비중은 **주식 기준**(현금 제외)이다 — 현금 비중이 흔들려도 배분 판정이 안 흔들리게.
     """
+    # ★[2026-11-22 감사 A8] 상한·명단을 tranche_rules에서 import — 舊 = 같은 튜플·22·35를 리터럴로 복사해
+    #   두었다(주석만 '= tranche_rules.SEMI_TICKERS'). 한쪽만 고치면 집행 판정(_zone_ok)과 이 WARN이 다른 숫자를 낸다.
+    #   import가 실패해도 validate는 죽지 않는다(폴백 리터럴 + WARN).
+    semis, semi_cap, hi, disc, disc_cap, _src_err = _rule_caps()
+    if _src_err:
+        warn(f"룰6 상한 상수를 tranche_rules에서 못 읽어 폴백 값으로 판정 — {_src_err} (A8 · 두 파일 drift 위험)")
+    _check_disc_bucket(weights, disc, disc_cap)
     js = os.path.join(ROOT, "app", "data.js")
     try:
         raw = open(js, encoding="utf-8").read()
@@ -3006,13 +3660,11 @@ def check_allocation_band():
     kr = sum(h["value_krw"] for h in hs
              if (h.get("region") == "kr" or str(h.get("ticker", "")).endswith((".KS", ".KQ"))))
     pct = kr / tot * 100
-    hi = 22.0                       # 하한 없음(11/20 d284 안 C) — 국내 비중을 채우려고 사지 않는다
+    # 하한 없음(11/20 d284 안 C) — 국내 비중을 채우려고 사지 않는다
     # ★[11/21 d285 정훈 승인] 반도체 섹터 상한 35%(주식 기준) — WARN · 팔라는 뜻 아님(d210·룰6 ⓑ)
-    semis = ("005930.KS", "000660.KS", "NVDA", "AVGO", "MU", "AMD", "TSM", "AMAT", "ASML", "LRCX",
-             "KLAC", "INTC", "QCOM", "ARM", "MRVL", "TXN", "ADI", "NXPI", "ON", "MCHP")   # = tranche_rules.SEMI_TICKERS
     sp = sum(h["value_krw"] for h in hs if str(h.get("ticker", "")) in semis) / tot * 100
-    if sp > 35.0:
-        warn(f"반도체 섹터 상한 초과 — {sp:.1f}% > 35% (d285). 반도체 추가 매수 없음 · "
+    if sp > semi_cap:
+        warn(f"반도체 섹터 상한 초과 — {sp:.1f}% > {semi_cap:.0f}% (d285). 반도체 추가 매수 없음 · "
              f"초과분은 **새 돈으로 희석**(국내 매도 대금·룰9 → VOO) · 가격 트림은 12M 밴드 하단 이상에서만(d210). "
              f"**밴드 하단 아래에서 팔지 말 것.**")
     # ★[11/28 R3 신설] 단일종목 상한 18%(d284 ⓓ · VOO 뺀 전 종목) — 집행 시점에만 보던 축을 상시로.
@@ -3309,7 +3961,37 @@ def check_repealed_rules():
                        f"(데스크가 Task 0에서 이 파일을 읽으므로 폐기 룰이 계속 적용된다)")
                 (fail if sev == "fail" else warn)(msg)
 
-def check_coverage():
+        # ★[2026-11-22 감사 AX-F-01·B8·B7] 절 단위 판정 규칙 — 표식이 그 구절에 붙어 있어야 면제
+        for name, pat, allow, sev, replaced_by in REPEALED_RULES_LOCAL:
+            for i, ln in enumerate(lines, 1):
+                if i in archived or _HISTORICAL.search(ln) or _LINE_HEAD_HIST.search(ln):
+                    continue
+                for m in pat.finditer(ln):
+                    cl = _clause_at(ln, m.start(), m.end())
+                    if _LOCAL_REPEAL_MARK.search(cl) or (allow and allow.search(cl)):
+                        continue
+                    (fail if sev == "fail" else warn)(
+                        f"{rel}:{i} 폐기된 룰이 현행처럼 적혀 있다 — {name}. 현행 = {replaced_by}. "
+                        f"(그 구절에 舊·폐기 표식이 없다)")
+                    break
+
+COVERAGE_TRADING_DAY_MAX = 3   # 허용이 이 이하인 레이어는 거래일로 잰다(D9)
+
+
+def _trading_days_between(d0, d1) -> int:
+    """★[2026-11-22 감사 D9] d0 다음날 ~ d1(포함) 사이의 KRX 거래일 수(주말·macro_events 휴장 제외). d1 ≤ d0이면 0."""
+    if d1 <= d0:
+        return 0
+    hol = _kr_holidays()
+    n, d = 0, d0 + dt.timedelta(days=1)
+    while d <= d1:
+        if d.weekday() < 5 and d.isoformat() not in hol:
+            n += 1
+        d += dt.timedelta(days=1)
+    return n
+
+
+def check_coverage(today=None):
     """데이터 **레이어**의 결손·신선도 감사 — 보고서와 무관하게 단독 실행.
 
     [7/30 신설] 기존 게이트는 '보고서'만 봤다. 재무제표가 두 달간 0건이었는데도 매일 PASS가
@@ -3317,7 +3999,7 @@ def check_coverage():
     주간 R3(토 09:00)에서 콜 채점과 **함께** 돌린다 — 콜 채점은 '우리가 낸 답'만 검사하므로
     '애초에 못 낸 답'은 이 감사가 아니면 영원히 안 보인다.
     """
-    today = dt.date.today()
+    today = today or dt.date.today()
     print("\n" + "=" * 66)
     print("  데이터 레이어 감사 (--coverage) — docs/data_coverage.md §1~§3")
     print("=" * 66)
@@ -3358,22 +4040,27 @@ def check_coverage():
         newest_k = max(dates, key=lambda k: dates[k])
         newest = dates[newest_k]
         oldest_k = min(dates, key=lambda k: dates[k])
-        gap = (newest - dates[oldest_k]).days
+        # ★[2026-11-22 감사 D9] 허용 3일 이하 레이어(거래일마다 쓰는 층)는 **KRX 거래일**로 잰다 —
+        #   舊 달력일 계산은 금요일 값을 일요일에 '2일 경과 FAIL'로 올려 주말·월요일마다 거짓 FAIL 4건을 냈다
+        #   (11/22 일요일 실측: stocks·tasks·flows·feeds). 7일 이상 층(재무·EPS·분기 cadence)은 달력일 그대로.
+        _td = max_age <= COVERAGE_TRADING_DAY_MAX
+        unit = "거래일" if _td else "일"
+        gap = (_trading_days_between(dates[oldest_k], newest) if _td else (newest - dates[oldest_k]).days)
         if gap > max_age:
             warn(f"[레이어 필드불일치] {fn} {newest_k}={newest} vs {oldest_k}={dates[oldest_k]} "
-                 f"({gap}일 차 · 허용 {max_age}일) — 한쪽 writer가 갱신을 멈췄다(나이는 {newest_k} 기준)")
+                 f"({gap}{unit} 차 · 허용 {max_age}{unit}) — 한쪽 writer가 갱신을 멈췄다(나이는 {newest_k} 기준)")
         m = re.match(r"\d{4}-\d{2}-\d{2}", newest.isoformat())
-        age = (today - newest).days
+        age = _trading_days_between(newest, today) if _td else (today - newest).days
         if age > max_age:
-            fail(f"[레이어 stale] {fn} {age}일 경과(허용 {max_age}일) — `{how}` 재실행 ({why})")
+            fail(f"[레이어 stale] {fn} {age}{unit} 경과(허용 {max_age}{unit}) — `{how}` 재실행 ({why})")
             mark = "❌"
         elif age > max_age // 2 and max_age > 2:
-            warn(f"[레이어 노후] {fn} {age}일 경과(허용 {max_age}일)")
+            warn(f"[레이어 노후] {fn} {age}{unit} 경과(허용 {max_age}{unit})")
             mark = "⚠️ "
         else:
             mark = "✅"
         tag = f"  ({newest_k}" + (f" · {oldest_k}={dates[oldest_k]} 불일치)" if gap > max_age else ")")
-        print(f"  {mark} {fn:<18} {m.group(0)}  {age:>3}일 경과 (허용 {max_age}){tag}")
+        print(f"  {mark} {fn:<18} {m.group(0)}  {age:>3}{unit} 경과 (허용 {max_age}){tag}")
 
     # 재무제표 커버리지(종목 단위)는 기존 검사 재사용
     check_financials(None)
@@ -3738,13 +4425,13 @@ def main():
     check_low_star_action(); check_pending_decisions(); check_repealed_rules(); check_trade_ledger()
     check_consistency(); check_hunter(); check_setups(); check_score_basis(); check_target_basis()
     check_feeds(); check_guru(); check_guru_consistency()
-    latest = latest_version(); check_versions(latest); check_claude_map(); check_freshness(latest)
+    latest = latest_version(); check_versions(latest); check_checkout_sync(); check_claude_map(); check_freshness(latest)
     check_financials(latest); check_rule_ledger(latest); check_git_depth()
     check_star_prob_monotonic(); check_allocation_band(); check_canonical_facts()
     check_order_check(); check_us_ledger(); check_tranche_fill_ledger(); check_calibration_debt()
     check_playbook_fresh()
     check_monthly_dca(); check_desk_value_gate()
-    check_routine_health(); check_close_recon(); check_memory_index(); check_watch_calls(latest); check_watch_prose(); check_pre_report(latest); check_lapsed_holds(); check_exit_rules(); check_order_cards(); check_forecast_mech(); check_forecast_ledger(); check_dead_alerts()
+    check_routine_health(); check_cloud_output(); check_close_recon(); check_memory_index(); check_watch_calls(latest); check_watch_prose(); check_pre_report(latest); check_lapsed_holds(); check_exit_rules(); check_order_cards(); check_forecast_mech(); check_forecast_ledger(); check_dead_alerts(); check_orphan_orders(); check_zone_alerts()
     check_transcript_persistence(); check_data_archive()
     check_hunter_tickers()
     check_split_scale()

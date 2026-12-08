@@ -209,16 +209,23 @@ _ARCHIVE_OK.update({f"data/history/T{i}.csv": "d" for i in range(40)})
 _TODAY_KST = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
 
 # ★[10/12] 미등록 15개 일괄 등록용 헬퍼 ──────────────────────────────────
+def _FIN_HOLDINGS() -> dict:
+    """접미사 픽스처용 보유 명단 — 실제 HOLDINGS에 국내 종목이 없으면 가상 1종목을 얹는다.
+    ★[12/8] 국내 0종목(12/6 v150)이 되자 import 단계에서 죽어 가드 자가검증 전체가 안 돌았다."""
+    from validate_report import HOLDINGS
+    h = dict(HOLDINGS)
+    if not any(t.endswith((".KS", ".KQ")) for t in h):
+        h["005930.KS"] = ["삼성전자"]
+    return h
+
+
 def _FIN_DOC(bad_suffix: bool = False) -> dict:
-    """validate_report.HOLDINGS(ETF 제외) 전 종목 재무 껍데기. bad_suffix = 국내 보유 1종목을 .KS<->.KQ로 바꾼 행 추가."""
-    from validate_report import ETF_NO_SCORE, HOLDINGS
+    """_FIN_HOLDINGS()(ETF 제외) 전 종목 재무 껍데기. bad_suffix = 국내 1종목을 .KS<->.KQ로 바꾼 행 추가."""
+    from validate_report import ETF_NO_SCORE
     rec = {"annual": [{"revenue": 1.0, "assets": 2.0}]}
-    doc = {t: dict(rec) for t in HOLDINGS if t not in ETF_NO_SCORE}
+    doc = {t: dict(rec) for t in _FIN_HOLDINGS() if t not in ETF_NO_SCORE}
     if bad_suffix:
-        kr = sorted(t for t in doc if t.endswith((".KS", ".KQ")))
-        if not kr:
-            raise RuntimeError("국내 보유 종목이 없다 — 접미사 위반을 심을 수 없다(픽스처 재설계 필요)")
-        code, suf = kr[0].rsplit(".", 1)
+        code, suf = sorted(t for t in doc if t.endswith((".KS", ".KQ")))[0].rsplit(".", 1)
         doc[code + "." + ("KQ" if suf == "KS" else "KS")] = dict(rec)
     return {"stocks": doc}
 
@@ -262,6 +269,100 @@ def _SPLIT_ROWS(mult: int) -> list[dict]:
 # git이 저장소로 인식하는 최소 뼈대(HEAD·objects·refs). `.git/shallow`만 더하면 얕은 클론으로 읽힌다.
 _GIT_DIR = {".git/HEAD": "ref: refs/heads/main\n", ".git/objects/.keep": "", ".git/refs/.keep": "",
             ".git/config": "[core]\n\trepositoryformatversion = 0\n\tbare = false\n"}
+
+# ★[2026-11-22 감사] 신규·확장 가드용 픽스처 헬퍼 ──────────────────────────────────────
+def _GS_STATE(**kw) -> dict:
+    """git_sync.status() 형식 — 기본은 '완전히 맞춰진 체크아웃'. kw로 한 축만 어긋나게 한다."""
+    st = {"branch": "main", "head": "a" * 40, "origin": "a" * 40, "behind": 0, "behind_nonbot": 0,
+          "ahead": 0, "ahead_canon": [], "local_latest": 142, "origin_latest": 142, "kept": {},
+          "kept_corrupt": False, "last_fetch_ok": None, "journal_pending": False}
+    st.update(kw)
+    return st
+
+
+def _AGENT_FILES(extra_bigtech: str = "", drop: str | None = None) -> dict:
+    """섹터 데스크 3개의 `- **Holdings**:` 줄 — HOLDINGS(ETF 제외) 전 종목을 semi-ai 줄에 싣는다(명단이 바뀌어도
+    clean이 저절로 위반이 되지 않게 · 자기부패 픽스처 방지). extra_bigtech = bigtech 줄에 덧붙일 이름(위반 주입),
+    drop = 어느 줄에도 안 싣는 보유 티커(담당 없음 주입). 계약의 '- **정리(추적만)**:' 줄은 늘 있다(무시돼야 한다)."""
+    from validate_report import ETF_NO_SCORE, HOLDINGS
+    cur = [t for t in HOLDINGS if t not in ETF_NO_SCORE and t != drop]
+    kr = [f"{HOLDINGS[t][0]}({t})" for t in cur if t.endswith((".KS", ".KQ"))]
+    us = [t for t in cur if not t.endswith((".KS", ".KQ"))]
+    semi = ", ".join(kr + us)
+    big = "없음" + (f", {extra_bigtech}" if extra_bigtech else "")
+    tail = "- **정리(추적만)**: 두산로보틱스(454910.KS)·현대차(005380.KS)·NAVER(035420.KS) — 11/20 정리 · META·AAPL\n"
+    return {
+        ".claude/agents/semi-ai-desk.md": f"# semi\n- **Holdings**: {semi}  (정본 = portfolio.json)\n{tail}",
+        ".claude/agents/power-physical-desk.md": f"# power\n- **Holdings**: 없음  ※TSLA는 11/20 정리\n{tail}",
+        ".claude/agents/bigtech-platform-desk.md": f"# big\n- **Holdings**: {big}\n{tail}",
+    }
+
+
+def _ZONE_ALERTS(dup: str | None = None, drop: str | None = None) -> dict:
+    """tranche_rules.US_ZONE_TICKERS 전 종목의 매수존 below 알림 1건씩 + 👀 접근 알림(세지 않아야 한다)."""
+    try:
+        from tranche_rules import US_ZONE_TICKERS as _Z
+    except Exception:                                  # noqa: BLE001
+        _Z = ("GEV", "ANET", "CDNS", "LLY", "BRK-B")
+    al = [{"id": f"🎯 {t} 매수존 $100 이하", "ticker": t, "cond": "below", "level": 100} for t in _Z if t != drop]
+    al += [{"id": f"👀 {t} 매수존 접근 $110 이하 (d235 예약 점검)", "ticker": t, "cond": "below", "level": 110}
+           for t in _Z[:2]]
+    if dup:
+        al.append({"id": f"{dup} 매수존 100 이하 (d276)", "ticker": dup, "cond": "below", "level": 100})
+    return {".claude/skills/portfolio-desk/portfolio.json": json.dumps({"alerts": al}, ensure_ascii=False)}
+
+
+def _ORPHAN_FILES(order_status: str, order_ticker: str = "454910.KS", alert_action: str = "") -> dict:
+    """삼성 4주·MU 0.02주 보유 · 두산로보·현대차는 11/20 전량 매도(체결 원장) — 오더·알림 한 건씩."""
+    pf = {"holdings": {"kr": [{"label": "삼성전자", "ticker": "005930.KS", "shares": 4}],
+                       "us": [{"label": "MU", "ticker": "MU", "shares": 0.020001}]},
+          "alerts": ([{"id": "🌏 룰6 국내 트림 착수선 — 코스피 7,747", "ticker": "^KS11", "cond": "above",
+                       "level": 7747, "action": alert_action}] if alert_action else [])}
+    led = [{"date": "2026-11-20", "ticker": "454910.KS", "label": "두산로보틱스", "side": "sell", "shares": 1.0},
+           {"date": "2026-11-20", "ticker": "005380.KS", "label": "현대차", "side": "sell", "shares": 1.0},
+           {"date": "2026-07-01", "ticker": "005930.KS", "label": "삼성전자", "side": "buy", "shares": 4.0}]
+    orders = [{"id": "o-drb-trim-78k", "ticker": order_ticker, "action": "매도", "status": order_status,
+               "register_policy": "always"},
+              {"id": "o-mu-trim", "ticker": "MU", "action": "트림(소수점)", "status": "계획"},     # 0.02주 = 보유
+              {"id": "o-ks11", "ticker": "^KS11", "action": "매도(조건부 계획)", "status": "⏳대기"}]  # 지수 = 대상 밖
+    return {".claude/skills/portfolio-desk/portfolio.json": json.dumps(pf, ensure_ascii=False),
+            "data/app/trades.jsonl": "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in led),
+            "data/app/tasks.json": json.dumps({"orders": orders}, ensure_ascii=False)}
+
+
+def _R2_LOGS(kinds: list[str]) -> dict:
+    """R2 일별 로그(직전 평일 5개 · 최근 먼저). 'EXISTS' = 舊 형식 '오늘 보고서 이미 있음'(정상 생략) ·
+    'BILLING' = 결제 연체 사인 + verdict=FAILED · 그 밖 = 종료줄 verdict."""
+    files = {}
+    for day, k in zip(_R1_DAYS, kinds):
+        if k == "EXISTS":
+            body = f"[{day} 17:40:03] 오늘 보고서 이미 있음(report_v1_{day}.md) — 무인 작성 생략, 할 일 알림만\n"
+        elif k == "BILLING":
+            body = (f"[{day} 17:40:05] Claude Code can't use your Claude subscription, usually because a payment is past due\n"
+                    f"[{day} 17:40:09] === 종료 verdict=FAILED exit=1 소요=0분 시도=1 푸시=NOTHING ===\n")
+        else:
+            body = f"[{day} 18:40:43] === 종료 verdict={k} exit=0 소요=40분 ===\n"
+        files[f"data/logs/routines/r2_{day}.log"] = body
+    files["data/logs/routines/last_status.json"] = (
+        '{"kind":"r2","verdict":"OK","exit_code":0,"kst":"' + _R1_DAYS[0] + ' 18:40:00",'
+        '"minutes":40,"log":"x","uncommitted":0,"scheduled":"17:40","late_min":0}')
+    return files
+
+
+def _KST_TS(day: str, hhmm: str) -> int:
+    """KST 'YYYY-MM-DD' + 'HH:MM' → epoch 초(커밋 시각 픽스처)."""
+    t = datetime.datetime.fromisoformat(f"{day}T{hhmm}:00") - datetime.timedelta(hours=9)
+    return int(t.replace(tzinfo=datetime.timezone.utc).timestamp())
+
+
+_CLOUD_TODAY = datetime.date.today()
+_CLOUD_PREP_ALL = set(_R1_DAYS)
+_CLOUD_REPS_OK = {f"report_v{i + 1}_{d}.md": _KST_TS(d, "17:20") for i, d in enumerate(_R1_DAYS)}
+# 보고서 2건이 장중(10:00) 커밋 = 마감 보고서가 아니다 · 1건은 다음 날 새벽 커밋(= 그날 마감 보고서로 인정)
+_CLOUD_REPS_BAD = dict(_CLOUD_REPS_OK, **{f"report_v1_{_R1_DAYS[0]}.md": _KST_TS(_R1_DAYS[0], "10:00"),
+                                          f"report_v2_{_R1_DAYS[1]}.md": _KST_TS(_R1_DAYS[1], "10:00")})
+_CLOUD_REPS_LATE = dict(_CLOUD_REPS_OK, **{f"report_v1_{_R1_DAYS[0]}.md": _KST_TS(_R1_DAYS[0], "23:50")})
+
 
 INJECTION_TESTS = [
     {
@@ -501,6 +602,8 @@ INJECTION_TESTS = [
             "docs/reports/report_v99_2026-08-25.md": _TRIM_REPORT,
         },
         "args": ("docs/reports/report_v99_2026-08-25.md",),
+        # ★[12/8] 보유 명단을 픽스처에 고정 — 실제 HOLDINGS를 읽던 탓에 삼성 매도(12/6) 뒤 이 주입 테스트가 깨졌다
+        "patch": {"HOLDINGS": {"005930.KS": ["삼성전자"]}},
     },
 
     {
@@ -1149,6 +1252,9 @@ INJECTION_TESTS = [
                          "미국 7: NVDA·VOO·GOOGL·ORCL·AVGO·SPCX·MU) — 정본 = HOLDINGS.\n",
         },
         "args": (),
+        # ★[12/8] clean 문서의 '9종목'과 짝인 명단을 고정(실보유 수가 바뀌어도 안 깨진다)
+        "patch": {"HOLDINGS": {t: [t] for t in ("005930.KS", "066570.KS", "NVDA", "VOO", "GOOGL",
+                                                "ORCL", "AVGO", "SPCX", "MU")}},
     },
     {
         "name": "check_low_star_action",
@@ -1318,6 +1424,7 @@ INJECTION_TESTS = [
         "violate": {"data/app/financials.json": json.dumps(_FIN_DOC(bad_suffix=True))},
         "clean":   {"data/app/financials.json": json.dumps(_FIN_DOC())},
         "args": (),
+        "patch": {"HOLDINGS": _FIN_HOLDINGS()},
     },
 
     # ════════════════════════════════════════════════════════════════════════════
@@ -1658,6 +1765,284 @@ INJECTION_TESTS = [
              "note": "[자동 대사 10/19 20:10 · 확정 · 정규장 기준(16:10 캡처)]"}]})},
         "args": (),
     },
+
+    # ── ★[2026-11-22 감사] 신규·확장 가드 ────────────────────────────────────────────
+    {
+        "name": "check_checkout_sync",
+        "desc": "origin/main에 더 높은 보고서가 있는데 로컬이 옛 판이면 FAIL로 잡는가(K1)",
+        "why": "11/20~11/22 K1 — 로컬 HEAD가 이틀 멈춘 동안 origin/main ref는 v141을 받아 신선했는데 세션 훅·validate는 "
+               "로컬 glob만 봐서 v140을 최신으로 안내했다. 그 위에서 쓴 보고서는 번호가 겹치거나 옛 판으로 되돌린다",
+        "pattern": r"origin/main에 보고서 v\d+가 있는데",
+        "violate": {}, "clean": {},
+        "args_violate": (_GS_STATE(origin_latest=143, local_latest=142, behind=3), {}),
+        "args_clean": (_GS_STATE(), {}),
+    },
+    {
+        "name": "check_checkout_sync",
+        "desc": "사람 커밋에 뒤처진 체크아웃을 WARN으로 잡는가(봇 시세 커밋만 뒤면 조용)",
+        "why": "K1 — git_sync가 안 돈 세션은 다른 세션·클라우드의 커밋을 못 본다. 봇(portfolio-desk-bot) 시세 커밋만 "
+               "뒤처진 건 판단에 영향이 적어 경보 피로만 만든다",
+        "pattern": r"사람 커밋 \d+",
+        "violate": {}, "clean": {},
+        "args_violate": (_GS_STATE(behind=4, behind_nonbot=2), {}),
+        "args_clean": (_GS_STATE(behind=4, behind_nonbot=0), {}),
+    },
+    {
+        "name": "check_checkout_sync",
+        "desc": "옛 판 위 수정으로 보존된 파일(git_sync kept)을 잡는가",
+        "why": "C1 — 낡은 워킹트리에서 고친 tasks.json을 그대로 커밋하면 업스트림이 바꾼 체결 기록을 되돌린다(11/22 실사고)",
+        "pattern": r"옛 판 위 수정으로 보존",
+        "violate": {}, "clean": {},
+        "args_violate": (_GS_STATE(kept={"data/app/tasks.json": "b" * 40}), {}),
+        "args_clean": (_GS_STATE(), {}),
+    },
+    {
+        "name": "check_checkout_sync",
+        "desc": "정본 경로를 건드린 로컬 커밋이 origin에 없으면 잡는가(커밋은 했는데 미푸시)",
+        "why": "AX-F-07 — Stop 훅은 미커밋만 봐서 커밋 직후엔 원격 반영 여부를 전혀 안 봤다. 다음 세션은 옛 상태로 시작한다",
+        "pattern": r"정본 경로를 건드린 로컬 커밋",
+        "violate": {}, "clean": {},
+        "args_violate": (_GS_STATE(ahead=1, ahead_canon=["docs/reports/report_v143_2026-11-25.md"]), {}),
+        "args_clean": (_GS_STATE(ahead=1, ahead_canon=[]), {}),
+    },
+    {
+        "name": "check_checkout_sync",
+        "desc": "정본 파일이 3시간 넘게 미커밋이면 WARN(FAIL 아님)으로 잡는가",
+        "why": "C8 — 체결 원장·보유 정본이 로컬에만 남아도 다음 세션·클라우드가 모른다. 공유 워킹트리라 다른 세션이 작업 중일 수 "
+               "있어 FAIL로 막지 않는다(검증자 지적)",
+        "pattern": r"정본 미커밋",
+        "violate": {}, "clean": {},
+        "args_violate": (_GS_STATE(), {"data/app/trades.jsonl": 5.2}),
+        "args_clean": (_GS_STATE(), {"data/app/trades.jsonl": 0.5}),
+    },
+    {
+        "name": "check_claude_map",
+        "desc": "데스크 에이전트 '- **Holdings**:' 줄에 판 종목이 남아 있으면 FAIL로 잡는가('정리(추적만)' 줄은 무시)",
+        "why": "11/22 감사 C3 — bigtech-platform-desk.md 'META, MSFT, AAPL, GOOGL, ORCL, NAVER' · power-physical 두산로보·현대차가 "
+               "두 달째 보유로 남아 데스크가 판 종목을 보유로 분석했다. check_claude_map은 CLAUDE.md 한 줄만 봤다",
+        "pattern": r"Holdings 줄에 보유 아닌 이름",
+        "violate": _AGENT_FILES(extra_bigtech="META, NAVER(035420.KS)"),
+        "clean": _AGENT_FILES(),
+        "args": (),
+    },
+    {
+        "name": "check_claude_map",
+        "desc": "ETF 외 보유 종목이 섹터 데스크 어느 Holdings 줄에도 없으면 WARN으로 잡는가",
+        "why": "11/22 감사 C3 — 보유 중인 SPCX는 섹터 분석 담당 데스크가 없었다(risk-desk 추격 예시 한 곳뿐)",
+        "pattern": r"보유 종목 담당 섹터 데스크 없음",
+        "violate": _AGENT_FILES(drop="SPCX"),
+        "clean": _AGENT_FILES(),
+        "args": (),
+    },
+    {
+        "name": "check_allocation_band",
+        "desc": "재량 칸(ORCL·SPCX) 합계가 5%를 넘으면 잡는가 — 4.5%는 깨끗해야 한다",
+        "why": "11/22 감사 B4 — ORCL 3.1 + SPCX 2.3 = 5.4%인데 CLAUDE.md가 'ⓔ 5% 칸은 기계 검사가 없다(사람이 본다)'고 적어 둔 "
+               "공백이었다. 다음 재량 매수가 한도 초과 상태에서 승인 없이 들어갈 수 있었다",
+        "pattern": r"재량 칸 상한 초과",
+        "violate": {}, "clean": {},
+        "args_violate": ({"pct": {"ORCL": 3.1, "SPCX": 2.3, "VOO": 27.3}},),
+        "args_clean": ({"pct": {"ORCL": 3.0, "SPCX": 1.5, "VOO": 27.3}},),
+    },
+    {
+        "name": "check_orphan_orders",
+        "desc": "보유 0주 종목에 살아 있는 매도 오더가 있으면 FAIL로 잡는가(MU 0.02주 잔여·지수 오더는 조용)",
+        "why": "11/22 감사 C2 — 11/20 두산로보 1주를 다 팔았는데 o-drb-trim-78k(register_policy always)가 '계획'으로 되살아나 "
+               "09:05 브리핑 재등록 목록에 올랐다. check_order_feasibility는 held를 만들고도 이 경우를 안 봤다",
+        "pattern": r"보유 0주 종목에 살아 있는 매도",
+        "violate": _ORPHAN_FILES("계획"),
+        "clean": _ORPHAN_FILES("✅ 체결 11/20 47,400원 · 15:18:04"),
+        "args": (),
+    },
+    {
+        "name": "check_orphan_orders",
+        "desc": "상태 문장 **중간**의 '체결'을 닫힘으로 읽지 않는가(머리 판정 · 배치1 요청)",
+        "why": "11/22 — 舊 _ORDER_CLOSED r'^\\s*⚪|종결|폐기|체결|취소'는 '^'가 ⚪에만 걸려 o-kr-proceeds-voo '계획 — 국내 매도 3건 체결 + "
+               "결제 후'를 닫힌 오더로 읽었다. 같은 구멍이면 판 종목의 살아 있는 매도도 '체결'이란 단어 하나로 빠진다",
+        "pattern": r"보유 0주 종목에 살아 있는 매도",
+        "violate": _ORPHAN_FILES("계획 — 11/20 1차 체결 확인 후 잔량 재주문", order_ticker="005380.KS"),
+        "clean": _ORPHAN_FILES("체결 — 11/20 254,500원", order_ticker="005380.KS"),
+        "args": (),
+    },
+    {
+        "name": "check_orphan_orders",
+        "desc": "알림 문구가 판 종목을 매도 대상으로 적으면 WARN — '①현대차 = 매도 완료' 이력 표기는 조용",
+        "why": "11/22 감사 A6 — 코스피 7,747 국내 트림 알림의 1순위가 11/20에 판 현대차였다(대상 재결정은 정훈 · 도구는 표지만)",
+        "pattern": r"알림 문구가 보유 0주 종목을 매도 대상으로",
+        "violate": _ORPHAN_FILES("✅ 체결", alert_action="룰6 ⓷ 국내 트림 착수 — ①현대차 1주 → ②그래도 남으면 삼성전자 1주"),
+        "clean": _ORPHAN_FILES("✅ 체결", alert_action="룰6 ⓷ 국내 트림 착수 — ①현대차 = 11/20 매도 완료 · 대상 재결정 대기"
+                                                    " → ②삼성전자 1주 트림"),
+        "args": (),
+    },
+    {
+        "name": "check_zone_alerts",
+        "desc": "미국 트랙 존 종목의 매수존 알림이 중복(2건+)이면 잡는가 — 👀 접근 알림은 세지 않는다",
+        "why": "11/22 감사 A9 — LLY·BRK-B가 '🎯 … (d278)'과 '… (d276)' 두 건씩 같은 레벨로 등록돼 같은 줄이 두 번 나갔다. "
+               "한쪽 레벨만 고치면 존 판정(min)과 알림 문구가 갈린다",
+        "pattern": r"매수존 알림 \d+건 중복",
+        "violate": _ZONE_ALERTS(dup="LLY"),
+        "clean": _ZONE_ALERTS(),
+        "args": (),
+    },
+    {
+        "name": "check_zone_alerts",
+        "desc": "미국 트랙 존 종목에 매수존 알림이 0건이면(존 미배선) 잡는가",
+        "why": "A9 — 존은 portfolio.json alerts(below)가 정본이다(tranche_rules._us_zone_levels). 알림이 빠지면 존 자체가 사라진다",
+        "pattern": r"매수존 알림\(below\)이 없다",
+        "violate": _ZONE_ALERTS(drop="CDNS"),
+        "clean": _ZONE_ALERTS(),
+        "args": (),
+    },
+    {
+        "name": "check_routine_health",
+        "desc": "런처가 BILLING(구독 결제 연체)을 남기면 결제 확인 문구로 잡는가",
+        "why": "11/22 감사 C6·D3 — 11/10~11/18 R1·R2 9건이 '원인 없는 FAILED 0분'으로만 보였고 원인(결제 연체) 확정은 8일 뒤 "
+               "사람이 했다. 그 사이 보고서 0편·prep 7거래일 공백",
+        "pattern": r"구독 결제 문제\(payment past due\)",
+        "violate": {'data/logs/routines/last_status.json':
+                    '{"kind":"r2","verdict":"BILLING","exit_code":1,"kst":"' + _TODAY_KST + ' 17:40:09",'
+                    '"minutes":0,"log":"x","cause":"Claude Code can\'t use your Claude subscription · payment is past due",'
+                    '"scheduled":"17:40","late_min":0}'},
+        "clean": {'data/logs/routines/last_status.json':
+                  '{"kind":"r2","verdict":"OK","exit_code":0,"kst":"' + _TODAY_KST + ' 18:40:00",'
+                  '"minutes":40,"log":"x","scheduled":"17:40","late_min":0}'},
+        "args": (),
+    },
+    {
+        "name": "check_routine_health",
+        "desc": "verdict가 FAILED여도 cause에 결제 사인이 있으면 결제로 분류하는가(런처 舊판 호환)",
+        "why": "C6 — 런처가 BILLING을 모르는 舊판이어도 cause/로그 문구는 남는다. FAILED 한 줄로는 정훈이 할 행동(결제)이 안 보인다",
+        "pattern": r"구독 결제 문제",
+        "violate": {'data/logs/routines/last_status.json':
+                    '{"kind":"r1","verdict":"FAILED","exit_code":1,"kst":"' + _TODAY_KST + ' 10:00:09",'
+                    '"minutes":0,"log":"x","cause":"로그: Claude Code can\'t use your Claude subscription, usually because a payment is past due",'
+                    '"scheduled":"10:00","late_min":0}'},
+        "clean": {'data/logs/routines/last_status.json':
+                  '{"kind":"r1","verdict":"FAILED","exit_code":1,"kst":"' + _TODAY_KST + ' 10:00:09",'
+                  '"minutes":0,"log":"x","cause":"토큰 한도 · 로그: You\'ve hit your 5-hour limit","scheduled":"10:00","late_min":0}'},
+        "args": (),
+    },
+    {
+        "name": "check_routine_health",
+        "desc": "R2가 연속 실패하면 일별 로그로 잡는가('오늘 보고서 이미 있음' 정상 생략은 성공)",
+        "why": "11/22 감사 C6 — R2 11/10·11·12·13·17·18 6회가 전부 FAILED 0분이었는데 연속 검사는 R1에만 있었다. "
+               "last_status.json 한 장은 R1·R2가 번갈아 덮어써 연속 실패가 안 보인다",
+        "pattern": r"R2 무인 보고서가 최근",
+        "violate": _R2_LOGS(["BILLING", "BILLING", "OK", "FAILED", "OK"]),
+        "clean": _R2_LOGS(["OK", "EXISTS", "REPORT_EXISTS", "OK", "FAILED"]),
+        "args": _R1_TODAY,
+    },
+    {
+        "name": "check_cloud_output",
+        "desc": "클라우드 C2 prep이 최근 5거래일 중 2일 이상 없으면 잡는가",
+        "why": "11/22 감사 D4 — prep 10/15~10/26 7거래일·11/10~11/18 공백이 연속 일수로 세어진 적이 없다. 런처가 그날그날 "
+               "'C2 prep 없음'을 카톡에 실었을 뿐 산출물 기준 감시는 R1·R3에만 있었다",
+        "pattern": r"C2 prep\(docs/prep",
+        "violate": {}, "clean": {},
+        "args_violate": (_CLOUD_TODAY, 5, (set(_R1_DAYS[2:]), _CLOUD_REPS_OK, "픽스처")),
+        "args_clean": (_CLOUD_TODAY, 5, (_CLOUD_PREP_ALL, _CLOUD_REPS_OK, "픽스처")),
+    },
+    {
+        "name": "check_cloud_output",
+        "desc": "장중(15:30 전)에 커밋된 보고서를 그날 마감 보고서로 세지 않는가",
+        "why": "D4 — 무인 R2 판정과 같은 기준(run_routine.ps1 10/16: 첫 커밋 ≥ 15:30 KST만 오늘 보고서). 장중 보고서는 마감 수급·종가가 없다",
+        "pattern": r"15:30 이후 마감 보고서",
+        "violate": {}, "clean": {},
+        "args_violate": (_CLOUD_TODAY, 5, (_CLOUD_PREP_ALL, _CLOUD_REPS_BAD, "픽스처")),
+        "args_clean": (_CLOUD_TODAY, 5, (_CLOUD_PREP_ALL, _CLOUD_REPS_LATE, "픽스처")),
+    },
+    {
+        "name": "check_coverage",
+        "desc": "주말을 낀 신선한 층을 stale로 올리지 않는가(거래일 기준) — 진짜 3거래일 정지는 여전히 FAIL",
+        "why": "11/22 감사 D9 — 舊 달력일 계산은 금요일 stocks.json을 일요일·월요일에 '2~3일 경과 FAIL'로 올려 주말마다 거짓 FAIL "
+               "4건을 냈다(경보 피로가 D2 같은 진짜 stale을 묻는다). clean = 월요일에 금요일 값, violate = 월요일에 수요일 값",
+        "pattern": r"\[레이어 stale\] stocks\.json",
+        "violate": {"data/app/stocks.json": json.dumps({"as_of": "2026-11-18 17:00", "updated": "2026-11-18"})},
+        "clean": {"data/app/stocks.json": json.dumps({"as_of": "2026-11-20 17:00", "updated": "2026-11-20"})},
+        "args": (datetime.date(2026, 11, 23),),
+    },
+    {
+        "name": "check_history_cache",
+        "desc": "매도 종목(거래 이력) 일봉 캐시가 멈추면 잡는가 — '정리 대상 고아'로 분류하지 않는다",
+        "why": "11/22 감사 A1 — 11/20 매도한 NAVER·현대차·두산로보·TSLA 캐시가 11/19에 동결됐는데 이 검사는 그 파일을 "
+               "'추적목록 밖 — 정리 대상'으로 분류해 삭제를 권하고 정지 검사에서 뺐다. 룰7 '가만히' 다리·매도 기여가 동결가로 계산된다",
+        "pattern": r"매도 종목\(거래 이력|추적목록 밖 잔존 파일 1개 — 454910",
+        "violate": {
+            ".claude/skills/portfolio-desk/portfolio.json":
+                json.dumps({"holdings": {"kr": [{"ticker": "005930.KS"}]}}, ensure_ascii=False),
+            "data/app/trades.jsonl": json.dumps({"date": "2026-11-20", "ticker": "454910.KS", "side": "sell",
+                                                 "shares": 1.0}) + "\n",
+            "data/history/005930.KS.csv": _CSV(_DAYS_AGO(0)),
+            "data/history/454910.KS.csv": _CSV(_DAYS_AGO(9)),
+        },
+        "clean": {
+            ".claude/skills/portfolio-desk/portfolio.json":
+                json.dumps({"holdings": {"kr": [{"ticker": "005930.KS"}]}}, ensure_ascii=False),
+            "data/app/trades.jsonl": json.dumps({"date": "2026-11-20", "ticker": "454910.KS", "side": "sell",
+                                                 "shares": 1.0}) + "\n",
+            "data/history/005930.KS.csv": _CSV(_DAYS_AGO(0)),
+            "data/history/454910.KS.csv": _CSV(_DAYS_AGO(0)),
+        },
+        "args": (),
+    },
+    {
+        "name": "check_lapsed_holds",
+        "desc": "상태 머리의 '✅ 체결'은 닫힘, 문장 중간의 '체결'은 살아 있음으로 읽는가(배치1 요청)",
+        "why": "11/22 — 舊 _ORDER_CLOSED가 '계획 — … 체결 확인 후 재판정'을 닫힌 오더로 읽어 만기 지난 기한부 홀드가 감시에서 빠질 수 있었다",
+        "pattern": r"기한부 홀드 만기 \d+일 경과",
+        "violate": {"data/app/tasks.json": json.dumps({"orders": [
+            {"id": "o-x-hold", "label": "[기한부] 테스트", "action": "홀드(기한부 재검토)",
+             "status": "계획 — 11/20 1차 체결 확인 후 재판정", "expires": "2026-11-21"}]}, ensure_ascii=False)},
+        "clean": {"data/app/tasks.json": json.dumps({"orders": [
+            {"id": "o-x-hold", "label": "[기한부] 테스트", "action": "홀드(기한부 재검토)",
+             "status": "✅ 체결 11/20 — 잔량 0", "expires": "2026-11-21"}]}, ensure_ascii=False)},
+        "args": (datetime.date(2026, 11, 25),),
+    },
+    {
+        "name": "check_order_cards",
+        "desc": "문장 중간 '체결'이 든 살아 있는 신규 매수도 카드 검사에 넣는가(머리 판정)",
+        "why": "11/22 — 舊 _ORDER_DONE이 '계획 — 국내 매도 3건 체결 + 결제 후 매수'를 끝난 오더로 읽어 카드 검사에서 뺐다",
+        "pattern": r"논지 카드 누락",
+        "violate": {"data/app/tasks.json": json.dumps({"orders": [
+            {"id": "o-x", "ticker": "NVDA", "action": "매수", "date": "2026-11-21",
+             "status": "계획 — 국내 매도 3건 체결 + 결제(T+2) 후 매수"}]}, ensure_ascii=False)},
+        "clean": {"data/app/tasks.json": json.dumps({"orders": [
+            {"id": "o-x", "ticker": "NVDA", "action": "매수", "date": "2026-11-21", "status": "체결 — 11/24"}]},
+            ensure_ascii=False)},
+        "args": (),
+    },
+    {
+        "name": "check_repealed_rules",
+        "desc": "폐기된 폰창 '17:30~20:50'이 현행처럼 적히면 잡는가 — '(舊 …)' 이력 줄은 조용",
+        "why": "11/22 감사 AX-F-01 — 9/3 '평일 상시 보유'로 바뀐 폰창이 risk-desk·macro-desk·us-market-desk·SKILL·routines에 "
+               "현행 제약으로 남아 데스크가 '20:50 이후 대응 불가' 전제로 베이킹 권고를 냈다",
+        "pattern": r"폐기된 룰이 현행처럼 적혀 있다 — 폰창",
+        "violate": {"docs/routines.md": "# routines\n> 시각은 KST. 정훈 폰 가용 = 평일 17:30~20:50 / 주말 09:00~20:50.\n"},
+        "clean": {"docs/routines.md": "# routines\n- (舊 [6/25]: 평일 17:30~20:50 — 9/3 폐기) 현행 = 평일 상시·주말 제외\n"},
+        "args": (),
+    },
+    {
+        "name": "check_repealed_rules",
+        "desc": "삭제된 'GOOGL 18% → VOO' 단계가 현행 순서로 적히면 잡는가",
+        "why": "11/22 감사 B8 — d284(11/20)가 GOOGL 단계를 지웠는데 crash_tf ⓕ·master가 '잔액은 GOOGL 18% → VOO'를 현행처럼 적었다. "
+               "회차 잔액을 기록하는 PM이 따르면 삭제된 단계를 다시 제안한다(GOOGL은 18% 초과)",
+        "pattern": r"폐기된 룰이 현행처럼 적혀 있다 — 미국 트랙 'GOOGL 18%",
+        "violate": {"docs/master.md": "# m\n> ⚠️ 미국 트랙 매수 순서(GEV → ANET → CDNS → GOOGL 18% → VOO, d205)는 안 바꿨다.\n"},
+        "clean": {"docs/master.md": "# m\n> 회차 잔액은 VOO(★11/20 d284 — 舊 GOOGL 18% → VOO 단계 삭제).\n"},
+        "args": (),
+    },
+    {
+        "name": "check_repealed_rules",
+        "desc": "'사다리 전면 정지'가 현행 하드플로어로 적히면 잡는가 — 같은 줄 다른 구절의 '舊'에 면제되지 않는다",
+        "why": "11/22 감사 B7 — desk_playbook '현행 하드 플로어 = … → 사다리 전면 정지.** 舊 7,500 안전핀의 역할을 여기가 승계'는 "
+               "舊가 7,500에 붙은 말인데 줄 단위 판정이 사다리까지 면제했다(사다리는 10/1 d223 폐지 · 현행 = 그 회차 연기)",
+        "pattern": r"폐기된 룰이 현행처럼 적혀 있다 — '사다리 전면 정지'",
+        "violate": {"docs/desk_playbook.md": "# p\n  · ✅ **현행 하드 플로어 = S&P500 폭풍 ≥70%ile → 사다리 전면 정지.** "
+                                            "舊 7,500 안전핀의 역할을 여기가 승계.\n"},
+        "clean": {"docs/desk_playbook.md": "# p\n  · ✅ **현행 하드 플로어 = S&P500 폭풍 ≥70%ile → 국내·미국 트랙 그 회차 연기.** "
+                                          "(舊 사다리 전면 정지는 10/1 d223 폐지)\n"},
+        "args": (),
+    },
 ]
 
 
@@ -1671,14 +2056,17 @@ def _make_root(files: dict[str, str]) -> str:
     return tmp
 
 
-def _run_check(check_name: str, files: dict, args: tuple) -> list[str]:
+def _run_check(check_name: str, files: dict, args: tuple, patch: dict | None = None) -> list[str]:
     """임시 ROOT에서 check 하나를 돌리고 FAIL+WARN 메시지를 돌려준다."""
     import validate_report as V
     tmp = _make_root(files)
     old_root = V.ROOT
     old_fails, old_warns = list(V.FAILS), list(V.WARNS)
+    old_attrs = {k: getattr(V, k) for k in (patch or {})}
     try:
         V.ROOT = tmp
+        for k, v in (patch or {}).items():
+            setattr(V, k, v)
         V.FAILS.clear()
         V.WARNS.clear()
         fn = getattr(V, check_name, None)
@@ -1691,6 +2079,8 @@ def _run_check(check_name: str, files: dict, args: tuple) -> list[str]:
         return list(V.FAILS) + list(V.WARNS)
     finally:
         V.ROOT = old_root
+        for k, v in old_attrs.items():
+            setattr(V, k, v)
         V.FAILS.clear(); V.FAILS.extend(old_fails)
         V.WARNS.clear(); V.WARNS.extend(old_warns)
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1728,8 +2118,8 @@ def run_injection_tests() -> list[dict]:
                         "why": t.get("why", ""), "msg": f"미실행: {unmet}"})
             continue
         # ★[10/12] 인자로 데이터를 받는 가드(check_debt_integrity 등)는 위반·정상이 인자에서 갈린다.
-        got_v = _run_check(t["name"], t["violate"], t.get("args_violate", t.get("args", ())))
-        got_c = _run_check(t["name"], t["clean"], t.get("args_clean", t.get("args", ())))
+        got_v = _run_check(t["name"], t["violate"], t.get("args_violate", t.get("args", ())), t.get("patch"))
+        got_c = _run_check(t["name"], t["clean"], t.get("args_clean", t.get("args", ())), t.get("patch"))
         if got_v == ["__MISSING__"]:
             out.append({"guard": t["name"], "ok": None, "desc": t["desc"],
                         "msg": "validate_report에 해당 check 없음(이름 변경?)"})

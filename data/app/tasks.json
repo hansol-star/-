@@ -121,7 +121,8 @@
    {
     "id": "t1207-login",
     "added": "2026-12-06",
-    "done": false,
+    "done": true,
+    "done_note": "12/8 23:55 로그인 확인(auth status loggedIn true · claude.ai · pro). R1 실행 성공 여부는 12/9 10:00 로그로 확인",
     "text": "[정훈] PC 터미널에서 claude 실행 → /login (R1 12/2·3·7·8 로그인 만료 · 안 하면 10:00 또 실패)"
    }
   ],

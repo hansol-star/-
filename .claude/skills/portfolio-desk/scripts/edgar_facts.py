@@ -55,7 +55,12 @@ CACHE_DIR = os.path.join(ROOT, "data", "financials")
 CIK_MAP = os.path.join(CACHE_DIR, "_cik_map.json")
 
 # SEC는 식별 가능한 User-Agent를 요구한다(없으면 403). 연락처 포함이 SEC 권고.
-UA = "Jeonghun Portfolio Desk (contact: dpm5bfb6k9@privaterelay.appleid.com)"
+# ★[12/9 수정] 舊 UA에 정훈 개인 이메일이 하드코딩돼 있었다 — 범용 연락처로 교체,
+# 필요하면 EDGAR_CONTACT_UA 환경변수로 재정의(개인정보를 코드에 박지 않는다).
+UA = os.environ.get(
+    "EDGAR_CONTACT_UA",
+    "Jeonghun Portfolio Desk (contact: research-bot@example.com)",
+)
 SEC_PACE = 0.15  # SEC 권고 10 req/s 이하
 
 # ★[2026-11-22 감사 A3] 舊 `US_HOLDINGS`는 손으로 박은 9종목(AAPL·MSFT·ANET·META = 매도 · SPCX 없음)이

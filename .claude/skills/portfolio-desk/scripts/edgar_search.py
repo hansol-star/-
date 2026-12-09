@@ -67,7 +67,12 @@ except ImportError:  # 단독 실행 폴백
 
 # SEC는 **연락처가 든** User-Agent를 요구한다 — 없거나 형식이 어긋나면 전 요청 403.
 # edgar_facts.py·insider_us.py와 같은 문자열을 쓴다(한 곳에서 막히면 전부 같이 막히도록 = 진단 단순화).
-UA = "Jeonghun Portfolio Desk (contact: dpm5bfb6k9@privaterelay.appleid.com)"
+# ★[12/9 수정] 舊 UA에 정훈 개인 이메일이 하드코딩돼 있었다 — 범용 연락처로 교체,
+# 필요하면 EDGAR_CONTACT_UA 환경변수로 재정의(개인정보를 코드에 박지 않는다).
+UA = os.environ.get(
+    "EDGAR_CONTACT_UA",
+    "Jeonghun Portfolio Desk (contact: research-bot@example.com)",
+)
 FTS_URL = "https://efts.sec.gov/LATEST/search-index"
 SUB_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
 DOC_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{doc}"

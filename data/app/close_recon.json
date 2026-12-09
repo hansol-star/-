@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "run_at": "2026-12-09 16:36",
+ "run_at": "2026-12-09 20:10",
  "status": "ok",
  "notes": [
   "일봉 캐시 날짜 불일치(개정창 밖) — 캐시 구멍 0건 · 캐시에만 있는 날짜 4건 (예: CL=F 2026-11-26, BZ=F 2026-11-26, DX-Y.NYB 2026-11-26) · `history_backfill.py --audit-yahoo 30`로 확인",
@@ -38,10 +38,18 @@
   "at": "16:36",
   "src": "네이버 시장수급 16:36 — 정규장 근사(16:00 애프터마켓 시작 뒤 수 분이 섞일 수 있다) · KRX 원본 미대조"
  },
- "integrated": null,
+ "integrated": {
+  "foreign": -9306,
+  "inst": -3592,
+  "indiv": 3409,
+  "at": "20:10",
+  "final": true,
+  "src": "네이버 시장수급 20:10 — 정규장+애프터마켓 통합(애프터 종료 뒤 최종) · KRX 원본 미대조"
+ },
  "basis": "regular",
- "grade": "잠정(1차)",
- "flows_action": "added",
+ "grade": "확정",
+ "after_market_foreign": -112,
+ "flows_action": "updated",
  "streak": {
   "days": 4,
   "side": "매도",
@@ -54,8 +62,8 @@
  "pending_nulls": [],
  "history_audit": {
   "days": 7,
-  "checked": 91,
-  "unresolved": 0,
+  "checked": 87,
+  "unresolved": 4,
   "adjusted": 0,
   "error": null,
   "no_key": false,

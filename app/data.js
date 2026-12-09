@@ -1,33 +1,33 @@
 // 자동 생성 — build_app_data.py. 직접 수정 금지.
 window.APP_DATA = {
-  "generated_at": "2026-12-09 05:35 KST",
+  "generated_at": "2026-12-09 13:57 KST",
   "as_of": "2026-12-08 18:12",
   "source_report": "docs/reports/report_v152_2026-12-08-r2.md",
   "offline": false,
   "fx": {
-    "usdkrw": 1319.1
+    "usdkrw": 1318.28
   },
   "totals": {
-    "assets_krw": 5366944,
-    "stocks_value_krw": 5046900,
+    "assets_krw": 5357313,
+    "stocks_value_krw": 5037468,
     "cash_krw": 17,
     "cash_usd": 242.61,
-    "cash_usd_krw": 320027,
-    "day_change_krw": -3675,
-    "day_change_pct": -0.07,
-    "total_pnl_krw": -1552300,
-    "total_pnl_pct": -23.52
+    "cash_usd_krw": 319828,
+    "day_change_krw": -12080,
+    "day_change_pct": -0.24,
+    "total_pnl_krw": -1561732,
+    "total_pnl_pct": -23.67
   },
   "safety": {
-    "price": 5328.41,
-    "change_pct": 2.0,
+    "price": 5268.52,
+    "change_pct": -1.12,
     "rule": "원화 6개월 균등 분할",
     "drawdown_pct": -41.5,
     "trigger_pct": -20.0,
     "peak": 9114.55,
     "peak_date": "2026-06-22",
     "halted": true,
-    "floor_note": "🚨 S&P500 폭풍 96%ile ≥70 = **글로벌 확산** → 국내·미국 트랙 회차 연기(하드플로어) · 장중 잠정 — 2026-12-08 세션 미확정 봉 포함 · 확정 97%ile(2026-12-07)",
+    "floor_note": "🚨 S&P500 폭풍 96%ile ≥70 = **글로벌 확산** → 국내·미국 트랙 회차 연기(하드플로어)",
     "cap_krw": 0,
     "spent_krw": 0,
     "base_krw": 17,
@@ -53,7 +53,7 @@ window.APP_DATA = {
       "skipped": [],
       "spent_krw": 0,
       "halted": true,
-      "halt_why": "🚨 S&P500 폭풍 96%ile ≥70 = **글로벌 확산** → 국내·미국 트랙 회차 연기(하드플로어) · 장중 잠정 — 2026-12-08 세션 미확정 봉 포함 · 확정 97%ile(2026-12-07)",
+      "halt_why": "🚨 S&P500 폭풍 96%ile ≥70 = **글로벌 확산** → 국내·미국 트랙 회차 연기(하드플로어)",
       "policy_usd": true,
       "status": "policy_usd",
       "allowed_krw": 0,
@@ -65,38 +65,38 @@ window.APP_DATA = {
     {
       "label": "코스피",
       "ticker": "^KS11",
-      "price": 5328.41,
-      "change_pct": 2.0
+      "price": 5268.52,
+      "change_pct": -1.12
     },
     {
       "label": "코스닥",
       "ticker": "^KQ11",
-      "price": 729.53,
-      "change_pct": 3.15
+      "price": 724.23,
+      "change_pct": -0.73
     },
     {
       "label": "S&P500",
       "ticker": "^GSPC",
-      "price": 7260.41,
-      "change_pct": 0.52
+      "price": 7257.08,
+      "change_pct": 0.48
     },
     {
       "label": "나스닥",
       "ticker": "^IXIC",
-      "price": 24032.258,
-      "change_pct": 0.87
+      "price": 24026.105,
+      "change_pct": 0.84
     },
     {
       "label": "다우",
       "ticker": "^DJI",
-      "price": 50733.09,
-      "change_pct": 0.62
+      "price": 50738.8,
+      "change_pct": 0.63
     },
     {
       "label": "필라델피아반도체",
       "ticker": "^SOX",
-      "price": 8952.211,
-      "change_pct": -0.44
+      "price": 8933.823,
+      "change_pct": -0.65
     }
   ],
   "alerts": [
@@ -109,7 +109,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[급락 TF] 해제 게이트 조건① 점등 — docs/crash_tf.md §5 판정(②외인 순매수 재개 ③유가/이란 진정과 동시충족 + 2거래일 유지 시에만 해제). 부분 충족은 액션 아님",
-      "price": 5328.41,
+      "price": 5268.52,
       "fired": false
     },
     {
@@ -121,7 +121,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[급락 TF] S2 악화 국면 공식 진입(crash_tf.md §3-S2) — 방어 극대화·여전히 안 산다. 반대매매 연쇄·엔캐리 청산·레버리지ETF 재귀투매 감시 강화",
-      "price": 5328.41,
+      "price": 5268.52,
       "fired": true
     },
     {
@@ -133,7 +133,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[급락 TF] 유가 쇼크 전 수준(7/11 종가 71.41) 복귀 = 조건③ 프록시 점등(crash_tf.md §5) — 이란 헤드라인 완화 여부 PM 판단 병기 후 게이트 판정",
-      "price": 82.12,
+      "price": 82.4,
       "fired": false
     },
     {
@@ -145,7 +145,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "🔁 외인 순매수 전환 = crash_tf §5 해제 게이트②(2거래일+ 연속 순매수) 판정 재료. flows.json 기계평가 — 발동 1일은 조짐일 뿐(d119 whipsaw 5회). [9/29 정리] 舊 문구의 '반전트리거 setup·삼성 295~305k 존'은 폐기 기준이라 삭제",
-      "price": 44.6,
+      "price": 44.4363,
       "fired": null
     },
     {
@@ -157,7 +157,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "📉→📈 최근5일 매도강도가 직전5일 대비 20%+ 축소 = 전환 조짐(정훈 7/2: 매도만 보지 말고 매수량 느는지 확인). 조짐 단계부터 워치 강화·현금 준비",
-      "price": 44.6,
+      "price": 44.4363,
       "fired": null
     },
     {
@@ -169,7 +169,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[9/29 정리] 경제사냥꾼 셋업(setup-ktg-0626)은 dropped. ★[11/22 감사 B8 정정] 국내 신규 매수를 막는 건 룰6이 아니라 d284 안 C(11/20 정훈 승인) — 국내 트랙 집행 0원·원화는 달러로(tranche_rules status policy_usd). 도달 시 워치 재평가 알림만. 국내 매수 재개는 정훈 승인으로 정책(KR_KRW_TO_USD)을 끈 뒤 딥다이브 후 편입 검토 (id의 '룰6'은 알림 중복방지 키라 그대로 둔다 · 舊 문구 = '룰6(국내 >22%) 동안 국내 신규 매수 불가')",
-      "price": 168000.0,
+      "price": 168100.0,
       "fired": false
     },
     {
@@ -181,7 +181,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[11/9 정훈 승인 d272 — 舊 $900(9/17 d191 · 근거 MA200 $898·지지 $896 소멸) 대체] 상한 $880 = 12M 목표 밴드 하단(target_reset 공식 · 컨센 $1,182.83 · k 0.35 · 중심 $1,040 · 11/9 동결). 하단 없음 — 더 빠지면 더 싸게 산다. 재계산은 컨센 평균 ±5%(<$1,124·>$1,242)·FY27 EPS ±5%(<$24.55·>$27.13)·4Q 실적 때만(가격으로는 안 바꾼다). 집행: 1주 > 회차 금액이라 회차 전액 소수점 시장가(d235 ③) · 다음 회차 = 직전 회차 체결 세션 +1개월(d251 — 3회차 12/6 이후) · 하드플로어(S&P 폭풍 ≥70%ile)면 연기 · 당일 +3% 이상 반등이면 다음 날(룰3) · 장전 -5% 이상 갭이면 다음 날 · **ANET 예약이 걸려 있으면 그것부터 취소한 뒤** 집행(한 번에 한 종목). 순위 제외(존과 별개) = 4Q 수주잔고 QoQ 감소·FY27 EPS 30일 리비전 하향 우세·룰2 2/3+. 익절 후보(룰4) = $1,040. 자동 집행 아님. 정본 docs/research/gev_zone_2026-11-09.md",
-      "price": 737.38,
+      "price": 739.55,
       "fired": true
     },
     {
@@ -193,7 +193,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[9/17 정훈 승인 d191] 매수 우선순위 ③ 눌림존 $180~190 진입. GEV 다음 순서. TTM PER 64배로 역사 상단 — 분할 필수. 자동 집행 아님. ★[10/12 d235] 상시 지정가 예약 = 1주 @$190(회차 금액 안의 유일한 정수 예약). 체결되면 그 회차 끝, 잔액은 같은 날 GOOGL 18%→VOO. 장전 -5% 이상 갭이면 취소.",
-      "price": 194.265,
+      "price": 193.62,
       "fired": false
     },
     {
@@ -205,7 +205,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[9/30 d220 정훈 승인] 미국 트랙 매수 우선순위 ④ 편입. $300~315(지지 $324 터치6 이탈 시) 도달 = 그 달 미국 트랙 회차에서 GEV·ANET 다음 순위로 매수 후보. 추격 금지(룰3). ⭐4/70·컨센 $405. ★[10/12 d235] 상시 감시(알림) — ANET 예약이 회차를 쓰므로 동시 예약 안 함. ANET보다 먼저 닿으면 ANET 예약 취소 후 CDNS 1주 지정가 $315.",
-      "price": 305.79,
+      "price": 307.0,
       "fired": true
     },
     {
@@ -217,7 +217,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[11/19 정훈 승인 d278 \"편입 승인\"] 미국 트랙 매수 우선순위 ⑤ 편입(CDNS 다음 · GOOGL 앞). 분산 후보 — ρ포트 -0.12(보유·워치 중 음의 상관 2종 중 하나) · 실효 분산 2.48종목. 상한 $1,156 = 12M 밴드 하단(v138 재판정). 존 밖에선 사지 않는다(잔액은 GOOGL 18%→VOO 그대로). 1주 > 회차 금액이라 회차 전액 소수점 시장가 · 하드플로어(S&P 폭풍 ≥70%ile)면 연기 · d251 회차 간격 · 룰3. ⭐3/68 · 컨센 $1,469. 자동 집행 아님.",
-      "price": 1427.775,
+      "price": 1424.1,
       "fired": false
     },
     {
@@ -229,7 +229,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[11/19 정훈 승인 d278 \"편입 승인\"] 미국 트랙 매수 우선순위 ⑥ 편입(LLY 다음 · GOOGL 앞). 분산 후보 — ρ포트 -0.13 · 변동성 14%(VOO 13%와 동급). 상한 $500 = MA200 근처(밴드 산식 부적합 — 컨센 $565·3명). 존 밖에선 사지 않는다. 1주 ≤ 회차 금액이면 1주 지정가(추격 상한 = min($500, 전일 종가×1.03)), 아니면 소수점 시장가 · 하드플로어 연기 · d251 · 룰3. ⭐3/66. 자동 집행 아님.",
-      "price": 577.15,
+      "price": 577.37,
       "fired": false
     },
     {
@@ -241,7 +241,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[11/18 d276] 컨센 $658 · k 0.45 중심 $588의 0.8배. 미국 트랙 순서 밖 → 알림만 · 추격 금지(룰3)",
-      "price": 418.675,
+      "price": 418.96,
       "fired": true
     },
     {
@@ -253,7 +253,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[11/18 d276] 컨센 $587 기준 밴드 하단. 현재 $359.69 = 존 안 · 미국 트랙 순서 밖 → 알림만",
-      "price": 338.765,
+      "price": 337.64,
       "fired": true
     },
     {
@@ -265,7 +265,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[10/12 d235] 매수존 약 5% 앞. 예약·알림 상태 점검 — 실적·이벤트 갭(-5% 이상)으로 내려오는 중이면 예약 취소하고 소화 후 판단(룰3). 하드플로어(S&P 폭풍 ≥70%ile) 여부 확인.",
-      "price": 194.265,
+      "price": 193.62,
       "fired": true
     },
     {
@@ -277,7 +277,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[10/12 d235 · 11/9 d272 존 $880에 맞춰 $945→$925] 매수존 약 5% 앞. 예약·알림 상태 점검 — 실적·이벤트 갭(-5% 이상)으로 내려오는 중이면 예약 취소하고 소화 후 판단(룰3). 하드플로어(S&P 폭풍 ≥70%ile) 여부 확인.",
-      "price": 737.38,
+      "price": 739.55,
       "fired": true
     },
     {
@@ -289,7 +289,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[10/12 d235] 매수존 약 5% 앞. 예약·알림 상태 점검 — 실적·이벤트 갭(-5% 이상)으로 내려오는 중이면 예약 취소하고 소화 후 판단(룰3). 하드플로어(S&P 폭풍 ≥70%ile) 여부 확인.",
-      "price": 305.79,
+      "price": 307.0,
       "fired": true
     },
     {
@@ -301,7 +301,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[11/18 d276] 재편입 — 12M 밴드 하단 $462(컨센 $636). 미국 트랙 순서 밖 → 알림만 · 추격 금지",
-      "price": 476.89,
+      "price": 476.88,
       "fired": false
     },
     {
@@ -313,7 +313,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[11/18 d276] AMAT 대체 — 밴드 하단 $235(현재 존 안) · 하드플로어 · 순서 밖 → 알림만",
-      "price": 189.84,
+      "price": 188.965,
       "fired": true
     },
     {
@@ -325,7 +325,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[11/18 d276] AI 전력·냉각 2번 — 밴드 하단 $216(현재 존 안) · 하드플로어 · 순서 밖 → 알림만",
-      "price": 178.15,
+      "price": 178.85,
       "fired": true
     },
     {
@@ -337,7 +337,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[11/18 d276] 국내 분산 후보(ρ +0.03) — MA200 근처 190,000원 · 국내 트랙 재개 시만",
-      "price": 219500.0,
+      "price": 221500.0,
       "fired": false
     }
   ],
@@ -349,11 +349,11 @@ window.APP_DATA = {
       "currency": "USD",
       "shares": 6.4519,
       "cost": 192.341441,
-      "price": 129.775,
-      "change_pct": -0.84,
-      "value_krw": 1104476,
-      "pnl_pct": -32.53,
-      "pnl_krw": -708454,
+      "price": 129.86,
+      "change_pct": -0.77,
+      "value_krw": 1104513,
+      "pnl_pct": -32.48,
+      "pnl_krw": -708417,
       "outlook": "core",
       "stars": 4,
       "score": 76,
@@ -488,7 +488,7 @@ window.APP_DATA = {
         150.57,
         138.81,
         130.87,
-        129.78
+        129.86
       ],
       "sector": "반도체·AI",
       "margins": [
@@ -523,11 +523,11 @@ window.APP_DATA = {
       "currency": "USD",
       "shares": 1.79243,
       "cost": 668.357145,
-      "price": 666.35,
-      "change_pct": 0.52,
-      "value_krw": 1575514,
-      "pnl_pct": -0.3,
-      "pnl_krw": -174620,
+      "price": 665.88,
+      "change_pct": 0.45,
+      "value_krw": 1573424,
+      "pnl_pct": -0.37,
+      "pnl_krw": -176710,
       "outlook": "core",
       "stars": 4,
       "score": null,
@@ -627,7 +627,7 @@ window.APP_DATA = {
         679.48,
         669.37,
         662.89,
-        666.35
+        665.88
       ],
       "sector": "지수ETF",
       "margins": [],
@@ -640,11 +640,11 @@ window.APP_DATA = {
       "currency": "USD",
       "shares": 4.137595,
       "cost": 329.362571,
-      "price": 285.7,
-      "change_pct": -0.71,
-      "value_krw": 1559322,
-      "pnl_pct": -13.26,
-      "pnl_krw": -431547,
+      "price": 284.55,
+      "change_pct": -1.11,
+      "value_krw": 1552080,
+      "pnl_pct": -13.61,
+      "pnl_krw": -438789,
       "outlook": "core",
       "stars": 3,
       "score": 64,
@@ -759,7 +759,7 @@ window.APP_DATA = {
         291.71,
         285.39,
         287.75,
-        285.7
+        284.55
       ],
       "sector": "빅테크",
       "margins": [
@@ -794,11 +794,11 @@ window.APP_DATA = {
       "currency": "USD",
       "shares": 1.21519,
       "cost": 138.924697,
-      "price": 97.545,
-      "change_pct": -0.0,
-      "value_krw": 156360,
-      "pnl_pct": -29.79,
-      "pnl_krw": -90269,
+      "price": 97.18,
+      "change_pct": 2.51,
+      "value_krw": 155679,
+      "pnl_pct": -30.05,
+      "pnl_krw": -90950,
       "outlook": "hold",
       "stars": 2,
       "score": 52,
@@ -908,7 +908,7 @@ window.APP_DATA = {
         107.69,
         97.52,
         94.8,
-        97.55
+        97.18
       ],
       "sector": "빅테크",
       "margins": [
@@ -943,11 +943,11 @@ window.APP_DATA = {
       "currency": "USD",
       "shares": 0.020001,
       "cost": 749.239988,
-      "price": 670.87,
-      "change_pct": -1.07,
-      "value_krw": 17700,
-      "pnl_pct": -10.46,
-      "pnl_krw": -4193,
+      "price": 665.15,
+      "change_pct": -1.91,
+      "value_krw": 17538,
+      "pnl_pct": -11.22,
+      "pnl_krw": -4354,
       "outlook": "core",
       "stars": 5,
       "score": 85,
@@ -1037,7 +1037,7 @@ window.APP_DATA = {
         761.1,
         727.08,
         678.12,
-        670.9
+        665.15
       ],
       "sector": "반도체·AI",
       "margins": [
@@ -1072,11 +1072,11 @@ window.APP_DATA = {
       "currency": "USD",
       "shares": 1.071177,
       "cost": 356.4675,
-      "price": 311.19,
-      "change_pct": 0.31,
-      "value_krw": 439708,
-      "pnl_pct": -12.7,
-      "pnl_krw": -118122,
+      "price": 312.04,
+      "change_pct": 0.59,
+      "value_krw": 440635,
+      "pnl_pct": -12.46,
+      "pnl_krw": -117195,
       "outlook": "hold",
       "stars": 4,
       "score": 72,
@@ -1166,7 +1166,7 @@ window.APP_DATA = {
         344.08,
         317.18,
         310.22,
-        311.19
+        312.04
       ],
       "sector": "반도체·AI",
       "margins": [
@@ -1201,11 +1201,11 @@ window.APP_DATA = {
       "currency": "USD",
       "shares": 0.712655,
       "cost": 140.18,
-      "price": 135.42,
-      "change_pct": 5.63,
-      "value_krw": 127303,
-      "pnl_pct": -3.4,
-      "pnl_krw": -18641,
+      "price": 135.125,
+      "change_pct": -0.0,
+      "value_krw": 126947,
+      "pnl_pct": -3.61,
+      "pnl_krw": -18997,
       "outlook": "momentum",
       "stars": 2,
       "score": 48,
@@ -1260,7 +1260,7 @@ window.APP_DATA = {
         138.74,
         132.01,
         128.2,
-        135.42
+        135.13
       ],
       "sector": "빅테크",
       "margins": [],
@@ -1273,11 +1273,11 @@ window.APP_DATA = {
       "currency": "USD",
       "shares": 0.142804,
       "cost": 349.779999,
-      "price": 353.105,
-      "change_pct": 1.04,
-      "value_krw": 66515,
-      "pnl_pct": 0.95,
-      "pnl_krw": -6457,
+      "price": 354.05,
+      "change_pct": 1.31,
+      "value_krw": 66652,
+      "pnl_pct": 1.22,
+      "pnl_krw": -6320,
       "outlook": "core",
       "stars": 3,
       "score": 60,
@@ -1327,7 +1327,7 @@ window.APP_DATA = {
         346.85,
         345.87,
         349.46,
-        353.11
+        354.05
       ],
       "sector": "빅테크",
       "margins": [
@@ -1361,8 +1361,8 @@ window.APP_DATA = {
       "label": "SK하이닉스",
       "ticker": "000660.KS",
       "currency": "KRW",
-      "price": 1270000.0,
-      "change_pct": 2.92,
+      "price": 1243000.0,
+      "change_pct": -2.13,
       "stars": 5,
       "score": 88,
       "target": "3,184,025~3,305,652원(stocks 밴드) · 컨센 하향(MS 160만)",
@@ -1522,8 +1522,8 @@ window.APP_DATA = {
       "label": "삼성전기",
       "ticker": "009150.KS",
       "currency": "KRW",
-      "price": 968000.0,
-      "change_pct": 0.94,
+      "price": 946000.0,
+      "change_pct": -2.27,
       "stars": 4,
       "score": 78,
       "target": "컨센 2,355,500원 · 12M 중심 약 1,660,000원",
@@ -1618,8 +1618,8 @@ window.APP_DATA = {
       "label": "GE Vernova",
       "ticker": "GEV",
       "currency": "USD",
-      "price": 737.38,
-      "change_pct": 0.81,
+      "price": 739.55,
+      "change_pct": 1.11,
       "stars": 4,
       "score": 76,
       "target": "컨센 $1,125 · 12M 밴드 $882~1,181(d272 동결)",
@@ -1708,8 +1708,8 @@ window.APP_DATA = {
       "label": "KT&G",
       "ticker": "033780.KS",
       "currency": "KRW",
-      "price": 168000.0,
-      "change_pct": -1.18,
+      "price": 168100.0,
+      "change_pct": 0.06,
       "stars": 3,
       "score": 64,
       "target": "컨센 241,538원",
@@ -1783,8 +1783,8 @@ window.APP_DATA = {
       "label": "AMD",
       "ticker": "AMD",
       "currency": "USD",
-      "price": 418.675,
-      "change_pct": -2.34,
+      "price": 418.96,
+      "change_pct": -2.27,
       "stars": 4,
       "score": 78,
       "target": "컨센 $647 · 12M 중심 약 $588",
@@ -1843,8 +1843,8 @@ window.APP_DATA = {
       "label": "TSMC",
       "ticker": "TSM",
       "currency": "USD",
-      "price": 338.765,
-      "change_pct": -0.6,
+      "price": 337.64,
+      "change_pct": -0.93,
       "stars": 4,
       "score": 84,
       "target": "컨센 $590 · 12M 중심 약 $485",
@@ -1863,8 +1863,8 @@ window.APP_DATA = {
       "label": "Cadence Design",
       "ticker": "CDNS",
       "currency": "USD",
-      "price": 305.79,
-      "change_pct": 5.39,
+      "price": 307.0,
+      "change_pct": 5.81,
       "stars": 3,
       "score": 66,
       "target": "컨센 $411",
@@ -1888,8 +1888,8 @@ window.APP_DATA = {
       "label": "Arista",
       "ticker": "ANET",
       "currency": "USD",
-      "price": 194.265,
-      "change_pct": 1.6,
+      "price": 193.62,
+      "change_pct": 1.27,
       "stars": 4,
       "score": 84,
       "target": "컨센 $249 · 12M 밴드 $187~273",
@@ -1902,8 +1902,8 @@ window.APP_DATA = {
       "label": "Microsoft",
       "ticker": "MSFT",
       "currency": "USD",
-      "price": 476.89,
-      "change_pct": 4.0,
+      "price": 476.88,
+      "change_pct": 3.99,
       "stars": 4,
       "score": 82,
       "target": "컨센 $636(54명) · 12M 밴드 약 $462~636(중심 $578)",
@@ -1922,8 +1922,8 @@ window.APP_DATA = {
       "label": "Lam Research",
       "ticker": "LRCX",
       "currency": "USD",
-      "price": 189.84,
-      "change_pct": -0.3,
+      "price": 188.965,
+      "change_pct": -0.0,
       "stars": 4,
       "score": 80,
       "target": "컨센 $357(30명) · 12M 중심 약 $294",
@@ -1942,8 +1942,8 @@ window.APP_DATA = {
       "label": "Vertiv",
       "ticker": "VRT",
       "currency": "USD",
-      "price": 178.15,
-      "change_pct": 1.93,
+      "price": 178.85,
+      "change_pct": 2.33,
       "stars": 4,
       "score": 78,
       "target": "컨센 $321(30명) · 12M 중심 약 $270",
@@ -1962,8 +1962,8 @@ window.APP_DATA = {
       "label": "Eli Lilly",
       "ticker": "LLY",
       "currency": "USD",
-      "price": 1427.775,
-      "change_pct": -0.05,
+      "price": 1424.1,
+      "change_pct": -0.31,
       "stars": 3,
       "score": 68,
       "target": "컨센 $1,492(29명) · 여력 +3.7%",
@@ -1982,8 +1982,8 @@ window.APP_DATA = {
       "label": "Berkshire Hathaway B",
       "ticker": "BRK-B",
       "currency": "USD",
-      "price": 577.15,
-      "change_pct": 0.15,
+      "price": 577.37,
+      "change_pct": 0.19,
       "stars": 3,
       "score": 66,
       "target": "컨센 $565(3명 · 여력 -3.8%)",
@@ -2002,8 +2002,8 @@ window.APP_DATA = {
       "label": "셀트리온",
       "ticker": "068270.KS",
       "currency": "KRW",
-      "price": 219500.0,
-      "change_pct": 0.92,
+      "price": 221500.0,
+      "change_pct": 0.91,
       "stars": 3,
       "score": 60,
       "target": "컨센 미수집(국내)",
@@ -2062,7 +2062,8 @@ window.APP_DATA = {
       "2026-12-03",
       "2026-12-04",
       "2026-12-07",
-      "2026-12-08"
+      "2026-12-08",
+      "2026-12-09"
     ],
     "closes": [
       1362.7,
@@ -2086,7 +2087,8 @@ window.APP_DATA = {
       1325.58,
       1316.39,
       1315.91,
-      1319.1
+      1311.71,
+      1318.28
     ]
   },
   "kospi_history": {
@@ -2111,7 +2113,9 @@ window.APP_DATA = {
       "2026-12-02",
       "2026-12-03",
       "2026-12-04",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09"
     ],
     "closes": [
       5018.85,
@@ -2134,7 +2138,9 @@ window.APP_DATA = {
       5348.86,
       5518.27,
       5241.55,
-      5223.94
+      5223.94,
+      5328.41,
+      5268.52
     ]
   },
   "hunter": {
@@ -42626,16 +42632,16 @@ window.APP_DATA = {
     "reconcile": []
   },
   "fx_exposure": {
-    "fx_rate": 1319.1,
+    "fx_rate": 1318.28,
     "fx_cost_basis": 1460.9,
-    "total_krw": 5366942,
+    "total_krw": 5357313,
     "buckets": [
       {
         "currency": "USD",
-        "value_krw": 5366925,
+        "value_krw": 5357296,
         "weight": 100.0,
-        "stock_krw": 5046898,
-        "cash_krw": 320027
+        "stock_krw": 5037468,
+        "cash_krw": 319828
       },
       {
         "currency": "KRW",
@@ -42645,86 +42651,86 @@ window.APP_DATA = {
         "cash_krw": 17
       }
     ],
-    "sensitivity_1pct_krw": 53669,
+    "sensitivity_1pct_krw": 53573,
     "attribution": {
-      "price_krw": -1009770,
-      "fx_krw": -640541,
-      "cross_krw": 98012,
-      "total_krw": -1552300,
+      "price_krw": -1016746,
+      "fx_krw": -644245,
+      "cross_krw": 99260,
+      "total_krw": -1561732,
       "note": "미국주만 분해 · F₀=us_avg_fx_cost(체결 실측·시장종가 기준)라 환 기여 절대액에 잔여 오차"
     },
     "by_stock": [
       {
         "label": "GOOGL",
         "ticker": "GOOGL",
-        "total_krw": -431547,
-        "price_krw": -263923,
-        "fx_krw": -193241,
-        "cross_krw": 25617
+        "total_krw": -438789,
+        "price_krw": -270875,
+        "fx_krw": -194358,
+        "cross_krw": 26444
       },
       {
         "label": "NVDA",
         "ticker": "NVDA",
-        "total_krw": -708454,
-        "price_krw": -589725,
-        "fx_krw": -175969,
-        "cross_krw": 57241
+        "total_krw": -708417,
+        "price_krw": -588924,
+        "fx_krw": -176987,
+        "cross_krw": 57494
       },
       {
         "label": "VOO",
         "ticker": "VOO",
-        "total_krw": -174620,
-        "price_krw": -5256,
-        "fx_krw": -169874,
-        "cross_krw": 510
+        "total_krw": -176710,
+        "price_krw": -6487,
+        "fx_krw": -170856,
+        "cross_krw": 633
       },
       {
         "label": "AVGO",
         "ticker": "AVGO",
-        "total_krw": -118122,
-        "price_krw": -70854,
-        "fx_krw": -54145,
-        "cross_krw": 6877
+        "total_krw": -117195,
+        "price_krw": -69524,
+        "fx_krw": -54458,
+        "cross_krw": 6787
       },
       {
         "label": "ORCL",
         "ticker": "ORCL",
-        "total_krw": -90269,
-        "price_krw": -73460,
-        "fx_krw": -23939,
-        "cross_krw": 7130
+        "total_krw": -90950,
+        "price_krw": -74108,
+        "fx_krw": -24077,
+        "cross_krw": 7235
       },
       {
         "label": "SpaceX",
         "ticker": "SPCX",
-        "total_krw": -18641,
-        "price_krw": -4956,
-        "fx_krw": -14166,
-        "cross_krw": 481
+        "total_krw": -18997,
+        "price_krw": -5263,
+        "fx_krw": -14248,
+        "cross_krw": 514
       },
       {
         "label": "AAPL",
         "ticker": "AAPL",
-        "total_krw": -6457,
-        "price_krw": 694,
-        "fx_krw": -7083,
-        "cross_krw": -67
+        "total_krw": -6320,
+        "price_krw": 891,
+        "fx_krw": -7124,
+        "cross_krw": -87
       },
       {
         "label": "MU",
         "ticker": "MU",
-        "total_krw": -4193,
-        "price_krw": -2290,
-        "fx_krw": -2125,
-        "cross_krw": 222
+        "total_krw": -4354,
+        "price_krw": -2457,
+        "fx_krw": -2137,
+        "cross_krw": 240
       }
     ],
     "percentile": {
       "symbol": "KRW=X",
       "windows": {
         "1y": {
-          "percentile": 1.2,
-          "low": 1315.91,
+          "percentile": 1.6,
+          "low": 1311.71,
           "high": 1554.48,
           "n": 252
         },
@@ -42735,15 +42741,15 @@ window.APP_DATA = {
           "n": 756
         },
         "5y": {
-          "percentile": 27.9,
+          "percentile": 27.5,
           "low": 1192.4,
           "high": 1554.48,
           "n": 1260
         }
       },
       "status": "live",
-      "current": 1319.1,
-      "chg_3m_pct": -1.97
+      "current": 1318.28,
+      "chg_3m_pct": -3.32
     },
     "status": "live"
   },
@@ -42754,7 +42760,7 @@ window.APP_DATA = {
     "to": "2026-12-04",
     "holdings": 8,
     "missing": [],
-    "portfolio_vol": 37.9,
+    "portfolio_vol": 38.0,
     "weighted_vol": 47.2,
     "diversification_ratio": 1.243,
     "effective_bets": 1.54,
@@ -42762,7 +42768,7 @@ window.APP_DATA = {
     "enb_note": "상관 기반 ENB = 분산비율²(등가중·등변동성 가정하의 근사). 비중만 본 역-HHI와 갈리면 그 차이가 **라벨로는 안 보이던 동조**다.",
     "vol_fallback": [],
     "max_drawdown_pct": -25.4,
-    "period_return_pct": -17.8,
+    "period_return_pct": -17.9,
     "benchmarks": {
       "코스피": {
         "beta": 0.154,
@@ -42770,18 +42776,18 @@ window.APP_DATA = {
         "vol": 50.9
       },
       "S&P500": {
-        "beta": 1.663,
+        "beta": 1.664,
         "corr": 0.894,
         "vol": 20.5
       },
       "필라델피아반도체": {
         "beta": 0.479,
-        "corr": 0.86,
+        "corr": 0.861,
         "vol": 68.1
       },
       "원/달러": {
-        "beta": 0.474,
-        "corr": 0.12,
+        "beta": 0.475,
+        "corr": 0.121,
         "vol": 9.8
       }
     },
@@ -42790,7 +42796,7 @@ window.APP_DATA = {
         "label": "MU",
         "ticker": "MU",
         "vol": 92.0,
-        "weight": 0.4
+        "weight": 0.3
       },
       {
         "label": "NVDA",
@@ -42820,7 +42826,7 @@ window.APP_DATA = {
         "label": "GOOGL",
         "ticker": "GOOGL",
         "vol": 42.1,
-        "weight": 30.9
+        "weight": 30.8
       },
       {
         "label": "AAPL",
@@ -42852,19 +42858,19 @@ window.APP_DATA = {
         "a": "NVDA",
         "b": "MU",
         "corr": 0.742,
-        "w_sum": 22.2
+        "w_sum": 22.3
       },
       {
         "a": "NVDA",
         "b": "VOO",
         "corr": 0.74,
-        "w_sum": 53.1
+        "w_sum": 53.2
       },
       {
         "a": "VOO",
         "b": "AVGO",
         "corr": 0.726,
-        "w_sum": 39.9
+        "w_sum": 40.0
       },
       {
         "a": "MU",
@@ -42876,7 +42882,7 @@ window.APP_DATA = {
         "a": "AVGO",
         "b": "SpaceX",
         "corr": 0.695,
-        "w_sum": 11.2
+        "w_sum": 11.3
       },
       {
         "a": "VOO",
@@ -43034,9 +43040,9 @@ window.APP_DATA = {
     "facts": {
       "top": "VOO",
       "top_weight": 31.2,
-      "hhi": 2502,
+      "hhi": 2500,
       "top_sector": "빅테크",
-      "top_sector_weight": 37.8,
+      "top_sector_weight": 37.7,
       "usd_weight": 100.0,
       "low_star_weight": 5.6,
       "losers": 5,
@@ -43044,26 +43050,26 @@ window.APP_DATA = {
       "cash_weight": 6.0,
       "effective_bets": 1.54,
       "effective_bets_weight_only": 4.0,
-      "portfolio_vol": 37.9
+      "portfolio_vol": 38.0
     },
     "insights": [
       {
         "level": "danger",
         "category": "regime",
         "title": "하드플로어 발동 — 이번 회차 연기",
-        "detail": "🚨 S&P500 폭풍 96%ile ≥70 = **글로벌 확산** → 국내·미국 트랙 회차 연기(하드플로어) · 장중 잠정 — 2026-12-08 세션 미확정 봉 포함 · 확정 97%ile(2026-12-07). 국내·미국 트랙 모두 그 회차를 미룬다(리스크룰 1)."
+        "detail": "🚨 S&P500 폭풍 96%ile ≥70 = **글로벌 확산** → 국내·미국 트랙 회차 연기(하드플로어). 국내·미국 트랙 모두 그 회차를 미룬다(리스크룰 1)."
       },
       {
         "level": "warning",
         "category": "concentration",
         "title": "한 종목 상한 초과",
-        "detail": "GOOGL 30.9% > 18%(VOO 제외). 추가 매수 없음 — 팔지 않고 새 돈으로 희석한다(룰6 ⓸)."
+        "detail": "GOOGL 30.8% > 18%(VOO 제외). 추가 매수 없음 — 팔지 않고 새 돈으로 희석한다(룰6 ⓸)."
       },
       {
         "level": "warning",
         "category": "currency",
         "title": "통화 쏠림 — 달러 편중",
-        "detail": "달러 자산 100.0% · 원/달러 5년 27.9%ile 저평가. 환율 1% 변동 = 총자산 +53,669원. 룰6 통화 판정 = 저평가 — 조정 경로 검토."
+        "detail": "달러 자산 100.0% · 원/달러 5년 27.5%ile 저평가. 환율 1% 변동 = 총자산 +53,573원. 룰6 통화 판정 = 저평가 — 조정 경로 검토."
       },
       {
         "level": "warning",
@@ -43075,7 +43081,7 @@ window.APP_DATA = {
         "level": "warning",
         "category": "codependence",
         "title": "분산 착시 — 상관이 지운 종목 수",
-        "detail": "8종목 보유가 비중상 4.0종목어치인데 **상관까지 보면 1.54종목어치**(분산의 62%가 동조로 사라짐). 포트 변동성 37.9% (상관 무시하면 47.2%). 섹터 라벨이 아니라 실제 움직임 기준이다."
+        "detail": "8종목 보유가 비중상 4.0종목어치인데 **상관까지 보면 1.54종목어치**(분산의 62%가 동조로 사라짐). 포트 변동성 38.0% (상관 무시하면 47.2%). 섹터 라벨이 아니라 실제 움직임 기준이다."
       },
       {
         "level": "warning",
@@ -43093,7 +43099,7 @@ window.APP_DATA = {
         "level": "info",
         "category": "currency",
         "title": "환손익이 종목손익을 잠식 중",
-        "detail": "미국주 종목 기여 -1,009,770원인데 환 기여 -640,541원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +98,012원)."
+        "detail": "미국주 종목 기여 -1,016,746원인데 환 기여 -644,245원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +99,260원)."
       },
       {
         "level": "info",
@@ -43107,7 +43113,7 @@ window.APP_DATA = {
     "status": "live"
   },
   "performance": {
-    "generated_at": "2026-12-08 20:35",
+    "generated_at": "2026-12-09 04:57",
     "from": "2026-06-15",
     "to": "2026-12-08",
     "days": 126,
@@ -43426,7 +43432,7 @@ window.APP_DATA = {
     "per_tranche_usd": 242.61,
     "next_date": null,
     "halted": true,
-    "halt_why": "🚨 S&P500 폭풍 96%ile ≥70 = **글로벌 확산** → 국내·미국 트랙 회차 연기(하드플로어) · 장중 잠정 — 2026-12-08 세션 미확정 봉 포함 · 확정 97%ile(2026-12-07)",
+    "halt_why": "🚨 S&P500 폭풍 96%ile ≥70 = **글로벌 확산** → 국내·미국 트랙 회차 연기(하드플로어)",
     "floor_unknown": false,
     "spacing": {
       "last_tranche": 2,
@@ -43435,7 +43441,7 @@ window.APP_DATA = {
       "session_estimated": false
     },
     "wait_until": null,
-    "gate_day": "2026-12-08",
+    "gate_day": "2026-12-09",
     "spent_usd": 589.84,
     "fills": [
       {
@@ -43484,60 +43490,60 @@ window.APP_DATA = {
       {
         "ticker": "GEV",
         "level": 880.0,
-        "price": 737.0,
+        "price": 739.55,
         "asof": "live",
-        "gap_pct": -16.2,
-        "chase_cap": 753.36,
-        "prev_close": 731.42,
-        "prev_date": "2026-12-07",
+        "gap_pct": -16.0,
+        "chase_cap": 761.73,
+        "prev_close": 739.55,
+        "prev_date": "2026-12-08",
         "mode": "off",
         "why": "하드플로어 — 예약 금지(걸려 있으면 취소)"
       },
       {
         "ticker": "ANET",
         "level": 190.0,
-        "price": 194.28,
+        "price": 193.62,
         "asof": "live",
-        "gap_pct": 2.3,
+        "gap_pct": 1.9,
         "chase_cap": 190.0,
-        "prev_close": 191.2,
-        "prev_date": "2026-12-07",
+        "prev_close": 193.62,
+        "prev_date": "2026-12-08",
         "mode": "off",
         "why": "하드플로어 — 예약 금지(걸려 있으면 취소)"
       },
       {
         "ticker": "CDNS",
         "level": 315.0,
-        "price": 305.74,
+        "price": 307.0,
         "asof": "live",
-        "gap_pct": -2.9,
-        "chase_cap": 298.84,
-        "prev_close": 290.14,
-        "prev_date": "2026-12-07",
+        "gap_pct": -2.5,
+        "chase_cap": 315.0,
+        "prev_close": 307.0,
+        "prev_date": "2026-12-08",
         "mode": "off",
         "why": "하드플로어 — 예약 금지(걸려 있으면 취소)"
       },
       {
         "ticker": "LLY",
         "level": 1156.0,
-        "price": 1427.52,
+        "price": 1424.1,
         "asof": "live",
-        "gap_pct": 23.5,
+        "gap_pct": 23.2,
         "chase_cap": 1156.0,
-        "prev_close": 1428.54,
-        "prev_date": "2026-12-07",
+        "prev_close": 1424.1,
+        "prev_date": "2026-12-08",
         "mode": "off",
         "why": "하드플로어 — 예약 금지(걸려 있으면 취소)"
       },
       {
         "ticker": "BRK-B",
         "level": 500.0,
-        "price": 577.22,
+        "price": 577.37,
         "asof": "live",
-        "gap_pct": 15.4,
+        "gap_pct": 15.5,
         "chase_cap": 500.0,
-        "prev_close": 576.28,
-        "prev_date": "2026-12-07",
+        "prev_close": 577.37,
+        "prev_date": "2026-12-08",
         "mode": "off",
         "why": "하드플로어 — 예약 금지(걸려 있으면 취소)"
       }
@@ -43545,6 +43551,6 @@ window.APP_DATA = {
     "standing_tranche": 3,
     "status": "deferred",
     "allowed_usd": 0.0,
-    "why": "회차 3 도래했으나 하드플로어로 **연기** — 🚨 S&P500 폭풍 96%ile ≥70 = **글로벌 확산** → 국내·미국 트랙 회차 연기(하드플로어) · 장중 잠정 — 2026-12-08 세션 미확정 봉 포함 · 확정 97%ile(2026-12-07)"
+    "why": "회차 3 도래했으나 하드플로어로 **연기** — 🚨 S&P500 폭풍 96%ile ≥70 = **글로벌 확산** → 국내·미국 트랙 회차 연기(하드플로어)"
   }
 };

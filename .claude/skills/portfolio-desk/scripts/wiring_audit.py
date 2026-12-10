@@ -44,7 +44,7 @@ SC = os.path.join(ROOT, ".claude", "skills", "portfolio-desk", "scripts")
 
 # 배선 없는 게 정상인 것 — 이유를 반드시 적는다(적을 이유가 없으면 배선이 필요한 것이다)
 EXPECTED_UNWIRED = {
-    "desk_v2.py":               "승인 전 시험판(2026-12-11) — 새 틀 신호등·주간. 정훈 승인 뒤 close_reconcile에 배선하고 이 줄을 지운다",
+    "desk_v2.py":               "close_reconcile.py가 평일 16:10·20:10에 `push`로 부른다(12/11 전환) — 문서 호출이 아니라 코드 호출",
     "zone_limit_test.py":        "일회성 검정(11/9 · 낙폭군 즉시 매수 vs 아래 지정가 · GEV 존 재정의 d271) — 사전등록 가설 기각(8검정 p≥0.91). "
                                   "결과 정본 = docs/research/gev_zone_2026-11-09.md·trials.jsonl `gev_zone_limit_result`. 데이터 = bottom_study 캐시. 재현용으로 남는다",
     "nonai_slot_test.py":       "일회성 검정(11/7 · 미국 매수 순서 비AI 칸 · Ken French 12·49산업 1926~) — 전체 Holm 0.21로 채택 요건 미달. "

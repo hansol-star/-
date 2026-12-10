@@ -2055,10 +2055,11 @@
     {
       "id": "pre-1211-redesign",
       "added": "2026-12-11",
-      "done": false,
+      "done": true,
       "text": "시스템 재설계 진행 중 — 적용 범위는 정훈이 정함(1단계 = R1·R2 자동 실행 → 주 1회 + 사건 알림). 정훈 결정 전 적용 금지 · 무인 루틴은 보고서에 한 줄만 적고 처리하지 않음",
       "why": "11/1 조사의 같은 제안이 연구 문서에만 있다가 반영되지 않았다",
-      "how": "docs/research/system_redesign_2026-12-11.md · docs/research/idea_catalog_2026-12-11.md · 12/11 시험판 완성(desk_v2.py light/cards/mirror/weekly · 읽기 전용·미배선) — 남은 것 = R1·R2 끄기 + close_reconcile에 신호등 연결(바뀐 것만 카톡), 정훈 승인 대기. 전환 때 일일 보고서 전제 가드(check_freshness·check_rule_ledger·vN 토큰)도 같이 정리"
+      "how": "docs/research/system_redesign_2026-12-11.md · docs/research/idea_catalog_2026-12-11.md · 12/11 시험판 완성(desk_v2.py light/cards/mirror/weekly · 읽기 전용·미배선) — 남은 것 = R1·R2 끄기 + close_reconcile에 신호등 연결(바뀐 것만 카톡), 정훈 승인 대기. 전환 때 일일 보고서 전제 가드(check_freshness·check_rule_ledger·vN 토큰)도 같이 정리",
+      "done_note": "12/11 정훈 승인 \"응, 전환해\" — R1·R2·C3 끔 · 신호등을 마감 대사에 연결(바뀐 날만 카톡). 남은 것 = 2단계(CLAUDE.md 축약)·JD-brief 유지 여부"
     }
   ],
   "memo": "수요일 v138(대화형·9일 공백 메움): 정훈 직접 매매 9건 원장 반영(MSFT·ANET 전량 매도·SPCX 편입) · NAVER 3Q 영업마진 13.0% → 정리 191,100 등록 · NVDA CEO 사임(11/12) → 이벤트형 훼손 검토 · 22:30 NVDA·TSLA $50 미체결 결정",

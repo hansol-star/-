@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""장부 관리인 (새 틀 시험판) — 이미 있는 도구의 결과를 읽기만 한다. 새로 수집하지 않고, 주문·룰을 바꾸지 않는다.
+"""장부 관리인 — 이미 있는 도구의 결과로 신호등을 만든다. 주문·룰을 바꾸지 않는다.
 
   python desk_v2.py light            # 종목별 신호등 (AI 호출 없음)
   python desk_v2.py cards            # 보유 카드: 산 이유 + 깨지는 조건
   python desk_v2.py mirror           # 내 매수 거울: 내려가는 중에 산 것 vs 아닌 것
   python desk_v2.py weekly [--save]  # 주간 한 쪽 (--save = docs/weekly/에 저장)
+  python desk_v2.py push [--dry-run] # 상태가 바뀐 것만 카톡 (close_reconcile이 16:10·20:10에 부른다)
   python desk_v2.py --selftest
 
 설계 = docs/research/system_redesign_2026-12-11.md · 장치 = docs/research/idea_catalog_2026-12-11.md
@@ -24,6 +25,7 @@ APP = os.path.join(ROOT, "data", "app")
 RED, YELLOW, GREEN = "🔴", "🟡", "🟢"
 WORD = {RED: "행동", YELLOW: "지켜봄", GREEN: "이상 없음"}
 STALE_DAYS = 3
+STATE = os.path.join(ROOT, "data", "logs", "desk_light_state.json")
 
 
 def _load(path, default=None):
@@ -75,6 +77,41 @@ def _performance():
         return json.loads(r.stdout[r.stdout.index("{"):])
     except (OSError, ValueError, subprocess.SubprocessError):
         return _app("performance")
+
+
+def _run_json(script, *args):
+    """다른 도구를 조회 모드로 부른다. 실패하면 None."""
+    try:
+        r = subprocess.run([sys.executable, os.path.join(HERE, script), *args], capture_output=True, text=True,
+                           encoding="utf-8", timeout=60, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+        return json.loads(r.stdout[r.stdout.index("{"):])
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def _quote(ticker):
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    try:
+        from market_data import fetch_quote
+        return (fetch_quote(ticker) or {}).get("price")
+    except Exception:  # 시세 실패는 캐시 판정을 그대로 둔다
+        return None
+
+
+def _live_exits():
+    """정리 기준을 지금 계산한다. -20% 재점검은 실시세로 다시 본다(일봉 캐시는 낡을 수 있다)."""
+    d = _run_json("exit_rules.py", "--json") or _app("exit_rules")
+    for r in (d or {}).get("rows", []):
+        if r.get("cost") and r.get("count") is not None:
+            price = _quote(r["ticker"])
+            if price:
+                r["review"] = price / r["cost"] - 1 <= -0.2
+    return d or {}
+
+
+def _live_filings():
+    return _run_json("edgar_search.py", "--events", "--days", "30", "--json") or _app("edgar_events") or {}
 
 
 def hold_extensions(history):
@@ -174,21 +211,25 @@ def judge(ticker, today, card, exit_row, filings, orders, events, extensions):
     return color, red + yellow
 
 
-def holes(today, events, history):
+def holes(today, events, history, exits, edgar):
     """지금 못 보고 있는 것."""
     out = []
-    for name, key, label in [("exit_rules", "date", "정리 기준 판정"), ("order_check", "checked_at", "토스 주문 점검"),
-                             ("eps_revisions", "updated", "이익전망"), ("edgar_events", "updated", "미국 공시")]:
-        d = _date((_app(name) or {}).get(key))
+    for value, limit, label in [
+            (exits.get("date"), STALE_DAYS, "정리 기준 판정"),
+            ((_app("order_check") or {}).get("checked_at"), STALE_DAYS, "토스 주문 점검"),
+            ((_app("eps_revisions") or {}).get("updated"), STALE_DAYS + 1, "이익전망"),
+            ((_app("financials") or {}).get("updated"), 10, "재무제표"),
+            (edgar.get("as_of") or edgar.get("updated"), STALE_DAYS, "미국 공시")]:
+        d = _date(value)
         if not d:
             out.append(f"{label}: 자료 없음")
-        elif (today - d).days > STALE_DAYS:
+        elif (today - d).days > limit:
             out.append(f"{label}: {d:%m/%d} 이후 갱신 안 됨")
-    for x in (_app("edgar_events") or {}).get("events", []):
-        if x.get("error"):
-            out.append(f"{x.get('ticker')} 공시 수집 실패")
     held = {h["ticker"] for h in _holdings()}
-    for r in (_app("exit_rules") or {}).get("rows", []):
+    for x in edgar.get("events", []):
+        if x.get("error") and x.get("ticker") in held:
+            out.append(f"{x.get('ticker')} 공시 수집 실패")
+    for r in exits.get("rows", []):
         if r.get("ticker") in held and any(v is None for v in (r.get("conds") or {}).values()):
             out.append(f"{r['ticker']}: 정리 기준 일부를 계산할 자료가 없음")
     carded = set((_app("cards") or {}).get("cards", {}))
@@ -204,8 +245,9 @@ def holes(today, events, history):
 def lights(today=None):
     today = today or _today()
     cards = (_app("cards") or {}).get("cards", {})
-    exits = {r["ticker"]: r for r in (_app("exit_rules") or {}).get("rows", [])}
-    filings = {x.get("ticker"): x.get("events") or [] for x in (_app("edgar_events") or {}).get("events", [])}
+    exit_data, edgar = _live_exits(), _live_filings()
+    exits = {r["ticker"]: r for r in exit_data.get("rows", [])}
+    filings = {x.get("ticker"): x.get("events") or [] for x in edgar.get("events", [])}
     orders = (_app("tasks") or {}).get("orders", [])
     events = _events()
     history = _hold_history()
@@ -220,7 +262,7 @@ def lights(today=None):
     oc = _app("order_check") or {}
     if (oc.get("counts") or {}).get("red"):
         account += [f"{RED} 토스 주문: {f['msg']}" for f in oc.get("findings", []) if f.get("level") == "red"]
-    return rows, account, holes(today, events, history), events
+    return rows, account, holes(today, events, history, exit_data, edgar), events
 
 
 def render_light(rows, account, gaps):
@@ -367,6 +409,76 @@ def weekly(today=None):
     return "\n".join(out), f"{y}-W{w:02d}"
 
 
+def _key(text):
+    """날짜·남은 일수처럼 매일 바뀌는 숫자를 지운 이유 식별자."""
+    return "".join(ch for ch in text if not ch.isdigit())
+
+
+def snapshot_state(rows, gaps):
+    return {"lights": {t: {"color": c, "red": sorted(_key(w) for w in why) if c == RED else []} for t, c, why in rows},
+            "gaps": sorted(_key(g) for g in gaps)}
+
+
+def changes(prev, rows, gaps):
+    """직전 상태와 달라진 것만 문장으로. prev가 없으면(첫 실행) 보내지 않는다."""
+    if not prev:
+        return []
+    out = []
+    before = prev.get("lights", {})
+    for t, color, why in rows:
+        old = before.get(t)
+        new_red = color == RED and old and set(_key(w) for w in why) - set(old.get("red", []))
+        if (old and old["color"] != color) or new_red or (not old and color != GREEN):
+            arrow = f"{old['color']}→{color}" if old and old["color"] != color else color
+            out.append(f"{arrow} {t}" + (f" — {' · '.join(why)}" if why else " — 해제"))
+    known = set(prev.get("gaps", []))
+    out += [f"⚠️ 못 보게 된 것 — {g}" for g in gaps if _key(g) not in known]
+    return out
+
+
+def push(dry=False):
+    """토스 주문 점검·정리 기준 갱신 → 바뀐 것만 카톡. 발송에 실패하면 상태를 안 바꿔 다음에 다시 보낸다."""
+    if not dry:
+        for script, args in [("order_check.py", []), ("exit_rules.py", ["--save"])]:
+            try:
+                subprocess.run([sys.executable, os.path.join(HERE, script), *args], capture_output=True, timeout=60,
+                               env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+            except (OSError, subprocess.SubprocessError) as e:
+                print(f"⚠️ {script} 실패: {type(e).__name__}")
+    rows, _, gaps, _ = lights()
+    prev = _load(STATE)
+    diff = changes(prev, rows, gaps)
+    if not prev:
+        print("첫 실행 — 지금 상태를 기준으로 저장(발송 없음)")
+    elif not diff:
+        print("신호등 변화 없음 — 발송 없음")
+    text = "🚦 신호등이 바뀌었습니다\n" + "\n".join(diff)
+    if dry:
+        if diff:
+            print(text)
+        return 0
+    if diff:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import notify
+        if notify.send(text) != 0:
+            print("⚠️ 카톡 발송 실패 — 다음 실행에서 다시 보냄")
+            return 1
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with open(STATE, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(snapshot_state(rows, gaps), f, ensure_ascii=False, indent=1)
+    try:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import git_sync
+        out = git_sync.publish(ROOT, ["data/app/exit_rules.json", "data/app/order_check.json"],
+                               "신호등 자동 점검 — 정리 기준·토스 주문")
+        print("git:", git_sync.describe(out))
+    except Exception as e:  # 기록 푸시 실패가 알림을 되돌리지는 않는다
+        print(f"⚠️ git 실패: {type(e).__name__}: {e}")
+    return 0
+
+
 def selftest():
     today = dt.date(2026, 12, 11)
     card = {"breaks": [{"check": "rule8"}, {"check": "8k:4.01,4.02"}]}
@@ -396,6 +508,19 @@ def selftest():
         ("하락 중 매수", classify_buy([(f"2026-01-{i:02d}", 130 - i) for i in range(1, 29)], "2026-01-25", 106.0, 100.0)[0], "falling"),
         ("자료 부족", classify_buy([("2026-01-01", 1.0)], "2026-01-02", 1.0, 1.0), None),
     ]
+    rows0 = [("X", GREEN, []), ("Y", YELLOW, ["실적 발표 3일 뒤"])]
+    st = snapshot_state(rows0, ["Z: 자료 없음"])
+    red = [("X", RED, ["홀드 기한 12/01 지남 — 결정 필요"]), rows0[1]]
+    red2 = [("X", RED, red[0][2] + ["12/11 깨지는 조건 공시 (4.02)"]), rows0[1]]
+    cases += [
+        ("첫 실행은 안 보냄", changes(None, red, []), []),
+        ("그대로면 안 보냄", changes(st, rows0, ["Z: 자료 없음"]), []),
+        ("날짜 숫자만 바뀌면 안 보냄", changes(st, [rows0[0], ("Y", YELLOW, ["실적 발표 2일 뒤"])], ["Z: 자료 없음"]), []),
+        ("색이 바뀌면 보냄", len(changes(st, red, ["Z: 자료 없음"])), 1),
+        ("빨강에 새 이유", len(changes(snapshot_state(red, []), red2, [])), 1),
+        ("같은 빨강은 반복 안 함", changes(snapshot_state(red, []), red, []), []),
+        ("새로 못 보게 된 것", len(changes(st, rows0, ["Z: 자료 없음", "이익전망: 자료 없음"])), 1),
+    ]
     bad = [(n, got, want) for n, got, want in cases if got != want]
     for n, got, want in bad:
         print(f"FAIL {n}: {got!r} != {want!r}")
@@ -404,15 +529,18 @@ def selftest():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="장부 관리인 (새 틀 시험판) — 읽기 전용")
-    ap.add_argument("cmd", nargs="?", choices=["light", "cards", "mirror", "weekly"], default="light")
+    ap = argparse.ArgumentParser(description="장부 관리인 — 신호등·카드·주간 한 쪽")
+    ap.add_argument("cmd", nargs="?", choices=["light", "cards", "mirror", "weekly", "push"], default="light")
     ap.add_argument("--save", action="store_true", help="weekly 결과를 docs/weekly/에 저장")
     ap.add_argument("--selftest", action="store_true", help="판정 로직 자가검증")
+    ap.add_argument("--dry-run", action="store_true", help="push: 발송·저장 없이 보낼 내용만")
     a = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     if a.selftest:
         return selftest()
+    if a.cmd == "push":
+        return push(a.dry_run)
     if a.cmd == "cards":
         print(render_cards())
     elif a.cmd == "mirror":

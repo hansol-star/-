@@ -26,20 +26,27 @@
 
 ---
 
+## 🔁 [2026-12-11] 새 틀 — 매일 보고서에서 "바뀐 날만"으로 (정훈 승인 "응, 전환해")
+- `JD-close-reconcile`(평일 16:10·20:10)이 마감 대사 뒤 `desk_v2.py push`를 돌린다: 토스 주문 점검 + 정리 기준 갱신 → **신호등 색이 바뀌거나 새로 못 보게 된 것만** 카톡.
+- 주간 한 쪽 = `desk_v2.py weekly --save`(대화형에서 요청 시). 사건 분석·보고서 = 정훈이 부를 때.
+- 계속 도는 것: C2(16:00 — 이익전망·재무 갱신을 신호등이 쓴다) · R3(토) · price_watch · JD-brief.
+- 되살리기: `register_tasks.ps1` 주석의 두 줄 복원 + 클라우드 C3 enabled=true + 아래 상태표.
+- 설계 = `docs/research/system_redesign_2026-12-11.md`. 아래 R1·R2·C3 절차 원문은 되살릴 때를 위해 남긴다.
+
 ## 🚦 실행 상태 — 이 섹션이 실제로 도는가 ★[2026-09-29 d196 · `wiring_audit.py`가 읽는다]
 | 루틴 | 상태 | 실행 주체 |
 |---|---|---|
-| R1 | 🟢 active | 로컬 `JD-R1-video-prefetch` · 평일 10:00 영상 프리페치(+캐치업 평일 11:20·13:20·15:20·17:20) |
-| R2 | 🟢 active | 로컬 `JD-R2-main-report`(17:40 배달부) — C3 보고서가 있으면 할 일 카톡만(`REPORT_EXISTS`) · 없으면 C2 prep 소비형 폴백 작성(舊 16:30 본체) |
+| R1 | ⏸ dormant | ★12/11 폐지(새 틀 전환 · 정훈 승인) — 로컬 `JD-R1-video-prefetch` Disabled · 캐치업도 건너뜀 |
+| R2 | ⏸ dormant | ★12/11 폐지 — 로컬 `JD-R2-main-report` Disabled |
 | C2 | 🟢 active | 클라우드 `trig_01TTs9AKuG4t8Djx14AdQ5Mo` · 평일 16:00 재료(`docs/prep/prep_{날짜}.md` · 커밋 실측 16:2x~16:3x) |
-| C3 | 🟢 active | 클라우드 `trig_013LnSqMqKMjJ7PDyDpruZrP` · 평일 17:00 보고서 본체(커밋 ~17:00~17:30) |
+| C3 | ⏸ dormant | ★12/11 폐지 — 클라우드 `trig_013LnSqMqKMjJ7PDyDpruZrP` enabled=false. 보고서는 정훈이 요청할 때 대화형으로 |
 | R3 | 🟢 active | 클라우드 `trig_01DhSy6pK3JqGhvJfoWu7q8B` · 토 09:00 캘리브레이션 (로컬 `JD-R3-calibration`은 Disabled) |
 | R4 | ⏸ dormant | 로컬 `JD-R4a/b/c`(2026-09-10 분업 이후 Disabled) — **무인 토큰 리셋 폴백 없음** |
 
 > 로컬 보조 작업(루틴 아님 · 토큰 0): `JD-close-reconcile` 평일 16:10·20:10(마감 대사) · `JD-price-watch` 10분(장중 감시) ·
 > `JD-brief` 평일 09:05·15:40·22:35(카톡 브리핑) · `JD-catchup-on-wake` 로그온+3분·평일 4회(놓친 R1 · ★11/22 의미검색 인덱스).
 
-<!-- routine-status R1=active R2=active C2=active C3=active R3=active R4=dormant -->
+<!-- routine-status R1=dormant R2=dormant C2=active C3=dormant R3=active R4=dormant -->
 > ⚠️ **루틴을 끄거나 옮기면 위 표와 주석 한 줄을 같이 고친다.** dormant 섹션에서만 불리는 스크립트·기능은
 > `wiring_audit.py`가 ⏸DORMANT로 올린다(9/19 사고 = R1·R2에 붙인 누적 단계가 C2 이전 뒤 2주간 안 불림).
 > 로컬 루틴은 `wiring_audit.py --live`가 작업 스케줄러 실측과 이 표를 대조한다.

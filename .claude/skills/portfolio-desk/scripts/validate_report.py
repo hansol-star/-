@@ -2248,6 +2248,21 @@ def check_close_recon(today=None):
 _BILLING_SIG = re.compile(r"can['’]t use your Claude subscription|payment is past due", re.I)
 
 
+LOCAL_ROUTINES_RETIRED_ON = "2026-12-11"
+
+
+def _local_routines_retired(status_date):
+    """routines.md 상태표에서 R1·R2가 둘 다 dormant이고, 상태 기록이 폐지일 전의 것인가."""
+    try:
+        with open(os.path.join(ROOT, "docs", "routines.md"), encoding="utf-8") as f:
+            m = re.search(r"<!--\s*routine-status\s*(.*?)-->", f.read(), re.S)
+    except OSError:
+        return False
+    if not m or "R1=dormant" not in m.group(1) or "R2=dormant" not in m.group(1):
+        return False
+    return bool(status_date) and status_date < LOCAL_ROUTINES_RETIRED_ON
+
+
 def check_routine_health(today=None):
     """무인 루틴이 실제로 돌고 있나 — 경로 B(로컬 스케줄러)의 유일한 감시자.
 
@@ -2274,6 +2289,10 @@ def check_routine_health(today=None):
         st = json.load(open(path, encoding="utf-8"))
     except Exception as e:
         warn(f"무인 루틴 상태파일을 못 읽음 ({e}) — {path}")
+        return
+    # [12/11 새 틀 전환] 폐지한 로컬 루틴의 옛 상태를 '며칠째 안 돌았다'로 올리지 않는다.
+    #   전환 이후 날짜의 기록(다시 켰거나 손으로 돌린 것)은 그대로 검사한다.
+    if _local_routines_retired((st.get("kst") or "")[:10]):
         return
     verdict = st.get("verdict")
     kind = st.get("kind", "?")

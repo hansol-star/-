@@ -34,13 +34,13 @@ $Weekdays = @('Monday','Tuesday','Wednesday','Thursday','Friday')
 #   R2를 **C2 prep 소비형**으로 되살린다 — 16:30 시작 → 런처가 prep을 최대 60분 기다림 → 보고서 → 할 일 카톡.
 #   9/10에 끈 원인 셋 중 ①권한(허용목록 보강·push는 런처) ②데스크 토큰(prep이 대신 = 스폰 0)은 해소, ③PC 절전은 그대로다.
 #   Hours = 실행시간 상한. R2는 대기 60분 + 작성 시간이라 2시간이면 한창 쓰다 잘린다 → 3시간.
-$Routines = @(
-  @{ Kind='r1';  Name='JD-R1-video-prefetch'; Time='10:00'; Days=$Weekdays;     Desc='영상 리서치 프리페치 (3채널 자막)'; Hours=2 },
-  # ★[9/21] 16:30 → 17:40 = 배달부(C3 17:00 보고서를 당겨 할 일 카톡). 스케줄러는 17:40인데 여기만 16:30이면
-  #   이 스크립트를 다시 돌리는 순간 R2가 C3보다 먼저 떠 로컬이 보고서를 써버린다(C3는 '오늘자 있음'으로 종료).
-  @{ Kind='r2';  Name='JD-R2-main-report';    Time='17:40'; Days=$Weekdays;     Desc='할 일 카톡 배달부 (C3 보고서 없으면 폴백 작성)'; Hours=3 }
-)
-$Retired = @('JD-R3-calibration','JD-R4a-retry-2000','JD-R4b-retry-2115','JD-R4c-retry-0230')
+# ★[2026-12-11 정훈 승인 '응, 전환해' — 새 틀 전환] 매일 영상(R1)·보고서 배달(R2) 폐지.
+#   대신 마감 대사(16:10·20:10)가 신호등(desk_v2.py push)을 돌려 **바뀐 것만** 카톡을 보낸다.
+#   되살리려면 아래 두 줄을 $Routines에 넣고 $Retired에서 두 이름을 뺀 뒤 이 스크립트를 다시 돌린다.
+#     @{ Kind='r1'; Name='JD-R1-video-prefetch'; Time='10:00'; Days=$Weekdays; Desc='영상 리서치 프리페치 (3채널 자막)'; Hours=2 }
+#     @{ Kind='r2'; Name='JD-R2-main-report';    Time='17:40'; Days=$Weekdays; Desc='할 일 카톡 배달부 (C3 보고서 없으면 폴백 작성)'; Hours=3 }
+$Routines = @()
+$Retired = @('JD-R1-video-prefetch','JD-R2-main-report','JD-R3-calibration','JD-R4a-retry-2000','JD-R4b-retry-2115','JD-R4c-retry-0230')
 
 if ($Unregister) {
   if (Get-ScheduledTask -TaskName $CatchupName -TaskPath "$Folder\" -ErrorAction SilentlyContinue) {
@@ -83,7 +83,7 @@ foreach ($n in $Retired) {
   $t = Get-ScheduledTask -TaskName $n -TaskPath "$Folder\" -ErrorAction SilentlyContinue
   if ($t -and $t.State -ne 'Disabled') {
     Disable-ScheduledTask -TaskName $n -TaskPath "$Folder\" | Out-Null
-    Write-Output "disabled    $n (9/10 분업 전환 — 클라우드 C2/R3 · R2는 9/17 prep 소비형으로 재가동)"
+    Write-Output "disabled    $n (폐지된 루틴 — 사유는 위 주석)"
   }
 }
 

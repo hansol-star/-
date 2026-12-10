@@ -174,6 +174,11 @@ Say "따라잡을 루틴: $($todo -join ', ')"
 if ($WhatIf) { Say "WhatIf — 실행 생략"; Say "=== 종료 ==="; exit 0 }
 
 foreach ($k in $todo) {
+  # [2026-12-11 새 틀 전환] 작업 스케줄러에서 끈 루틴은 따라잡지도 않는다(다시 켜면 캐치업도 돌아온다).
+  if ($k -eq 'r1') {
+    $t = Get-ScheduledTask -TaskPath '\JeonghunDesk\' -TaskName 'JD-R1-video-prefetch' -ErrorAction SilentlyContinue
+    if ($t -and $t.State -eq 'Disabled') { Say "r1 꺼짐(JD-R1-video-prefetch Disabled) — 건너뜀"; continue }
+  }
   Say "실행 → $k"
   if ($k -eq 'r1' -and $forceR1) {
     & powershell -ExecutionPolicy Bypass -File (Join-Path $Here 'run_routine.ps1') -Kind $k -Force

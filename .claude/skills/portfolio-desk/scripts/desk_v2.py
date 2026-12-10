@@ -114,6 +114,82 @@ def _live_filings():
     return _run_json("edgar_search.py", "--events", "--days", "30", "--json") or _app("edgar_events") or {}
 
 
+def account_rows(us, today, dca_done):
+    """계좌 차원 신호: 하드플로어 · 미국 매수 회차 · 룰9 VOO 월 적립. us = tranche_rules.us_track() 결과."""
+    rows = []
+    if us is None or us.get("floor_unknown"):
+        rows.append(("하드플로어", YELLOW, ["판정 못 함"]))
+    elif us.get("halted"):
+        rows.append(("하드플로어", YELLOW, ["켜짐 — 미국 시장이 거칠어 이번 회차 매수 연기"]))
+    else:
+        rows.append(("하드플로어", GREEN, []))
+    status = (us or {}).get("status")
+    if status in ("due", "zone_open", "partial"):
+        rows.append(("미국 매수 회차", RED, [f"지금 살 차례 — 한도 ${us.get('allowed_usd') or 0:,.0f} (자동 매수 아님)"]))
+    elif status == "deferred":
+        rows.append(("미국 매수 회차", YELLOW, [f"차례가 왔지만 연기 중 — ${us.get('per_tranche_usd') or 0:,.0f}"]))
+    elif status in (None, "error"):
+        rows.append(("미국 매수 회차", RED, ["판정 실패 — 원장 확인 필요"]))
+    else:
+        rows.append(("미국 매수 회차", GREEN, []))
+    if today.day >= 20 and not dca_done:
+        rows.append(("VOO 월 적립", YELLOW, ["이번 달 매수 기록 없음"]))
+    else:
+        rows.append(("VOO 월 적립", GREEN, []))
+    return rows
+
+
+def _us_track():
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    try:
+        import tranche_rules
+        return tranche_rules.us_track()
+    except Exception:  # 실패는 account_rows가 '판정 실패'로 보인다
+        return None
+
+
+def _dca_done(today):
+    """이번 달 VOO를 샀거나, 건너뛴 사유를 오더북에 남겼는가."""
+    month = today.strftime("%Y-%m")
+    if any(str(o.get("id", "")).startswith(f"ord-voo-dca-{month}") for o in (_app("tasks") or {}).get("orders", [])):
+        return True
+    try:
+        with open(os.path.join(APP, "trades.jsonl"), encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("{"):
+                    t = json.loads(line)
+                    if t.get("ticker") == "VOO" and t.get("side") == "buy" and str(t.get("date", "")).startswith(month):
+                        return True
+    except (OSError, ValueError):
+        return False
+    return False
+
+
+def watchdog(now=None, send=None):
+    """신호등이 4일 넘게 성공하지 못했으면 하루 한 번 알린다(price_watch가 부른다)."""
+    now = now or dt.datetime.now().timestamp()
+    try:
+        age = now - os.path.getmtime(STATE)
+    except OSError:
+        return False
+    if age < 96 * 3600:
+        return False
+    mark = STATE + ".warned"
+    if os.path.exists(mark) and now - os.path.getmtime(mark) < 23 * 3600:
+        return False
+    if send is None:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import notify
+        send = notify.send
+    if send(f"⚠️ 신호등 점검이 {int(age // 86400)}일째 안 돌았습니다. 조용한 게 정상이라는 뜻이 아닙니다 — Claude에게 확인시켜 주세요.") != 0:
+        return False
+    with open(mark, "w", encoding="utf-8") as f:
+        f.write("sent")
+    return True
+
+
 def hold_extensions(history):
     """[(ticker, expires), ...] (오래된 것부터) → {ticker: 홀드 기한을 새로 잡은 횟수}."""
     seen = {}
@@ -257,6 +333,7 @@ def lights(today=None):
         t = h["ticker"]
         color, why = judge(t, today, cards.get(t, {}), exits.get(t), filings.get(t, []), orders, events, ext.get(t, 0))
         rows.append((t, color, why))
+    rows += account_rows(_us_track(), today, _dca_done(today))
     rows.sort(key=lambda r: [RED, YELLOW, GREEN].index(r[1]))
     account = []
     oc = _app("order_check") or {}
@@ -520,6 +597,14 @@ def selftest():
         ("빨강에 새 이유", len(changes(snapshot_state(red, []), red2, [])), 1),
         ("같은 빨강은 반복 안 함", changes(snapshot_state(red, []), red, []), []),
         ("새로 못 보게 된 것", len(changes(st, rows0, ["Z: 자료 없음", "이익전망: 자료 없음"])), 1),
+    ]
+    on = account_rows({"halted": True, "status": "deferred", "per_tranche_usd": 242.0}, today, True)
+    off = account_rows({"halted": False, "status": "due", "allowed_usd": 242.0}, today, True)
+    cases += [
+        ("하드플로어 해제되면 보냄", len(changes(snapshot_state(on, []), off, [])), 2),
+        ("회차 도래는 빨강", dict((n, c) for n, c, _ in off)["미국 매수 회차"], RED),
+        ("판정 실패는 초록이 아니다", [c for _, c, _ in account_rows(None, today, True)][:2], [YELLOW, RED]),
+        ("월 적립 누락", account_rows({"status": "waiting"}, dt.date(2026, 12, 21), False)[2][1], YELLOW),
     ]
     bad = [(n, got, want) for n, got, want in cases if got != want]
     for n, got, want in bad:

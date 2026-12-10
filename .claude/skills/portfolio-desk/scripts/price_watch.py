@@ -363,6 +363,11 @@ def main() -> int:
 
     if a.once and not a.dry_run:
         _live_kick(a.quiet)
+        try:   # [12/11] 신호등(desk_v2)이 며칠째 안 돌면 알린다 — 조용한 고장이 '이상 없음'으로 읽히지 않게
+            import desk_v2
+            desk_v2.watchdog()
+        except Exception as e:  # noqa: BLE001
+            print(f"⚠️ 신호등 감시 실패: {type(e).__name__}")
     is_open, phase = market_open_kst(_kst())
     if not is_open and not a.ignore_hours:
         if not a.quiet:

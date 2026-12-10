@@ -639,6 +639,7 @@ def main() -> int:
         # ★[2026-11-22 감사 K1] 쓰기 전에 origin을 따라간다 — 아래 reconcile()부터 파일을 고친다.
         synced = sync_first()
         print("  git sync:", synced)
+        run_lights()          # 감사가 시간을 다 써도 신호등은 나가야 한다 — 대사보다 먼저
     o = reconcile(a.date)
     if o.get("status") == "ok":
         # 감사는 본 대사를 저장한 **뒤에** 돈다 — 토스가 늦어 스케줄러 제한시간에 걸려도 수급·낙폭 대사는 디스크에 남는다.
@@ -671,20 +672,18 @@ def main() -> int:
         record_git(desc, gst, synced)
         # stale_conflict·실패는 눈에 띄게 — 이 줄이 스케줄러 로그(--log)와 close_recon.json `git`에 남는다
         print(("  git: " if gst in GIT_OK else "  ⚠️ git: ") + desc)
-    if a.commit:
-        run_lights()
     return 0
 
 
 def run_lights() -> None:
-    """[12/11 정훈 승인 — 새 틀 전환] 대사가 끝난 뒤 신호등을 보고 **바뀐 것만** 카톡(desk_v2.py push).
+    """[12/11 정훈 승인 — 새 틀 전환] 신호등을 보고 **바뀐 것만** 카톡(desk_v2.py push).
 
     보유가 미국 종목이라 국내 휴장(no_session)이어도 돈다. 실패해도 대사 결과에는 영향이 없고 로그에 남는다.
     """
     try:
         r = subprocess.run([sys.executable, os.path.join(_HERE, "desk_v2.py"), "push"], capture_output=True,
                            text=True, encoding="utf-8", errors="replace", env=_child_env(),
-                           timeout=max(60.0, min(150.0, _left())))
+                           timeout=120)
         print("신호등:", (r.stdout or "").strip() or "(출력 없음)")
         if r.returncode != 0:
             print("  ⚠️ 신호등 실패:", (r.stderr or "").strip()[-300:])

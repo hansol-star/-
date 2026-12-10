@@ -1,22 +1,22 @@
 // 자동 생성 — build_app_data.py. 직접 수정 금지.
 window.APP_DATA = {
-  "generated_at": "2026-12-10 17:23 KST",
-  "as_of": "2026-12-09",
-  "source_report": "docs/reports/report_v153_2026-12-09-r2.md",
+  "generated_at": "2026-12-10 17:57 KST",
+  "as_of": "2026-12-10",
+  "source_report": "docs/reports/report_v154_2026-12-10.md",
   "offline": false,
   "fx": {
-    "usdkrw": 1320.4
+    "usdkrw": 1321.19
   },
   "totals": {
-    "assets_krw": 5394546,
-    "stocks_value_krw": 5074187,
+    "assets_krw": 5397774,
+    "stocks_value_krw": 5077223,
     "cash_krw": 17,
     "cash_usd": 242.61,
-    "cash_usd_krw": 320342,
-    "day_change_krw": 28613,
+    "cash_usd_krw": 320534,
+    "day_change_krw": 28631,
     "day_change_pct": 0.57,
-    "total_pnl_krw": -1525013,
-    "total_pnl_pct": -23.11
+    "total_pnl_krw": -1521977,
+    "total_pnl_pct": -23.06
   },
   "safety": {
     "price": 5351.09,
@@ -133,7 +133,7 @@ window.APP_DATA = {
       "high": null,
       "when": null,
       "action": "[급락 TF] 유가 쇼크 전 수준(7/11 종가 71.41) 복귀 = 조건③ 프록시 점등(crash_tf.md §5) — 이란 헤드라인 완화 여부 PM 판단 병기 후 게이트 판정",
-      "price": 81.74,
+      "price": 81.85,
       "fired": false
     },
     {
@@ -351,9 +351,9 @@ window.APP_DATA = {
       "cost": 192.341441,
       "price": 132.82,
       "change_pct": 2.28,
-      "value_krw": 1131505,
+      "value_krw": 1132182,
       "pnl_pct": -30.95,
-      "pnl_krw": -681424,
+      "pnl_krw": -680747,
       "outlook": "core",
       "stars": 4,
       "score": 76,
@@ -530,9 +530,9 @@ window.APP_DATA = {
       "cost": 668.357145,
       "price": 666.08,
       "change_pct": 0.03,
-      "value_krw": 1576428,
+      "value_krw": 1577371,
       "pnl_pct": -0.34,
-      "pnl_krw": -173706,
+      "pnl_krw": -172763,
       "outlook": "core",
       "stars": 4,
       "score": null,
@@ -647,9 +647,9 @@ window.APP_DATA = {
       "cost": 329.362571,
       "price": 282.54,
       "change_pct": -0.71,
-      "value_krw": 1543595,
+      "value_krw": 1544519,
       "pnl_pct": -14.22,
-      "pnl_krw": -447274,
+      "pnl_krw": -446350,
       "outlook": "core",
       "stars": 3,
       "score": 64,
@@ -801,9 +801,9 @@ window.APP_DATA = {
       "cost": 138.924697,
       "price": 99.35,
       "change_pct": 2.23,
-      "value_krw": 159411,
+      "value_krw": 159506,
       "pnl_pct": -28.49,
-      "pnl_krw": -87218,
+      "pnl_krw": -87123,
       "outlook": "hold",
       "stars": 2,
       "score": 52,
@@ -955,9 +955,9 @@ window.APP_DATA = {
       "cost": 749.239988,
       "price": 739.08,
       "change_pct": 11.11,
-      "value_krw": 19519,
+      "value_krw": 19530,
       "pnl_pct": -1.36,
-      "pnl_krw": -2374,
+      "pnl_krw": -2362,
       "outlook": "core",
       "stars": 5,
       "score": 85,
@@ -1084,9 +1084,9 @@ window.APP_DATA = {
       "cost": 356.4675,
       "price": 316.37,
       "change_pct": 1.39,
-      "value_krw": 447468,
+      "value_krw": 447736,
       "pnl_pct": -11.25,
-      "pnl_krw": -110362,
+      "pnl_krw": -110094,
       "outlook": "hold",
       "stars": 4,
       "score": 72,
@@ -1213,9 +1213,9 @@ window.APP_DATA = {
       "cost": 140.18,
       "price": 137.98,
       "change_pct": 2.11,
-      "value_krw": 129838,
+      "value_krw": 129915,
       "pnl_pct": -1.57,
-      "pnl_krw": -16106,
+      "pnl_krw": -16028,
       "outlook": "momentum",
       "stars": 2,
       "score": 48,
@@ -1285,9 +1285,9 @@ window.APP_DATA = {
       "cost": 349.779999,
       "price": 352.27,
       "change_pct": -0.5,
-      "value_krw": 66423,
+      "value_krw": 66463,
       "pnl_pct": 0.71,
-      "pnl_krw": -6548,
+      "pnl_krw": -6509,
       "outlook": "core",
       "stars": 3,
       "score": 60,
@@ -2098,7 +2098,7 @@ window.APP_DATA = {
       1315.91,
       1311.71,
       1317.26,
-      1320.4
+      1321.19
     ]
   },
   "kospi_history": {
@@ -32669,12 +32669,18 @@ window.APP_DATA = {
   },
   "pm_view": {
     "_comment": "PM(클로드)의 객관적 사견 정본 — 정훈 룰을 잠시 빼고 순수 시장 관점으로 본 독립 의견. 앱 #pmview 화면. 룰 기반 포트 운용이 우선이고 이 칸은 '다른 시선' 보조용. 보고서·메모마다 새 항목 prepend, 오래된 건 유지(시계열).",
-    "updated": "2026-12-09",
-    "source_report": "docs/reports/report_v153_2026-12-09.md",
-    "as_of": "2026-12-09 17:1x",
-    "headline": "하드플로어는 그대로 둔다 — 오늘 진짜 변화는 ORCL 룰2 전환과 내일 새벽 FOMC",
+    "updated": "2026-12-10",
+    "source_report": "docs/reports/report_v154_2026-12-10.md",
+    "as_of": "2026-12-10 17:1x",
+    "headline": "세 이벤트는 사실로 확정됐다 — 그런데 하드플로어의 '진짜 이유'가 한국에서 미국으로 옮겨갔다",
     "philosophy": "우리 룰대로 포트를 굴리는 게 항상 우선이다. 이 칸은 룰을 잠시 내려놓고 순수히 시장만 본 내 객관적 시선 — 룰과 어긋날 때가 진짜 볼 가치가 있는 지점이다. 같은 결론이면 확신 보강, 다르면 한 번 더 생각할 신호.",
     "items": [
+      {
+        "date": "2026-12-10",
+        "source_report": "docs/reports/report_v154_2026-12-10.md",
+        "title": "셋 다 사실로 확정됐는데 포트는 못 움직인다 — 하드플로어가 이유를 바꿨다",
+        "body": "어제까지 불확실했던 세 개(FOMC·AVGO·NVDA 10-Q)가 오늘 전부 사실이 됐다. FOMC는 선반영된 그대로 25bp·전원일치로 끝났고, AVGO는 숫자로 기대를 이겼고, NVDA는 기한 안에 10-Q를 냈다. 순수 시장만 보면 이건 꽤 괜찮은 하루다 — 그런데도 못 사는 이유가 바뀌었다는 걸 짚어야 한다. 처음엔 '국내 구조 사건'이 하드플로어의 명분이었는데, 지금 S&P 폭풍 95.6%ile을 만드는 축은 미국 지수 자체가 아니라 NVDA 기업고유 거버넌스 리스크로 보인다(니케이 64.7%·코스피 자체 59.1%는 보통이다). 룰은 원인을 안 가리고 발동하니 바뀌는 건 없지만, '이게 왜 막혀 있나'를 서술할 때 한국 책임으로 돌리면 틀린 그림이 된다. 외인이 5일째 팔고 있는데 지수가 버틴 건 외인 복귀가 아니라 SK하이닉스 자사주다 — 질이 다른 방어다. 오늘 유일하게 결론을 바꿀 수 있었던 건 NVDA 10-Q였는데, 접수는 됐지만 '내부통제 중대한 취약점' 문구가 그대로 남아 있다 — 서류상 의무는 지켰지만 리스크 자체는 안 끝났다는 뜻이다. 내일 AVGO 홀드 만기가 유일한 판정 지점이고 그 외엔 이번 주도 판정만 한다."
+      },
       {
         "date": "2026-12-09",
         "source_report": "docs/reports/report_v153_2026-12-09.md",
@@ -42825,16 +42831,16 @@ window.APP_DATA = {
     "reconcile": []
   },
   "fx_exposure": {
-    "fx_rate": 1320.4,
+    "fx_rate": 1321.19,
     "fx_cost_basis": 1460.9,
-    "total_krw": 5394546,
+    "total_krw": 5397773,
     "buckets": [
       {
         "currency": "USD",
-        "value_krw": 5394529,
+        "value_krw": 5397756,
         "weight": 100.0,
-        "stock_krw": 5074187,
-        "cash_krw": 320342
+        "stock_krw": 5077222,
+        "cash_krw": 320534
       },
       {
         "currency": "KRW",
@@ -42844,78 +42850,78 @@ window.APP_DATA = {
         "cash_krw": 17
       }
     ],
-    "sensitivity_1pct_krw": 53945,
+    "sensitivity_1pct_krw": 53978,
     "attribution": {
       "price_krw": -985083,
-      "fx_krw": -634669,
-      "cross_krw": 94739,
-      "total_krw": -1525013,
+      "fx_krw": -631100,
+      "cross_krw": 94206,
+      "total_krw": -1521977,
       "note": "미국주만 분해 · F₀=us_avg_fx_cost(체결 실측·시장종가 기준)라 환 기여 절대액에 잔여 오차"
     },
     "by_stock": [
       {
         "label": "GOOGL",
         "ticker": "GOOGL",
-        "total_krw": -447274,
+        "total_krw": -446350,
         "price_krw": -283024,
-        "fx_krw": -191469,
-        "cross_krw": 27219
+        "fx_krw": -190392,
+        "cross_krw": 27066
       },
       {
         "label": "NVDA",
         "ticker": "NVDA",
-        "total_krw": -681424,
+        "total_krw": -680747,
         "price_krw": -561024,
-        "fx_krw": -174356,
-        "cross_krw": 53956
+        "fx_krw": -173376,
+        "cross_krw": 53652
       },
       {
         "label": "VOO",
         "ticker": "VOO",
-        "total_krw": -173706,
+        "total_krw": -172763,
         "price_krw": -5963,
-        "fx_krw": -168317,
-        "cross_krw": 573
+        "fx_krw": -167370,
+        "cross_krw": 570
       },
       {
         "label": "AVGO",
         "ticker": "AVGO",
-        "total_krw": -110362,
+        "total_krw": -110094,
         "price_krw": -62748,
-        "fx_krw": -53648,
-        "cross_krw": 6035
+        "fx_krw": -53347,
+        "cross_krw": 6001
       },
       {
         "label": "ORCL",
         "ticker": "ORCL",
-        "total_krw": -87218,
+        "total_krw": -87123,
         "price_krw": -70256,
-        "fx_krw": -23719,
-        "cross_krw": 6757
+        "fx_krw": -23586,
+        "cross_krw": 6719
       },
       {
         "label": "SpaceX",
         "ticker": "SPCX",
-        "total_krw": -16106,
+        "total_krw": -16028,
         "price_krw": -2290,
-        "fx_krw": -14036,
-        "cross_krw": 220
+        "fx_krw": -13957,
+        "cross_krw": 219
       },
       {
         "label": "AAPL",
         "ticker": "AAPL",
-        "total_krw": -6548,
+        "total_krw": -6509,
         "price_krw": 519,
-        "fx_krw": -7018,
+        "fx_krw": -6979,
         "cross_krw": -50
       },
       {
         "label": "MU",
         "ticker": "MU",
-        "total_krw": -2374,
+        "total_krw": -2362,
         "price_krw": -297,
-        "fx_krw": -2105,
-        "cross_krw": 29
+        "fx_krw": -2094,
+        "cross_krw": 28
       }
     ],
     "percentile": {
@@ -42928,21 +42934,21 @@ window.APP_DATA = {
           "n": 252
         },
         "3y": {
-          "percentile": 2.0,
+          "percentile": 2.1,
           "low": 1309.3,
           "high": 1554.48,
           "n": 756
         },
         "5y": {
-          "percentile": 28.6,
+          "percentile": 28.9,
           "low": 1192.4,
           "high": 1554.48,
           "n": 1260
         }
       },
       "status": "live",
-      "current": 1320.4,
-      "chg_3m_pct": -4.08
+      "current": 1321.19,
+      "chg_3m_pct": -4.03
     },
     "status": "live"
   },
@@ -43262,7 +43268,7 @@ window.APP_DATA = {
         "level": "warning",
         "category": "currency",
         "title": "통화 쏠림 — 달러 편중",
-        "detail": "달러 자산 100.0% · 원/달러 5년 28.6%ile 저평가. 환율 1% 변동 = 총자산 +53,945원. 룰6 통화 판정 = 저평가 — 조정 경로 검토."
+        "detail": "달러 자산 100.0% · 원/달러 5년 28.9%ile 저평가. 환율 1% 변동 = 총자산 +53,978원. 룰6 통화 판정 = 저평가 — 조정 경로 검토."
       },
       {
         "level": "warning",
@@ -43292,7 +43298,7 @@ window.APP_DATA = {
         "level": "info",
         "category": "currency",
         "title": "환손익이 종목손익을 잠식 중",
-        "detail": "미국주 종목 기여 -985,083원인데 환 기여 -634,669원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +94,739원)."
+        "detail": "미국주 종목 기여 -985,083원인데 환 기여 -631,100원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +94,206원)."
       },
       {
         "level": "info",
@@ -43306,7 +43312,7 @@ window.APP_DATA = {
     "status": "live"
   },
   "performance": {
-    "generated_at": "2026-12-10 08:23",
+    "generated_at": "2026-12-10 08:57",
     "from": "2026-06-15",
     "to": "2026-12-10",
     "days": 128,
@@ -43469,12 +43475,12 @@ window.APP_DATA = {
       "note": "체결가→기간 말 종가 · 매도는 '팔지 않았다면'의 반대 부호 · 사후확신이지 판정이 아니다"
     },
     "reconcile": {
-      "n": 135,
+      "n": 136,
       "worst": [
         "2026-12-03",
         -10.75
       ],
-      "within_1pct": 96,
+      "within_1pct": 97,
       "snapshot_lag": 39,
       "unexplained": [],
       "ok": true

@@ -1,14 +1,14 @@
 {
   "date": "2026-12-10",
-  "fx_usdkrw": 1320.58,
+  "fx_usdkrw": 1321.19,
   "kr_value": 0,
   "kr_pnl": 0,
   "us_value_usd": 3842.92,
   "us_pnl_usd": -674.3,
   "cash_krw": 17,
   "cash_usd": 242.61,
-  "total_assets_krw": 5395282,
-  "stock_pnl_krw": -890465,
+  "total_assets_krw": 5397774,
+  "stock_pnl_krw": -890877,
   "positions": {
     "NVDA": {
       "price": 132.82,

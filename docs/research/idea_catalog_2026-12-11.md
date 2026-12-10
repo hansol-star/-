@@ -24,8 +24,8 @@
 | 4 | **AI가 스스로 늘린 규칙을 주기적으로 덜어낸다** | [AllPath](https://arxiv.org/abs/2610.26662) — 사람이 AI가 추가한 규칙 19개 중 11개를 삭제 | 추가만 함(검사 71개) | 기반이 무거워진 원인 |
 | 5 | **규칙마다 성적표** — 맞은 횟수·틀린 횟수·우연일 확률. 점수로 존폐 결정 | fadacai-portfolio | 도입 전 검정만 있고 도입 후 성적은 대부분 없음 | 안 맞는 규칙을 버릴 근거 |
 | 6 | **매수 전에 내 과거 실수를 먼저 보여준다** | [tradememory](https://github.com/mnemox-ai/tradememory-protocol) · [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 사후 회고만 있음 | 우리 손실은 내려가는 중의 매수(-56만원)에 몰려 있다 |
-| 7 | **직접 매매도 이유를 한 줄 남기고, 주간에 손익이 아니라 결정을 채점** | [trading journal skill](https://github.com/georgezouq/awesome-ai-in-finance) 계열 | 체결만 기록 · 11/23~12/4 직접 체결 10건이 원장에 늦게 들어옴 | 누구의 판단이 맞는지 알 수 있다 |
-| 8 | **AI는 "사라"가 아니라 "사지 마라" 장치** | [Zenn 기록](https://zenn.dev/ino38/articles/ai-investment-engine-full-record) (일본, 시뮬레이션) | 오더북이 "살 것"을 제안 | AI는 "아무것도 안 함"을 잘 못 고른다 |
+| 7 | **직접 매매도 이유를 한 줄 남기고, 주간에 손익이 아니라 결정을 채점** | [매매일지 스킬](https://github.com/georgezouq/awesome-ai-in-finance)(목록 설명 기준) | 체결만 기록 · 11/23~12/4 직접 체결 10건이 원장에 늦게 들어옴 | 누구의 판단이 맞는지 알 수 있다 |
+| 8 | **AI는 "사라"가 아니라 "사지 마라" 장치** | [Zenn 기록](https://zenn.dev/ino38/articles/ai-investment-engine-full-record) (일본 · 시뮬레이션과 AI 자기 분석 — 증거가 아니라 아이디어) | 오더북이 "살 것"을 제안 | AI는 "아무것도 안 함"을 잘 못 고른다 |
 | 9 | **"지금 감시하지 못하는 것"을 화면에 띄운다** | AllPath — 큰 사고는 검사를 통과한 '조용히 감시 빠짐'이었고 사람이 손으로 찾음 | 경고 20여 개에 묻힘 | 조용한 실패 방지 |
 | 10 | **AI 몫의 순가치를 미리 정한 규칙으로 판정**(AI 없는 장부와 비교, AI 비용 차감) | [RakshaQuant](https://github.com/HimanshuMohanty-Git24/RakshaQuant) | 룰7(구독비 차감 순가치) 있음 — 비슷 | 시작 전에 합격선을 못 박는다 |
 
@@ -46,7 +46,7 @@
 | 어려운 지표를 내 종목에 무슨 뜻인지 쉬운 말로 | Molly Nguyen | 약함 |
 | 지난주 걸린 것은 다음 주에 반드시 다시 나온다 | Molly Nguyen | 있음(이월 점검) |
 | 그날 판단에 쓴 데이터를 얼려 두고 나중에 다시 판단시켜 비교 | fadacai-portfolio | 시세 스냅샷만 |
-| 외부 글은 지시가 아니라 자료로 취급 | [agentic-trading-desk](https://github.com/Oft3r/agentic-trading-desk) 등 18곳 | 있음 |
+| 외부 글은 지시가 아니라 자료로 취급 | [agentic-trading-desk](https://github.com/Oft3r/agentic-trading-desk) | 있음 |
 
 ## C. 안 가져올 것
 

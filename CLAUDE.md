@@ -230,7 +230,7 @@
 
 - **★[12/11 정훈 승인 — 새 틀 전환 · 아래의 루틴 서술보다 우선]** 매일 영상 분석(R1)·매일 보고서(C3·R2) **폐지**.
   평일 16:10·20:10 마감 대사가 신호등(`desk_v2.py push`)을 돌려 **바뀐 날만** 카톡. 보고서·사건 분석은 정훈이 부를 때 대화형.
-  C2(16:00 재료)·R3(토)·price_watch는 유지. 정본 = `docs/routines.md` 맨 위 · 설계 = `docs/research/system_redesign_2026-12-11.md`.
+  C2(16:00 재료)·R3(토)·price_watch는 유지. 하루 3회 할 일 카톡(JD-brief)도 폐지. 정본 = `docs/routines.md` 맨 위 · 설계 = `docs/research/system_redesign_2026-12-11.md`.
 
 - **★[8/31 이전 완료 · 9/1 루틴까지] 전부 로컬 윈도우**(한국 주거 IP·Python 3.12·전체 히스토리 776커밋).
   ★**[9/10 분업 전환 — 정훈 지시]** 로컬 무인 R2가 9/1~9/10 **자력 완주 0/8**(`docs/research/local_regression_audit_2026-09-10.md`) →

@@ -40,7 +40,7 @@ $Weekdays = @('Monday','Tuesday','Wednesday','Thursday','Friday')
 #     @{ Kind='r1'; Name='JD-R1-video-prefetch'; Time='10:00'; Days=$Weekdays; Desc='영상 리서치 프리페치 (3채널 자막)'; Hours=2 }
 #     @{ Kind='r2'; Name='JD-R2-main-report';    Time='17:40'; Days=$Weekdays; Desc='할 일 카톡 배달부 (C3 보고서 없으면 폴백 작성)'; Hours=3 }
 $Routines = @()
-$Retired = @('JD-R1-video-prefetch','JD-R2-main-report','JD-R3-calibration','JD-R4a-retry-2000','JD-R4b-retry-2115','JD-R4c-retry-0230')
+$Retired = @('JD-R1-video-prefetch','JD-R2-main-report','JD-brief','JD-R3-calibration','JD-R4a-retry-2000','JD-R4b-retry-2115','JD-R4c-retry-0230')
 
 if ($Unregister) {
   if (Get-ScheduledTask -TaskName $CatchupName -TaskPath "$Folder\" -ErrorAction SilentlyContinue) {
@@ -174,7 +174,9 @@ if (Test-Path $Closer) {
 #   시각 = 국내 개장 09:05 · 국내 마감 15:40 · 미국 개장 22:35
 $BriefName = 'JD-brief'
 $Notify = Join-Path $Repo '.claude\skills\portfolio-desk\scripts\notify.py'
-if (Test-Path $Notify) {
+# ★[2026-12-11 정훈 승인 '응, 꺼'] 하루 3회 할 일 카톡 폐지 — 매일 보고서가 멈춰 목록이 낡는다. 알림은 신호등(바뀐 날만).
+#   되살리려면 아래 조건의 `$false -and`를 지우고 $Retired에서 'JD-brief'를 뺀다.
+if ($false -and (Test-Path $Notify)) {
   $bAction = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument (
     "-ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -Command " +
     "`"& { `$env:Path='$env:LOCALAPPDATA\Programs\Python\Python312;' + `$env:Path; " +

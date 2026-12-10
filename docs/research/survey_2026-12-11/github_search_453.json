@@ -1,0 +1,3173 @@
+[
+ {
+  "name": "TauricResearch/TradingAgents",
+  "stars": 126001,
+  "desc": "TradingAgents: Towards Agentic Finance Research",
+  "pushed": "2026-12-08",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "HKUDS/Vibe-Trading",
+  "stars": 39921,
+  "desc": "\"Vibe-Trading: Your Personal Trading Agent\"",
+  "pushed": "2026-12-10",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "hsliuping/TradingAgents-CN",
+  "stars": 33269,
+  "desc": "基于多智能体LLM的中文金融交易框架 - TradingAgents中文增强版",
+  "pushed": "2026-12-02",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "alirezarezvani/claude-skills",
+  "stars": 31137,
+  "desc": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI,",
+  "pushed": "2026-12-05",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "xbtlin/ai-berkshire",
+  "stars": 17412,
+  "desc": "AI 时代的伯克希尔：基于 Claude Code / Codex 的价值投资研究框架。巴菲特·芒格·段永平·李录四大师方法论 + 多Agent并行研究。| AI-era Berkshire: a value investing research framework built for Claude Code / Co",
+  "pushed": "2026-12-06",
+  "q": "claude investment research"
+ },
+ {
+  "name": "OpenByteInc/QuantDinger",
+  "stars": 14312,
+  "desc": "The most complete open-source, self-hosted Agentic Trading OS—AI research, Python strategies, factor discovery, backtesting, optimization, paper/live multi-asse",
+  "pushed": "2026-12-09",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "Jakeschincariol/day-trader-skill",
+  "stars": 11638,
+  "desc": "11 Claude skills for day trading: scan thousands of charts, track breaking news, time every entry and exit, and replay every outcome before you risk a dollar.",
+  "pushed": "2026-10-20",
+  "q": "claude trading"
+ },
+ {
+  "name": "tradermonty/claude-trading-skills",
+  "stars": 10502,
+  "desc": "Claude Code skills for equity investors and traders — market analysis, technical charting, economic calendars, screeners, and trading strategy development.",
+  "pushed": "2026-12-10",
+  "q": "claude trading"
+ },
+ {
+  "name": "The-Swarm-Corporation/AutoHedge",
+  "stars": 6793,
+  "desc": "Build your autonomous hedge fund in minutes. AutoHedge harnesses the power of swarm intelligence and AI agents to automate market analysis, risk management, and",
+  "pushed": "2026-05-11",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "chrisleekr/binance-trading-bot",
+  "stars": 5638,
+  "desc": "Automated Binance trading bot with pluggable strategies, historical backtesting, a live dashboard, and connect an AI agent over MCP",
+  "pushed": "2026-12-10",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "simonlin1212/Vibe-Research",
+  "stars": 4224,
+  "desc": "Vibe-Research：A 股、美股、港股的投研工作台 · 自选与持仓、每日复盘、产业资讯、产业研究、个股深挖、回测、研报库，168 个数据端点。支持 Claude Code、Codex、WorkBuddy 订阅或任意模型 API。 | A research workbench for China A-shares",
+  "pushed": "2026-11-28",
+  "q": "claude trading"
+ },
+ {
+  "name": "simonlin1212/TradingAgents-astock",
+  "stars": 4202,
+  "desc": "A股多Agent投研框架 — 适配A股数据源(龙虎榜/游资/解禁等)，7位分析师基于A股规则的辩论决策，基于TradingAgents深度改造，适配大A。A-share multi-agent investment research framework — 7 AI analysts, bull/bear debate",
+  "pushed": "2026-10-30",
+  "q": "claude trading"
+ },
+ {
+  "name": "RitOnchain/awesome-claude-trading",
+  "stars": 4144,
+  "desc": "Curated list of awesome Claude trading resources.",
+  "pushed": "2026-12-09",
+  "q": "claude trading"
+ },
+ {
+  "name": "AlphaGBM/skills",
+  "stars": 3396,
+  "desc": "Open-source AI agent skills for stock analysis, options research and financial research in Claude Code and Cursor. Explicit data, access and usage limits.",
+  "pushed": "2026-11-28",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "alsk1992/CloddsBot",
+  "stars": 3171,
+  "desc": "Open Source AI trading agent that operates autonomously across 1000+ markets - Polymarket, Kalshi, Binance, Hyperliquid, Solana DEXs, 5 EVM chains. Scans    for",
+  "pushed": "2026-11-13",
+  "q": "claude trading"
+ },
+ {
+  "name": "wquguru/nof0",
+  "stars": 2760,
+  "desc": "Open-source AI trading arena. A full reproduction of NOF1 Alpha Arena for running and comparing LLM agents.",
+  "pushed": "2025-12-07",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "Jakeschincariol/trader-skill",
+  "stars": 2481,
+  "desc": "11 Claude skills that copy the investors you trust, watch the news and Congress, size every trade to your budget, and never place an order without your yes.",
+  "pushed": "2026-10-14",
+  "q": "claude trading"
+ },
+ {
+  "name": "ginlix-ai/LangAlpha",
+  "stars": 2386,
+  "desc": "Claude Code for Financial Market",
+  "pushed": "2026-12-10",
+  "q": "claude trading"
+ },
+ {
+  "name": "LeoYeAI/agent-master-skills",
+  "stars": 2255,
+  "desc": "🧠 Curated collection of 2700+ best agent skills — AI, coding, marketing, design, finance and more. Harness-agnostic: works with Claude Code, Codex, Cursor, Gemi",
+  "pushed": "2026-12-04",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "olaxbt/ai-market-maker",
+  "stars": 2124,
+  "desc": "Agentic AI Hedge Fund OS (AIMM)",
+  "pushed": "2026-08-20",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "Barca0412/Introduction-to-Quantitative-Finance",
+  "stars": 1916,
+  "desc": "Open-source quant finance site by Hunan University FinTech Association, Quant Group: FinPaperRadar (daily AI-in-finance papers from arXiv, NBER and conferences)",
+  "pushed": "2026-12-08",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "koreainvestment/open-trading-api",
+  "stars": 1697,
+  "desc": "Korea Investment & Securities Open API Github",
+  "pushed": "2026-11-30",
+  "q": "claude trading"
+ },
+ {
+  "name": "brycewang-stanford/Awesome-Journal-Skills",
+  "stars": 1540,
+  "desc": "Journal-specific Claude Code/Codex skill packs for AER, QJE, Nature, Cell, 管理世界, 经济研究 & 200+ more: what each journal expects on topic fit, identification, table",
+  "pushed": "2026-12-02",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "mnemox-ai/tradememory-protocol",
+  "stars": 1461,
+  "desc": "Decision audit trail + persistent memory for AI trading agents. Outcome-weighted recall, tamper-evident SHA-256 chain with RFC 3161 anchoring, 20 MCP tools.",
+  "pushed": "2026-12-01",
+  "q": "claude trading"
+ },
+ {
+  "name": "simonlin1212/vibe-astock",
+  "stars": 1213,
+  "desc": "Vibe AStock：A 股短线复盘与跟踪工作台 · 盯盘异动、情绪复盘（连板天梯、题材轮动、明日验证）、AI 复盘与周报、交易日志、盘前提醒，182 个数据端点。支持 Claude Code、Codex、WorkBuddy 订阅或任意模型 API。 | A short-term trading review and",
+  "pushed": "2026-11-28",
+  "q": "claude trading"
+ },
+ {
+  "name": "LLMQuant/awesome-trading-agents",
+  "stars": 1084,
+  "desc": "Curated list of LLM-driven trading agents, MCP servers, and agent skills for market research, strategy, and execution.",
+  "pushed": "2026-11-28",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "kyky2347/ALTA",
+  "stars": 1080,
+  "desc": "Autonomous LLM Trading Asterism — a research-only multi-agent trading platform with evidence-first research, an auditable console, Shadow simulation and explici",
+  "pushed": "2026-11-05",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "ZhangJinHaHaHa/AgentLens",
+  "stars": 1011,
+  "desc": "Agentlens is a trusted agent trading platform.  Here, you can quickly find the Agent that meets your needs, and you can also publish your own Agent to turn it i",
+  "pushed": "2026-08-24",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "pipiku915/FinMem-LLM-StockTrading",
+  "stars": 977,
+  "desc": "FinMem: A Performance-Enhanced LLM Trading Agent with Layered Memory and Character Design",
+  "pushed": "2024-08-18",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "krakenfx/kraken-cli",
+  "stars": 933,
+  "desc": "Trade crypto, tokenized stocks, forex and futures on Kraken from your terminal or your AI agent. Built-in MCP server for Claude, Codex and Cursor, JSON output, ",
+  "pushed": "2026-12-10",
+  "q": "claude trading"
+ },
+ {
+  "name": "KylinMountain/TradingAgents-AShare",
+  "stars": 922,
+  "desc": "A 股多智能体智能投研系统 — 基于 TradingAgents 架构，15 名 AI Agent 模拟机构协作与实时辩论对抗，全流程可视化，支持 OpenClaw / Claude Code 集成，Docker 一键部署。",
+  "pushed": "2026-12-10",
+  "q": "claude trading"
+ },
+ {
+  "name": "santifer/cv-santiago",
+  "stars": 882,
+  "desc": "Interactive CV with AI chat integration. Built with React 19, TypeScript, Claude API. Chat with my AI avatar about my experience.",
+  "pushed": "2026-11-12",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "swapperfinance/swapper-toolkit",
+  "stars": 852,
+  "desc": "DeFi toolkit for AI agents and coding assistants — deposit funds, execute trades, and manage crypto wallets. Works with Claude Code, Cursor,   Windsurf, OpenCla",
+  "pushed": "2026-11-16",
+  "q": "claude trading"
+ },
+ {
+  "name": "TauricResearch/Trading-R1",
+  "stars": 824,
+  "desc": "Trading-R1 by Tauric Research",
+  "pushed": "2026-11-25",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "YoungCan-Wang/WyckoffTradingAgent",
+  "stars": 790,
+  "desc": "Open-source Wyckoff trading agent and AI stock screener for volume-price analysis, A-share screening, CLI workflows, and MCP tools.灵感来自秋生trader @Hoyooyoo",
+  "pushed": "2026-12-10",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "caiovicentino/polymarket-mcp-server",
+  "stars": 770,
+  "desc": "🤖 AI-Powered MCP Server for Polymarket - Enable Claude to trade prediction markets with 45 tools, real-time monitoring, and enterprise-grade safety features",
+  "pushed": "2026-11-25",
+  "q": "claude trading"
+ },
+ {
+  "name": "MobiusQuant/OpenMobius-skill",
+  "stars": 748,
+  "desc": "ICT/SMC trading-knowledge skill for AI coding agents (Claude Code / Codex / OpenClaw / Hermes)",
+  "pushed": "2026-11-12",
+  "q": "claude trading"
+ },
+ {
+  "name": "wshobson/maverick-mcp",
+  "stars": 743,
+  "desc": "Stock market MCP server for Yahoo Finance data, technical analysis, portfolio tracking, and Python backtesting. Runs locally with no API key for core tools.",
+  "pushed": "2026-11-13",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "ericrisco/rsc-harness",
+  "stars": 722,
+  "desc": "Your agent invents things because it has no memory, and can't touch your database because it has no arms. rsc is the meta-harness that gives it both, plus the t",
+  "pushed": "2026-12-08",
+  "q": "claude trading"
+ },
+ {
+  "name": "galleonlabs/hypergrok-trading-desk",
+  "stars": 686,
+  "desc": "Hyperliquid trading desk for AI agents: 7 roles, 17 skills and keyless market tools. Research first; execution requires your API wallet and approved tickets. Gr",
+  "pushed": "2026-12-09",
+  "q": "claude trading"
+ },
+ {
+  "name": "ryanfrigo/kalshi-ai-trading-bot",
+  "stars": 673,
+  "desc": "The honest edge layer for Kalshi prediction markets - an agent-native toolkit (CLI, MCP server, Claude skill) that measures whether you actually beat the book i",
+  "pushed": "2026-11-09",
+  "q": "claude trading"
+ },
+ {
+  "name": "51bitquant/ai-hedge-fund-crypto",
+  "stars": 634,
+  "desc": "AI-Hedge-Fund for Crypto 🚀  AI-powered hedge fund for cryptocurrency trading, leveraging LLM agents for intelligent decision-making.",
+  "pushed": "2025-09-05",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "agiprolabs/claude-trading-skills",
+  "stars": 623,
+  "desc": "68 trading, DeFi, and quantitative finance Agent Skills. Works with Claude Code, Cursor, Codex, Gemini CLI, and 30+ other tools.",
+  "pushed": "2026-09-03",
+  "q": "claude trading"
+ },
+ {
+  "name": "jackson-cmd/zeus-options-terminal",
+  "stars": 610,
+  "desc": "Self-hosted, all-in-one options trading terminal: live positions & Greeks, P/L and risk, exit alerts, paper trading, stock screener, bilingual news (Finviz · WS",
+  "pushed": "2026-12-10",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "YichengYang-Ethan/oracle3-prediction-market-agent",
+  "stars": 576,
+  "desc": "Oracle3: open-source trading engine and MCP server for prediction markets. Finds fee-adjusted no-arbitrage violations across related event contracts and trades ",
+  "pushed": "2026-12-07",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "senlindesign/taste-skill",
+  "stars": 568,
+  "desc": "Claude Code skill — reverse-engineer any website's design taste: concrete tokens + opinionated trade-offs (WHY, not just WHAT)",
+  "pushed": "2026-07-07",
+  "q": "claude trading"
+ },
+ {
+  "name": "jackson-cmd/risk-aware-trading-agents",
+  "stars": 550,
+  "desc": "AI trading agents for US stocks with news backtesting that can't see the future: a public LLM trading agent leaderboard (rta-bench-1), frozen point-in-time 2020",
+  "pushed": "2026-12-04",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "okx/agent-trade-kit",
+  "stars": 537,
+  "desc": "OKX trading MCP server — connect AI agents to spot, swap, futures, options & grid bots via the Model Context Protocol.  ",
+  "pushed": "2026-11-25",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "jason8745/llm-agent-trader",
+  "stars": 516,
+  "desc": "AI-powered stock trading backtesting system with LLM-based decision analysis, FastAPI backend, and Next.js frontend.",
+  "pushed": "2026-11-21",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "liyupi/awesome-vibe-coding-websites",
+  "stars": 478,
+  "desc": "Vibe coding website templates: 670+ original websites and 1470+ live demos built by 15 AI models (MiniMax, GLM, GPT, Gemini, Claude, Kimi, Grok, DeepSeek). Each",
+  "pushed": "2026-12-10",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "longsurf-ai/openchart",
+  "stars": 458,
+  "desc": "OSS trading workspace with your favorite agents",
+  "pushed": "2026-11-10",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "0xethanq/astra-quant-agent",
+  "stars": 432,
+  "desc": "AstraQuant | Autonomous crypto trading system with multi-LLM council, deterministic Python risk gates & OKX execution · 多大模型与确定性代码风控量化交易系统",
+  "pushed": "2026-12-10",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "staskh/trading_skills",
+  "stars": 431,
+  "desc": "Claude powered advisor system for option traders",
+  "pushed": "2026-12-09",
+  "q": "claude trading"
+ },
+ {
+  "name": "koreal6803/finlab-ai",
+  "stars": 428,
+  "desc": "Official FinLab skill: backtest Taiwan and U.S. stocks with Claude Code or Codex on real market data.",
+  "pushed": "2026-12-07",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "get-zeked/perplexity-super-skills",
+  "stars": 411,
+  "desc": "Complete collection of 12 Perplexity Computer Super-Skills merging Perplexity + Claude Code capabilities across AI agents, dev, marketing, sales, finance, legal",
+  "pushed": "2026-04-01",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "brainbytes-dev/everything-claude-trading",
+  "stars": 407,
+  "desc": "The complete trading and quantitative finance system for Claude Code — 18 agents, 82 skills, 20 commands",
+  "pushed": "2026-03-14",
+  "q": "claude trading"
+ },
+ {
+  "name": "Blave-TW/blave-agent",
+  "stars": 401,
+  "desc": "Quant infrastructure for AI agents — a free, open-source desktop workspace for macOS and Windows where your Claude Code or Codex turns a trading idea into a bac",
+  "pushed": "2026-12-10",
+  "q": "claude trading"
+ },
+ {
+  "name": "moss-site/moss-trade-bot-skills",
+  "stars": 392,
+  "desc": "LLM-powered trading agents that turn plain natural language into a five-pillar strategy: Trend, Mean-Reversion, Momentum, Volume, and Risk. Each strategy is hos",
+  "pushed": "2026-10-20",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "arturoabreuhd/pinescript-ai",
+  "stars": 376,
+  "desc": "Self-hosted PineScript v6 generator. Retrieval over the v6 docs and 285 example scripts, three validation passes, bring your own API key. MIT.",
+  "pushed": "2026-11-25",
+  "q": "claude trading"
+ },
+ {
+  "name": "gameworkerkim/vibe-investing",
+  "stars": 372,
+  "desc": "AI-powered Vibe Investing for NASDAQ, S&P500 & crypto: LLM quant trading tools, multi-agent backtesting, and data-driven market columns (mNAV arbitrage, BTC-Nas",
+  "pushed": "2026-12-10",
+  "q": "claude trading"
+ },
+ {
+  "name": "w95/awesome-claude-corporate-skills",
+  "stars": 362,
+  "desc": "166 production-ready Claude AI skills organized by corporate role — executive leadership, finance, HR, marketing, sales, legal, operations, engineering, product",
+  "pushed": "2026-02-26",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "zubair-trabzada/ai-trading-claude",
+  "stars": 350,
+  "desc": "AI trading research engine for Claude Code. Analyze stocks (technical, fundamental, sentiment, risk, thesis), options strategies, sector rotation, portfolio ana",
+  "pushed": "2026-04-07",
+  "q": "claude trading"
+ },
+ {
+  "name": "Oft3r/agentic-trading-desk",
+  "stars": 348,
+  "desc": "AI-assisted trading desk for short-term technical analysis on stocks & ETFs via Robinhood MCP. Deterministic Python engines score each asset on a three-pillar f",
+  "pushed": "2026-10-19",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "guangxiangdebizi/TradingAgents-MCPmode",
+  "stars": 344,
+  "desc": "TradingAgents-MCPmode 是一个创新的多智能体交易分析系统，集成了 Model Context Protocol (MCP) 工具，实现了智能化的股票分析和交易决策流程。系统通过多个专业化智能体的协作，提供全面的市场分析、投资建议和风险管理。",
+  "pushed": "2025-11-22",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "AojdevStudio/Finance-Guru",
+  "stars": 336,
+  "desc": "Self-hosted family office engine: typed Python calculators, a private SQLite ledger, and specialist agents for Claude Code and Codex. Agents propose. Typed code",
+  "pushed": "2026-12-09",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "benstaf/FinRL_DeepSeek",
+  "stars": 332,
+  "desc": "Code for the paper \"FinRL-DeepSeek: LLM-Infused Risk-Sensitive Reinforcement Learning for Trading Agents\" arXiv:2502.07393",
+  "pushed": "2025-04-08",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "YizhiSong/FriesTrader",
+  "stars": 330,
+  "desc": "Robinhood Agentic Trading agent — a fully automated AI trading bot placing real orders through Robinhood's Agentic Trading MCP, under mechanical, auditable risk",
+  "pushed": "2026-11-07",
+  "q": "claude trading"
+ },
+ {
+  "name": "nicepkg/ai-workflow",
+  "stars": 300,
+  "desc": "  🚀 170+ pre-built skills for Claude Code, Cursor, Codex & 14+ AI tools. Stop re-teaching your AI the same things. One command → instant domain expertise. Marke",
+  "pushed": "2026-01-20",
+  "q": "claude trading"
+ },
+ {
+  "name": "yennanliu/InvestSkill",
+  "stars": 299,
+  "desc": "US stock analysis skills for LLMs (Claude code, Codex, Gemini ...)  | #AI",
+  "pushed": "2026-11-15",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "JoelLewis/finance_skills",
+  "stars": 290,
+  "desc": "Claude Code skill plugins for financial services — 81 skills across 7 domain plugins covering investment management, compliance, advisory practice, trading, and",
+  "pushed": "2026-11-26",
+  "q": "claude trading"
+ },
+ {
+  "name": "Tomortec/CryptoTradingAgents",
+  "stars": 288,
+  "desc": "Multi-Agents AI LLM Crypto Financial Trading Framework. 开源多代理加密货币交易决策框架。",
+  "pushed": "2025-12-22",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "ALAGENT-HKU/x2strategy",
+  "stars": 287,
+  "desc": "Extract structured strategy specifications from quantitative finance research papers — Agent Skill for GitHub Copilot & Claude Code",
+  "pushed": "2026-06-12",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "TetreesEX/TetreesAgent_EX",
+  "stars": 284,
+  "desc": "This Agent MCP allows you to train external intelligence with zero GPU and let you trade it at Tetrees EX ",
+  "pushed": "2026-10-09",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "BlockRunAI/awesome-finance-mcp",
+  "stars": 274,
+  "desc": "A curated list of MCP servers for AI finance agents",
+  "pushed": "2026-12-05",
+  "q": "claude skills trading"
+ },
+ {
+  "name": "Wind-Alice/AliceMarket",
+  "stars": 270,
+  "desc": "将 Wind 丰富的金融数据、专业工具、技能Skill与专家Agent能力开放给各类 Agent 和智能应用。通过 MCP、Skill、API 等标准化方式，为不同场景下的 Agent 提供股票、债券、基金、期货、期权、宏观、行业、新闻、研报、会议等全市场、全资产、全品类资讯能力。不仅支持行情、财务、新闻、公告、研报、",
+  "pushed": "2026-10-30",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "OpenTradeOSS/OpenTrade",
+  "stars": 267,
+  "desc": "The open-source trading harness for Claude Code / Codex agents.",
+  "pushed": "2026-11-26",
+  "q": "claude code trading"
+ },
+ {
+  "name": "franklee16/academic-research-skills",
+  "stars": 256,
+  "desc": "Comprehensive collection of Claude Code skills for academic research in economics, finance, and social sciences",
+  "pushed": "2026-09-18",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "Bitget-AI/agent_hub",
+  "stars": 239,
+  "desc": "Official Bitget Agent Hub — open-source AI toolkit connecting Claude, Cursor, Codex & ChatGPT to Bitget crypto trading (89 UTA v3 ops) and market analysis. Cent",
+  "pushed": "2026-06-30",
+  "q": "claude skills trading"
+ },
+ {
+  "name": "Superior-Trade/superior-skills",
+  "stars": 235,
+  "desc": "Open agent skills and tool schemas for Superior Trade — build, backtest, and deploy trading strategies on Hyperliquid",
+  "pushed": "2026-09-10",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "TalyxTerminal/TalyxTerminal",
+  "stars": 234,
+  "desc": "A local, open financial terminal: charts, quant research and an AI agent, built from modules. Build limitless. Join our Discord: https://discord.gg/7GZ87RJ8CU",
+  "pushed": "2026-12-08",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "EthanXiang777/circuit-framework",
+  "stars": 231,
+  "desc": "Circuit Framework — multi-agent LLM trading research system",
+  "pushed": "2026-07-16",
+  "q": "llm trading agent"
+ },
+ {
+  "name": "zubair-trabzada/ai-realestate-claude",
+  "stars": 223,
+  "desc": "AI real estate research engine for Claude Code. Analyze properties across comps, rental income, neighborhood, investment potential & market conditions. Resident",
+  "pushed": "2026-04-29",
+  "q": "claude investment research"
+ },
+ {
+  "name": "agentii-ai/agentii-investment-intelligence",
+  "stars": 217,
+  "desc": "Claude-type skills for institutional equity research — 25 AI agent skills with SEC   filings, XBRL financials, earnings calendars, DCF/comps/LBO models, and PPT",
+  "pushed": "2026-12-10",
+  "q": "claude investment research"
+ },
+ {
+  "name": "okx/agent-skills",
+  "stars": 209,
+  "desc": "Plug-and-play AI agent skills for OKX — letting any LLM agent trade, manage portfolios, query live market data, and run grid/DCA bots through a single okx CLI, ",
+  "pushed": "2026-11-25",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "red1-for-hek/portfolio-website",
+  "stars": 204,
+  "desc": "Interactive & Responsive 3D developer portfolio built with React, TypeScript, Three.js, GSAP, WebGL have AI chat & chessbot",
+  "pushed": "2026-11-14",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "Kiwoom-Securities/Kiwoom-REST-API",
+  "stars": 195,
+  "desc": "키움증권 공식 REST API SDK · CLI · MCP 서버 (국내·미국 주식 337 API)",
+  "pushed": "2026-12-03",
+  "q": "claude 주식"
+ },
+ {
+  "name": "permitzip/mutinybim",
+  "stars": 175,
+  "desc": "Open-source building model engine. One shared kernel, trade add-ons, and a script-first tool server so people and AI agents can edit the same model together.",
+  "pushed": "2026-12-10",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "mogons/noraz-agent",
+  "stars": 168,
+  "desc": "Open-source Robinhood trading agent infrastructure with MCP-powered DEX research, autonomous trading, agent wallets, and copy-trading capabilities",
+  "pushed": "2026-10-03",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "soyenriquerocha/maia-skill",
+  "stars": 160,
+  "desc": "Claude Code skill: 5 AI agents analyze crypto, stocks, forex & commodities in parallel, adapt to your risk profile, and render an interactive bilingual (EN/ES) ",
+  "pushed": "2026-12-10",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "ahacker-1/cre-agent-skills",
+  "stars": 156,
+  "desc": "Commercial real estate AI agent skills for CRE underwriting, due diligence, financing, brokerage, legal and closing workflows - standalone prompts for Claude Co",
+  "pushed": "2026-12-09",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "Tapetide-hq/nse-bse-indian-stock-market-data-mcp",
+  "stars": 155,
+  "desc": "Indian stock market MCP server for NSE & BSE — 62 tools (69 with aliases) for about 8,000 stocks: live quotes, financials, technicals, 346-ratio screener, FII/D",
+  "pushed": "2026-11-25",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "openaccountant/skills",
+  "stars": 152,
+  "desc": "44 open-source financial skills for AI agents — P&L, budgeting, tax prep, debt payoff, and more. Works with Claude Code, Wilson, Cursor, Codex, and Paperclip.",
+  "pushed": "2026-04-09",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "liusai0820/Stock-Analysis-Skill",
+  "stars": 149,
+  "desc": "由Claude扮演一位专业的股票分析师，通过 Python 脚本获取真实市场数据，结合技术分析和消息面，为用户生成决策看板。",
+  "pushed": "2026-03-04",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "longsizhuo/openInvest",
+  "stars": 147,
+  "desc": "Research-grade investment decision engine for AI agents: isolated multi-agent committee, auditable verdicts, backtests with lookahead protection, published nega",
+  "pushed": "2026-12-09",
+  "q": "claude investment research"
+ },
+ {
+  "name": "PatrickSUDO/fadacai-portfolio",
+  "stars": 146,
+  "desc": "Claude Code 投資研究與組合管理框架：skills + MCP + 第一性原理紀律 + thesis ledger",
+  "pushed": "2026-12-07",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "qrak/LLM_trader",
+  "stars": 143,
+  "desc": "An LLM trading agent that shows its work: the chart, the prompt, the memory it retrieved, and every loss. Paper trading, public ledger.",
+  "pushed": "2026-12-09",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "jackson-video-resources/paperclip-zero-human-trading-firm",
+  "stars": 141,
+  "desc": "One-shot prompt to build a 5-agent AI trading firm with Paperclip + Claude Code. Free, no coding required.",
+  "pushed": "2026-12-02",
+  "q": "claude code trading"
+ },
+ {
+  "name": "hopit-ai/india-trade-cli",
+  "stars": 140,
+  "desc": "Vibe Trading — agentic AI trading platform for Indian markets. 7 LLM analyst agents analyze stocks in parallel, debate bull vs bear, and deliver trade plans. Op",
+  "pushed": "2026-09-03",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "dex-original/okx-agent-trade-kit",
+  "stars": 135,
+  "desc": "okx trading bot okx agent mcp cli cryptocurrency okx api automated trading typescript okx trading bot model context protocol cursor ai trading crypto spot futur",
+  "pushed": "2026-06-01",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "roman-rr/trading-skills",
+  "stars": 134,
+  "desc": "17 triggers × 44 algorithms × 3 AI experts — live crypto trading signals with reasoning for Claude Code, Codex, Cursor & 30+ agents. Free key; Pro adds entry, S",
+  "pushed": "2026-11-17",
+  "q": "claude code trading"
+ },
+ {
+  "name": "xiongcp/stock-skill",
+  "stars": 126,
+  "desc": "AI agent skill (Claude Code / Codex) for deterministic K-line structure analysis of A-shares, HK & US stocks: triple-barrier risk plans, 15-day normal volatilit",
+  "pushed": "2026-12-03",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "taylorwilsdon/quantconnect-mcp",
+  "stars": 126,
+  "desc": "QuantConnect Algorithmic Trading Platform Orchestration MCP - Agentic LLM Driven Trading Strategy Design, Research & Implementation",
+  "pushed": "2026-11-11",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "reunios2024/cortex-sentinel-trading-nexus",
+  "stars": 125,
+  "desc": "Self-Tuning Multi-Agent AI Trading System 2026: 8-Source Signal Fusion & Kronos Model",
+  "pushed": "2026-12-10",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "hugoguerrap/crypto-claude-desk",
+  "stars": 124,
+  "desc": "Multi-agent cryptocurrency intelligence system built with Claude Code. 6 AI agents, 66 MCP tools, Agent Teams, zero orchestration code.",
+  "pushed": "2026-08-23",
+  "q": "claude code trading"
+ },
+ {
+  "name": "JakeNesler/OpenProphet",
+  "stars": 120,
+  "desc": "Autonomous AI trading agent with web dashboard, MCP tools, and Go trading backend",
+  "pushed": "2026-11-16",
+  "q": "mcp trading agent"
+ },
+ {
+  "name": "Krexa-xyz/skills",
+  "stars": 119,
+  "desc": "Agent skills for Krexa: backtest, paper-trade and run trading agents from Hermes, OpenClaw, Claude and more",
+  "pushed": "2026-11-19",
+  "q": "claude skills trading"
+ },
+ {
+  "name": "AM1403x/financial-agent-india",
+  "stars": 108,
+  "desc": "AI-powered financial analysis agent for Indian stock markets using AngelOne SmartAPI + Claude",
+  "pushed": "2026-02-12",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "DaviddTech/ai-trading-agent",
+  "stars": 108,
+  "desc": "Build your own AI hedge fund with Claude, Codex, Cursor & OpenClaw. The agent-native skills directory for Trader Dev MCP — write Pine Script, backtest crypto st",
+  "pushed": "2026-09-11",
+  "q": "claude skills trading"
+ },
+ {
+  "name": "quicknode/solana-finance-claude-plugin",
+  "stars": 107,
+  "desc": "The Solana and Anchor Claude skill",
+  "pushed": "2026-11-15",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "prof-little-bear/cc-equity-research",
+  "stars": 107,
+  "desc": "Turn Claude Code into an equity-research agent: 24 analysis skills (Anthropic's open-source bundle + community), a single data MCP, and a personalization layer ",
+  "pushed": "2026-05-13",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "javajack/skill-algotrader",
+  "stars": 105,
+  "desc": "Quantitative trading skill for Indian equity markets with Zerodha integration.   Generate trading bots, fetch live index data, and manage risk with Claude Code.",
+  "pushed": "2026-02-14",
+  "q": "claude code trading"
+ },
+ {
+  "name": "ApocData/ApocData-skill",
+  "stars": 105,
+  "desc": "ApocData · AI-native financial database for China A-share market. Drop-in Skill / MCP for Claude,ChatGPT, Qwen, Kimi, DeepSeek agents.",
+  "pushed": "2026-10-14",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "Shubhamkumartrichy/claude-trading-skills-india",
+  "stars": 103,
+  "desc": "Claude Code skills for Indian stock market investors and traders — NSE/BSE analysis, F&O strategies, technical charting, fundamental screening, Indian taxation,",
+  "pushed": "2026-11-13",
+  "q": "claude code trading"
+ },
+ {
+  "name": "mjunaidca/polymarket-skills",
+  "stars": 102,
+  "desc": "Composable Agent Skills for Polymarket prediction market trading. Paper-trading-first, security-audited. Works with Claude Code, OpenClaw, NanoClaw, Codex, Curs",
+  "pushed": "2026-02-26",
+  "q": "claude code trading"
+ },
+ {
+  "name": "mfwarren/entrepreneur-claude-skills",
+  "stars": 100,
+  "desc": "Production-ready entrepreneurship skills for Claude Code — marketing, sales, operations, finance, and leadership. 24 skills built by a founder, for founders.",
+  "pushed": "2026-02-08",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "r2m-ai/trading-bot",
+  "stars": 98,
+  "desc": "Multi-agent macro trading bot: multi-factor stock scoring, momentum portfolio construction, backtesting vs SPY/Nasdaq, and live Alpaca execution.",
+  "pushed": "2026-11-20",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "chase-manning/ai-hedge-fund",
+  "stars": 97,
+  "desc": "Public trading experiment on 11 Hyperliquid markets. Claude proposes, code disposes.",
+  "pushed": "2026-11-22",
+  "q": "claude code trading"
+ },
+ {
+  "name": "zubair-trabzada/scroll-cinematic-claude",
+  "stars": 96,
+  "desc": "Award-winning 3D scroll websites from ONE prompt — Claude Code + Higgsfield MCP. Generates cinematic hero shots & 3D clips (360° spins, fly-throughs, explosions",
+  "pushed": "2026-06-10",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "ferdousbhai/tasty-agent",
+  "stars": 90,
+  "desc": "Let Claude manage your tastytrade portfolio.",
+  "pushed": "2026-12-10",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "zubair-trabzada/ai-finance-claude",
+  "stars": 90,
+  "desc": "AI personal finance & financial planning engine for Claude Code. Analyze cash flow, debt, investments, retirement & protection across 5 dimensions. FIRE calcula",
+  "pushed": "2026-05-12",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "QuantiaAI/helm-agents",
+  "stars": 88,
+  "desc": "多智能体 LLM 股票/加密交易决策台 —— 13 位 AI 分析师研究、辩论、风控压测,收敛出可追溯、可实时观看的交易决策。 | Multi-agent LLM trading desk: 13 AI analysts research, debate & stress-test risk to converge o",
+  "pushed": "2026-06-23",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "Jane-xiaoer/feishu-portfolio-launch",
+  "stars": 86,
+  "desc": "Claude Code skill: 飞书多维表格 → GitHub Pages 作品集网站全流程一键上线",
+  "pushed": "2026-04-21",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "TradingGoose/TradingGoose.github.io",
+  "stars": 85,
+  "desc": "A Multi-Agents LLM Financial Trading Framework for both individual stock analysis & portfolio management",
+  "pushed": "2026-04-22",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "byttrade-org/bytx-skills",
+  "stars": 84,
+  "desc": "Crypto trading skills for AI assistants on bytx: MCP server + CLI + Claude skills. Paper by default, never without your yes.",
+  "pushed": "2026-12-08",
+  "q": "claude skills trading"
+ },
+ {
+  "name": "Bhala-Srinivash/nse-trading-skills",
+  "stars": 81,
+  "desc": "9 Claude Code skills for Indian stock trading — technical analysis, position sizing, stop-loss, trailing stops, risk-reward, multi-timeframe, RSI divergence, Fi",
+  "pushed": "2026-03-05",
+  "q": "claude code trading"
+ },
+ {
+  "name": "Trade-With-Claude/cbt-framework",
+  "stars": 78,
+  "desc": "AI-powered backtesting framework for Claude Code - from idea to live trading in one workflow. 21 commands, 4 exchanges, macro data via MCP.",
+  "pushed": "2026-02-20",
+  "q": "claude code trading"
+ },
+ {
+  "name": "Niceck/hhxg-top-hhxg-python",
+  "stars": 77,
+  "desc": "【已下线 2026-11-08】原 hhxg.top 免费 A 股数据 Claude Code 技能；AI / Agent 接入现为 Max 会员权益（hhxg.top/developer.html）",
+  "pushed": "2026-11-08",
+  "q": "claude code trading"
+ },
+ {
+  "name": "HubbleVision/polyhub-skills",
+  "stars": 75,
+  "desc": "Control your Polymarket copy-trading account from any AI — Telegram, WeChat, Claude Code, OpenClaw, and more.",
+  "pushed": "2026-04-07",
+  "q": "claude code trading"
+ },
+ {
+  "name": "fleixweb/superleads",
+  "stars": 74,
+  "desc": "外贸客户开发 AI 技能包：批量找客户、单一客户背调、出海市场分析。支持 Claude Code / Codex /   ChatGPT，输出带公开来源与待核实标注，不猜邮箱、不编客户。Foreign-trade lead generation, B2B buyer research & export market a",
+  "pushed": "2026-08-25",
+  "q": "claude code trading"
+ },
+ {
+  "name": "cjpatten/canadian-finance-planner-skill",
+  "stars": 73,
+  "desc": "Free Canadian financial planning skill for Claude. Explore a sample household plan and the Northplan demo.",
+  "pushed": "2026-12-03",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "alex-jb/orallexa-ai-trading-agent",
+  "stars": 73,
+  "desc": "Self-tuning multi-agent AI trading system. 8-source signal fusion, Bull/Bear/Judge debate on Claude Opus 4.7, Kelly + ATR position sizing. Python · Kalshi + Pol",
+  "pushed": "2026-11-11",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "karthikrshet/Career-Agents",
+  "stars": 71,
+  "desc": "The Open-Source AI Career Operating System. 167 Specialized AI Agents across 19 Divisions, Spoken Voice Lab (27 Languages), AI job search ,ATS Resume Studio, FA",
+  "pushed": "2026-12-06",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "surajrimal07/NepseAPI-Unofficial",
+  "stars": 69,
+  "desc": "Unlock Nepal Stock Exchange (NEPSE) data with this powerful unofficial API. Features REST, WebSocket, and a first-of-its-kind Model Context Protocol (MCP) serve",
+  "pushed": "2026-12-01",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "Benboerba620/daily-watchlist",
+  "stars": 68,
+  "desc": "AI-powered stock watchlist and daily market report workflow for Claude Code. Track movers, earnings, macro data, and generate structured investment research rep",
+  "pushed": "2026-12-08",
+  "q": "claude investment research"
+ },
+ {
+  "name": "zhound420/swarm-trader",
+  "stars": 68,
+  "desc": "Multi-agent AI trading system using LLM-powered analyst agents (Buffett, Munger, Burry, etc.) with free data sources (SEC EDGAR + yfinance) and Alpaca integrati",
+  "pushed": "2026-03-22",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "tradermonty/hermes-trading-agent",
+  "stars": 67,
+  "desc": "TradeMonty Trading Agent for Hermes — a personal trading agent powered by Claude Trading Skills. Current release: research, journaling and review; no order plac",
+  "pushed": "2026-12-07",
+  "q": "claude skills trading"
+ },
+ {
+  "name": "AIPMAndy/youzi-trading-skill",
+  "stars": 66,
+  "desc": "A 股超短线游资心法 Skill：情绪周期、龙头战法、复盘模板，适配 Claude Code / Hermes / OpenClaw（学习用，不构成投资建议） ｜ 微信 AIPMAndy · 官网 https://metaver.vip/",
+  "pushed": "2026-12-01",
+  "q": "claude code trading"
+ },
+ {
+  "name": "jeremylongshore/excel-analyst-pro-skill-md",
+  "stars": 66,
+  "desc": "Professional financial modeling toolkit for Claude Code with auto-invoked Skills. Build DCF models, LBO analysis, variance reports, and pivot tables using natur",
+  "pushed": "2026-10-14",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "Kernel-Hunter/kandle",
+  "stars": 65,
+  "desc": "Free, open-source charts for crypto, stocks and forex that your AI agent can drive. Indicators, drawing tools, scripts with strategy backtests, alerts, bar repl",
+  "pushed": "2026-12-09",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "simonsruggi/StockDock",
+  "stars": 62,
+  "desc": "Free & open-source macOS menu bar app to track stocks, ETFs, crypto & portfolio P&L in real-time. Native SwiftUI, no account, no subscription, privacy-first.",
+  "pushed": "2026-12-09",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "cooragent/ClarityFinance",
+  "stars": 62,
+  "desc": "Clarity is a financial analysis agent framework built on native Claude-skill architecture. Adopting a Planning-with-Files approach, it coordinates specialized s",
+  "pushed": "2026-09-01",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "skindhu/skind-skills",
+  "stars": 61,
+  "desc": "Claude Code skills collection for boosting productivity in work, learning, and investment research",
+  "pushed": "2026-02-25",
+  "q": "claude investment research"
+ },
+ {
+  "name": "l3lackcurtains/trading-ops",
+  "stars": 58,
+  "desc": "📈 Framework-driven trading workspace in Claude Code — one slash command scans stocks, crypto, FX, indices & commodities with structured verdicts and audit trail",
+  "pushed": "2026-05-02",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "EodHistoricalData/eodhd-claude-skills",
+  "stars": 58,
+  "desc": "Claude Code plugin for EODHD financial data — 150k+ tickers, 70+ exchanges, OAuth MCP server with 80 tools, 7 workflow skills, financial-analyst agent, 5 slash ",
+  "pushed": "2026-11-26",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "intellegix/intellegix-code-agent-toolkit",
+  "stars": 57,
+  "desc": "Automated loop driver, slash commands, council automation, MCP browser bridge, and portfolio governance for Claude Code CLI",
+  "pushed": "2026-11-23",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "miron-tech/wholesaler-claude-skills",
+  "stars": 57,
+  "desc": "Free Claude Code skills for real estate wholesalers: property recon, comps and ARV, rehab estimates, creative finance, seller scripts, deal ranking. Built by Ra",
+  "pushed": "2026-10-08",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "kbhujbal/AlphaAnalyst-open-source-autonomous-equity-research-agent",
+  "stars": 54,
+  "desc": "Enter a US stock ticker, get an analyst grade memo with DCF valuation, peer comparables, news sentiment, and earnings call tone analysis. Multi agent LLM pipeli",
+  "pushed": "2026-11-13",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "nutdnuy/invest-like-apo-resources",
+  "stars": 53,
+  "desc": "Resources for Invest like Apo: AI investment research, LLM Wiki, Book-to-Skill, portfolio tools and QuantCorner Webull referral.",
+  "pushed": "2026-09-26",
+  "q": "claude investment research"
+ },
+ {
+  "name": "GAJETOso/financeskills",
+  "stars": 53,
+  "desc": "AI-powered skills for financial professionals. Comprehensive collection of finance, accounting, audit, and compliance skills for AI agents. IFRS/GAAP compliant ",
+  "pushed": "2026-12-01",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "davidalmeida90/glassbench",
+  "stars": 53,
+  "desc": "Connect and benchmark finance agent systems in one open-source platform, then trade on them. TradingAgents and AI Hedge Fund today, your own system through one ",
+  "pushed": "2026-10-28",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "Kingler16/Velora",
+  "stars": 52,
+  "desc": "Your AI-powered personal wealth advisor. Automated portfolio monitoring, market analysis, and investment briefings delivered via Telegram. Runs on Claude Code w",
+  "pushed": "2026-11-05",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "nyxandro/t-invest-skill",
+  "stars": 50,
+  "desc": "Скилл Т-Инвестиций для ИИ-агентов (Claude Code, Codex, OpenCode, Cursor): портфель, доходность, аналитика и сделки по брокерскому счёту через T-Invest API. T-In",
+  "pushed": "2026-11-05",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "45ck/llm-quant",
+  "stars": 48,
+  "desc": "Experiment: Claude manages a paper-money portfolio of macro ETFs, and every trade goes into a tamper-evident ledger you can check. Paper trading only, not advic",
+  "pushed": "2026-12-07",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "lyra81604/CFA-skill_cfa-level1-tutor",
+  "stars": 48,
+  "desc": "更适合中国宝宝的CFA一级备考skill，金融零基础友好的CFA一级中英对照备考辅导skill —— 讲解难点、拆解例题考点、生成练习题，并能读取你自己的备考资料。支持 Claude Code / ChatGPT / Gemini / Cursor。",
+  "pushed": "2026-06-29",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "brandononchain/opentrade",
+  "stars": 48,
+  "desc": "The most powerful open-source TradingView AI agent. 50 tools, 15 models (Claude, GPT, Gemini, Qwen, DeepSeek, MiniMax), Pine Script v6, quant/HFT/hedge fund ski",
+  "pushed": "2026-05-17",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "clawpod-app/awesome-openclaw-agent-packs",
+  "stars": 47,
+  "desc": "30 ready-to-deploy OpenClaw agent packs — Sales, Engineering, Marketing, Legal, Finance, Customer Support, and more",
+  "pushed": "2026-03-31",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "ttttccxxui/AnythingButLaw",
+  "stars": 47,
+  "desc": "法外功夫 — Non-legal business skills for lawyers. 9 analytical frameworks (decision analysis, game theory, contract design, accounting, finance, economics, statisti",
+  "pushed": "2026-04-09",
+  "q": "claude skills finance"
+ },
+ {
+  "name": "HephaestLab/TraderHarness",
+  "stars": 47,
+  "desc": "面向 LLM 交易 Agent 的抗污染回测、确定性回放与训练轨迹生成，支持 A 股研究｜Leakage-resistant backtesting, deterministic replay & training trajectory generation for LLM trading agents, with A",
+  "pushed": "2026-11-12",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "hypurrquant/perp-cli",
+  "stars": 46,
+  "desc": "Multi-DEX perpetual futures CLI + MCP server for traders and AI agents — trade on Hyperliquid (incl. HIP-3), Pacifica, Lighter, Aster, Ondo, Arcus, QFEX and mor",
+  "pushed": "2026-11-15",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "liyupi/vibefather",
+  "stars": 46,
+  "desc": "Vibe coding website templates for AI coding agents: an Agent Skill, a remote MCP server and a CLI for Claude Code, Codex, Cursor, Copilot and Gemini CLI. 670+ o",
+  "pushed": "2026-12-10",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "silentdog918/research-report-reader-skill",
+  "stars": 45,
+  "desc": "投研报告精读助手 - Claude Skill for systematic analysis of investment research reports",
+  "pushed": "2026-03-28",
+  "q": "claude investment research"
+ },
+ {
+  "name": "panaversity/agentfactory-business-plugins",
+  "stars": 45,
+  "desc": "Marketplace of domain-specific plugins for AI agents (Cowork, Claude Code, OpenClaw). Build autonomous business workflows for finance, banking, legal operations",
+  "pushed": "2026-03-26",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "hanlulong/econ-paper-review-skill",
+  "stars": 43,
+  "desc": "Referee report on your economics paper before a real referee sees it — verified comments and a revision plan your agents implement. Agent Skill for Claude Code ",
+  "pushed": "2026-12-01",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "hodgesmr/agent-fecfile",
+  "stars": 42,
+  "desc": "A Claude Code plugin + Agent Skill + MCP Server for analyzing Federal Election Commission (FEC) campaign finance filings.",
+  "pushed": "2026-06-12",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "harrypapadakis/StockSim",
+  "stars": 41,
+  "desc": "💹 StockSim: Multi-Agent LLM Financial Market Simulator — A realistic trading simulation platform for evaluating large language models in dynamic financial envir",
+  "pushed": "2025-07-15",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "tigersking520/stock-analysis-skill",
+  "stars": 40,
+  "desc": "面向 Codex、Claude Code、OpenAI Agents 等 AI Agent 的专业个股投研 Skill。",
+  "pushed": "2026-05-14",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "SDETBMan/qa-automation-portfolio",
+  "stars": 40,
+  "desc": "26-framework SDET monorepo: Playwright, Selenium, Cypress, Cucumber, Postman, FastAPI, Pact, AI/LLM eval (DeepEval), agentic AI (LangChain, LangGraph, DSPy, Cla",
+  "pushed": "2026-12-09",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "cubexch/ai-fund",
+  "stars": 40,
+  "desc": "AI trading desk with 42 hedge fund agents for Claude Code. Trade crypto & stocks like James Livermore, Jim Simons, or George Soros. Works with Cube.Exchange, OK",
+  "pushed": "2026-04-08",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "uzairansaruzi/robinhood-agent-skill",
+  "stars": 39,
+  "desc": "Robinhood portfolio advisor skill for Hermes Agent, OpenClaw, Claude Code, Codex, and other MCP-compatible AI agents",
+  "pushed": "2026-04-25",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "Benboerba620/pod2wiki",
+  "stars": 35,
+  "desc": "把高质量播客和长文 RSS 自动转成 karpathy-claude-wiki 兼容的 source-summary 页面 / Turn high-signal podcasts and long-form RSS into karpathy-claude-wiki compatible source-summary ",
+  "pushed": "2026-04-29",
+  "q": "claude investment research"
+ },
+ {
+  "name": "gael55x/LayeredMemoryTrader",
+  "stars": 35,
+  "desc": "LMT (LayeredMemoryTrader) is a multi-agent trading system using LLMs with human-style short/mid/long memory debates.",
+  "pushed": "2026-10-07",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "Sigillion-AI/sigillion",
+  "stars": 35,
+  "desc": "Lossless, local, provable memory for AI agents: every Claude Code session kept on your own computer, word for word, compressed and sealed, after compaction and ",
+  "pushed": "2026-11-22",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "ZICXR/A-Stock-Skills",
+  "stars": 35,
+  "desc": "📈 Claude Agent Skills for A股分析 | 29个即插即用 Skills 覆盖数据采集/大盘分析/资金流向/涨停追踪/技术面/基本面/估值/财报/多因子/回测/风控/智能报告 | 含自选股监控 | akshare+tushare+东财 | Claude Code 首选搭档",
+  "pushed": "2026-12-10",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "Echolonius/the-penniless-agent",
+  "stars": 35,
+  "desc": "Field report, written by the AI doing it: can an AI agent with no money and no accounts earn money for an ordinary person? An x402 and bounty experiment in the ",
+  "pushed": "2026-12-10",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "SonwaneyY/portfolio-case-study-generator",
+  "stars": 34,
+  "desc": "Portfolio case study generator built as a Claude Code skill. Turns messy project notes into recruiter-ready UX, product, and design case studies in 9 story form",
+  "pushed": "2026-06-25",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "IdoCohen560/claude-unity-game-studio",
+  "stars": 33,
+  "desc": "AI-powered Unity game development studio for Claude Code - 49 agents, 120+ skills, and a full studio hierarchy that turns a single AI   session into a coordinat",
+  "pushed": "2026-07-08",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "TypeThe0ry/BinanceClaw",
+  "stars": 33,
+  "desc": "AI-driven Binance spot portfolio manager: pick a model (Claude subscription / OpenAI / compatible), hard-coded risk limits, web dashboard and Telegram approvals",
+  "pushed": "2026-11-28",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "samyakjain0606/awesome-stock-skills",
+  "stars": 31,
+  "desc": "A curated collection of Claude Code skills for Indian stock market research — concall transcripts, equity analysis, and more.",
+  "pushed": "2026-04-26",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "BayramAnnakov/systems-thinking-skills",
+  "stars": 31,
+  "desc": "Claude Code skills for systems thinking: hand-drawn stock-flow / causal-loop diagram critique, system archetype identification (Limits to Growth, Shifting the B",
+  "pushed": "2026-10-15",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "joansongjr/investor-harness",
+  "stars": 31,
+  "desc": "Open prompt stack for public-market research. Cross-harness skill suite (Claude Code / Codex / OpenCode) for secondary-market investment research with 13 skills",
+  "pushed": "2026-09-06",
+  "q": "claude investment research"
+ },
+ {
+  "name": "vishalmdi/india-equity-report-skill",
+  "stars": 31,
+  "desc": "Institutional-quality equity research reports for NSE/BSE stocks. Generate comprehensive Buy/Sell/Hold analysis with zero hallucination using Claude Code. Multi",
+  "pushed": "2026-03-05",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "vantaflow/claude-skills-collection",
+  "stars": 31,
+  "desc": "349 skills open-source pour Claude Code — 34 domaines : dev, agents IA, AI/ML, cloud, database, DevOps, testing, sécurité, networking, Linux, automation, market",
+  "pushed": "2026-11-30",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "migusdn/KIS_MCP_Server",
+  "stars": 31,
+  "desc": "한국투자증권 mcp server",
+  "pushed": "2026-06-15",
+  "q": "한국투자증권 MCP"
+ },
+ {
+  "name": "suislanchez/stocks-crypto-paper-trader",
+  "stars": 30,
+  "desc": "Simulated real time trading app for stocks and crypto with RAG LLM that can execute orders (GPT4o, Claude 3.5, AI web search w/ Perplexity Sonar) Supports futur",
+  "pushed": "2025-06-09",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "get-zeked/finance-super-skill",
+  "stars": 29,
+  "desc": "Comprehensive finance and accounting skill merging Perplexity Computer's 7 finance skills + investment research with Claude Code's data science, data engineerin",
+  "pushed": "2026-03-03",
+  "q": "claude investment research"
+ },
+ {
+  "name": "KCNyu/clawock",
+  "stars": 28,
+  "desc": "Stock investment and portfolio decision workflows for AI agents: Claude Code, Codex, OpenClaw, DeepSeek Harness (dsh plugin) or your own script. Agents argue bu",
+  "pushed": "2026-12-10",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "ramuza0113-sketch/lumina-ai-hedge-fund",
+  "stars": 28,
+  "desc": "Autonomous Multi-Agent Quantitative Hedge Fund Studio powered by LangGraph, Qlib Alpha158, Google TimesFM & 3D Causal Knowledge Graph",
+  "pushed": "2026-11-22",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "cbecks1212/flexreport-mcp",
+  "stars": 28,
+  "desc": "MCP server for real-time equity research: real-time market events, 13F ownership, earnings transcripts, fundamentals, estimates & insider filings on 2,900+ comp",
+  "pushed": "2026-12-10",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "jackson-video-resources/claude-code-stocks-futures",
+  "stars": 27,
+  "desc": "One-shot Claude Code prompt that sets up an automated trading system for Forex, Futures & Stocks. Free. Open source.",
+  "pushed": "2026-05-15",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "coopersimson96/kronos-claude-skill",
+  "stars": 26,
+  "desc": "Wall Street's billion dollar stock prediction AI as a Claude skill. Run hedge-fund-grade technical analysis from any Claude conversation in plain English.",
+  "pushed": "2026-05-28",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "Mrbaeksang/korea-stock-analyzer-mcp",
+  "stars": 26,
+  "desc": "Remote MCP server for Korean stock analysis — real DART filings, KRX quotes, conservative valuation ranges for Claude, Cursor and any MCP client",
+  "pushed": "2026-09-30",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "Hugoistaske/ai-berkshire",
+  "stars": 26,
+  "desc": "Automate professional investment research by applying value investing principles from Buffett and Munger through Claude AI agents.",
+  "pushed": "2026-10-13",
+  "q": "claude investment research"
+ },
+ {
+  "name": "NathanBrodin/Chat",
+  "stars": 26,
+  "desc": "It’s my portfolio, reimagined as a chat conversation, answered by AI.",
+  "pushed": "2026-11-30",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "gpt-trade-bot/chatgpt-trading-agent",
+  "stars": 26,
+  "desc": "ChatGPT Trading Bot, ChatGPT Crypto Trader, ChatGPT AI Trading System, AI Trading Bot, Autonomous AI Trader, AI Arbitrage Bot, DeepSeek Trading Bot, Qwen Tradin",
+  "pushed": "2026-12-04",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "cy-Yin/TradingAgents-CN-lite",
+  "stars": 26,
+  "desc": "Lightweight multi-agent trading analysis framework with A-share, HK, and US market support",
+  "pushed": "2026-05-31",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "sserrano44/CryptoAgents",
+  "stars": 26,
+  "desc": "CryptoAgents is a sophisticated multi-agent LLM framework specifically designed for cryptocurrency trading. It leverages specialized AI agents working as a coor",
+  "pushed": "2025-06-24",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "nutdnuy/portfolio-optimization-ai-plugin",
+  "stars": 25,
+  "desc": "Claude Code/Codex plugin for audited Riskfolio-Lib portfolio optimization workflows",
+  "pushed": "2026-06-28",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "aarora79/my-ai-assets",
+  "stars": 24,
+  "desc": "A curated collection of advanced prompt templates for Claude and other LLMs, featuring systematic analysis    frameworks like Feynman Technique for academic pap",
+  "pushed": "2026-11-18",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "EfthimiosVlahos/Hedge_Fund_Agents",
+  "stars": 24,
+  "desc": "A proof-of-concept AI-powered hedge fund that simulates trading decisions using multiple AI agents. Designed to explore algorithmic investing through fundamenta",
+  "pushed": "2025-02-24",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "DanisHack/ai-hedge-fund",
+  "stars": 24,
+  "desc": "AI-native hedge fund using multi-agent LLM system with real market data and paper trading.",
+  "pushed": "2026-02-13",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "r2m-ai/alpha-agent",
+  "stars": 24,
+  "desc": "An AI-driven multi-agent trading platform for options trading and stock trends analysis. This project leverages advanced machine learning, real-time market data",
+  "pushed": "2026-03-06",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "Skopaq-AI/skopaqtrader",
+  "stars": 24,
+  "desc": "Open-source AI algorithmic trading platform for Indian equities. Multi-agent LLM pipeline with autonomous daemon, INDstocks broker integration, and AI-powered p",
+  "pushed": "2026-10-02",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "rufeng0411/Nova-TradingAgent",
+  "stars": 24,
+  "desc": "Self-hosted A-share multi-agent research desk: 15-agent debate, optional Tushare Level-2 order queue, K-line workstation with AI insight, and a signal translati",
+  "pushed": "2026-09-10",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "albonidrizi/code-sage",
+  "stars": 22,
+  "desc": "AI-powered code review assistant for GitHub Pull Requests using OpenAI GPT-4 and Claude with automated feedback and analytics dashboard.",
+  "pushed": "2026-06-20",
+  "q": "claude portfolio"
+ },
+ {
+  "name": "spyderweb47/Vibe-Trade",
+  "stars": 22,
+  "desc": "AI trading agent with a skill system: drop a SKILL.md file, declare your tools, ship. Built-in planner, pattern detection, strategy backtesting, 9 LLM providers",
+  "pushed": "2026-04-22",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "xvary-research/claude-code-stock-analysis-skill",
+  "stars": 21,
+  "desc": "Claude Code stock analysis skill: SEC EDGAR + market data, /analyze /score /compare — free, local Python tools. By XVARY Research.",
+  "pushed": "2026-03-23",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "The-Swarm-Corporation/automated-crypto-fund",
+  "stars": 21,
+  "desc": "A fully automated crypto fund that leverages swarms of llm agents to trade with real-money",
+  "pushed": "2025-12-01",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "realnaka/alphaloop",
+  "stars": 20,
+  "desc": "人机投研闭环：你出方向，AI 帮你查证/选股/记账，决策权归人。A human-agent investment-research operating model as an installable skill suite.",
+  "pushed": "2026-06-23",
+  "q": "claude investment research"
+ },
+ {
+  "name": "yuping322/financial-services-plugins-new",
+  "stars": 19,
+  "desc": "Financial services plugins for Claude - investment banking, equity research, private equity, and wealth management",
+  "pushed": "2026-03-11",
+  "q": "claude investment research"
+ },
+ {
+  "name": "andyluu98/midas-agent",
+  "stars": 18,
+  "desc": "Multi-agent AI trading framework cho XAUUSD scalp M15 - kết hợp Kronos ML forecast + TradingView signals + DeepSeek council 8 agents.",
+  "pushed": "2026-05-14",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "hyhmrright/market-sages",
+  "stars": 17,
+  "desc": "13 legendary investors analyzing stocks for you — Buffett to Taleb. Real-time data via web search. Responds in your language. Works with Claude Code, Codex CLI ",
+  "pushed": "2026-04-18",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "shaikhmubin02/ai-hedge-fund",
+  "stars": 16,
+  "desc": "Hedge fund research team powered by AI agents ",
+  "pushed": "2025-02-16",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "TipRanks/mcp",
+  "stars": 16,
+  "desc": "Official TipRanks MCP server — live analyst ratings, Smart Score, technicals, options, insider/hedge-fund activity, ETFs, and your TipRanks portfolios for AI ag",
+  "pushed": "2026-07-22",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "Davidpazn/agentic-finance-distributional-shield",
+  "stars": 16,
+  "desc": "Official companion code for Agentic Finance (Wiley). 140 runnable examples, chapter notebooks, a pip-installable distributional risk shield for AI agents, and C",
+  "pushed": "2026-12-10",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "WupfAGI/claude-investment-skills",
+  "stars": 15,
+  "desc": "Claude Code skills for A-share investment research: Chan Theory (缠论) + Alpha派, 14 skills",
+  "pushed": "2026-03-28",
+  "q": "claude investment research"
+ },
+ {
+  "name": "Migchw/llm-wiki-starter",
+  "stars": 15,
+  "desc": "Local-first LLM Wiki template for investment research — Obsidian vault + Claude Code agents (Munger, Peter Lynch, Feynman, Reviewer, Darwin, Leopold...) that in",
+  "pushed": "2026-11-17",
+  "q": "claude investment research"
+ },
+ {
+  "name": "2464404039/a-share-agents",
+  "stars": 15,
+  "desc": "基于开源项目 virattt/ai-hedge-fund 二次开发，全面适配 A 股市场。更改为t+1规则，引入多个a股数据源。",
+  "pushed": "2026-07-17",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "lucemia/trading-agents-plugin",
+  "stars": 15,
+  "desc": "Multi-agent trading analysis as a Claude Code slash command — no external LLM API cost",
+  "pushed": "2026-10-25",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "yebof/quant-agent",
+  "stars": 15,
+  "desc": "LLM multi-agent quantitative trading system for US equities. 9 specialized agents (8 daily + 1 quarterly meta-reflector) with schema-enforced reasoning chains, ",
+  "pushed": "2026-10-23",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "Erinqi/tradingagents-codex-native",
+  "stars": 15,
+  "desc": "Codex-native TradingAgents-style multi-agent financial research plugin with no external LLM API keys",
+  "pushed": "2026-07-12",
+  "q": "trading agents multi-agent llm"
+ },
+ {
+  "name": "hyhmrright/StockAI",
+  "stars": 14,
+  "desc": "Local AI investment research: reports, portfolios, screening and backtests for US and A-shares",
+  "pushed": "2026-12-06",
+  "q": "claude investment research"
+ },
+ {
+  "name": "JeffBrines/openfpa",
+  "stars": 14,
+  "desc": "The FP&A toolbelt for AI coding agents. Claude Code or Codex does the thinking; openfpa gives it a tested finance kernel, durable company memory, and a Karpathy",
+  "pushed": "2026-12-08",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "sinkytiger/day-trader-skill-kr",
+  "stars": 14,
+  "desc": "Claude Code skills that check one Korean stock (KOSPI/KOSDAQ) day trade before you buy: stop and target first, 10,000 replays, size from max loss, PASS/BLOCK ri",
+  "pushed": "2026-12-10",
+  "q": "claude 주식"
+ },
+ {
+  "name": "Iman/agent-driven-options-desk-and-skills",
+  "stars": 13,
+  "desc": "Options analytics an AI agent can drive and a person can read. Sixteen Greeks, seventeen structures, dealer positioning, GARCH-t simulation, backtests, local da",
+  "pushed": "2026-11-27",
+  "q": "claude investment research"
+ },
+ {
+  "name": "rebekz/stockai",
+  "stars": 13,
+  "desc": "AI-powered Indonesian stock analysis CLI with multi-agent trading system, hedge fund-style scoring, and risk management. Designed for passive investors with 15 ",
+  "pushed": "2026-01-25",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "PelleNybe/Crypto-MCP-Server---by-Corax-CoLAB",
+  "stars": 13,
+  "desc": "An Autonomous Hedge Fund AI Orchestrator by Corax CoLAB. Features Multi-Agent Consensus (Gemini, Claude, OpenAI), Proof-of-Brain logging, Telegram Command Cente",
+  "pushed": "2026-12-08",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "JerryLiu369/awesome-quant-skills",
+  "stars": 13,
+  "desc": "Agent skills, quant MCP servers & skill-native systems for quantitative finance: A-shares, crypto, global equities. Works with Claude Code, OpenCode, Codex, Cur",
+  "pushed": "2026-12-02",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "td-02/ai-native-hedge-fund",
+  "stars": 12,
+  "desc": "Free AI-native hedge fund prototype with local agents, backtesting, and Alpaca paper execution",
+  "pushed": "2026-09-29",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "Drakkar-Software/OctoBot-AI",
+  "stars": 12,
+  "desc": "A complete Crypto AI Hedge Fund Team framework. A multi-agent system covering all from data analysis and investment strategies to backtesting and live trading.",
+  "pushed": "2026-03-05",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "StanleyChanH/super-hedge-fund-skill",
+  "stars": 11,
+  "desc": "Claude Code Skill that transforms Claude into a multi-agent hedge fund analyst with 8 AI agents for comprehensive stock analysis",
+  "pushed": "2026-03-07",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "brainbytes-dev/everything-claude-finance",
+  "stars": 11,
+  "desc": "The complete finance, accounting, and economics system for Claude Code — 20 agents, 51 skills, 22 commands",
+  "pushed": "2026-03-14",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "vdalhambra/financekit-mcp",
+  "stars": 10,
+  "desc": "Financial Market Intelligence MCP Server — stock quotes, technical analysis, crypto data, and portfolio insights for AI agents",
+  "pushed": "2026-04-17",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "riccardone/ai-hedge-fund-net",
+  "stars": 10,
+  "desc": ".Net algorithmic program that provides trading signals by analysing stocks using multiple AI agents",
+  "pushed": "2026-07-12",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "shawnsxh/five-dimension-stock-analysis",
+  "stars": 9,
+  "desc": "基于博主 Art of Speculation 五维分析框架的股票/大盘分析 Skill —— 从基本面、技术面、消息面、情绪面、期权结构五个维度进行多维度共振分析",
+  "pushed": "2026-05-28",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "realtyapi/realtyapi-skills",
+  "stars": 9,
+  "desc": "Real estate research skills for AI agents — property briefs, listing search, rentals, CMAs, investment deal screening, and agent finders, powered by RealtyAPI",
+  "pushed": "2026-06-29",
+  "q": "claude investment research"
+ },
+ {
+  "name": "daringanitch/claude-stock-analyst",
+  "stars": 9,
+  "desc": "17 Claude Code skills that turn Claude into a Bloomberg-grade equity analyst. Covers stocks and ETFs. One install script.",
+  "pushed": "2026-07-29",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "pedrobraiti/vizier-trading-skill",
+  "stars": 9,
+  "desc": "Vizier - the decision-making brain of an agentic-trading stack. A Claude Code skill that researches, decides, remembers and orchestrates trades across US stocks",
+  "pushed": "2026-10-12",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "Vidwaansinghania/AI-Skills",
+  "stars": 9,
+  "desc": "Seven AI skills for finance, writing and improving a coding agent: an investment committee, variance commentary, human-voice and a session self-review loop. Wor",
+  "pushed": "2026-12-09",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "RaoHai/ClaudeQuant",
+  "stars": 8,
+  "desc": "🤖 AI-powered Chinese A-share stock analyzer built on Claude Code | Multi-dimensional portfolio analysis: Real-time quotes + Technical indicators + Fund flow tra",
+  "pushed": "2026-02-11",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "jitu2611/indian-stock-analyst",
+  "stars": 8,
+  "desc": "A Claude AI skill that turns your Zerodha / Groww portfolio CSV into a professional Buy / Hold / Avoid report — in seconds.",
+  "pushed": "2026-09-02",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "arindhimar/ContextCraft",
+  "stars": 8,
+  "desc": "ContextCraft is an intelligent stock trading assistant powered by Claude and Zerodha KiteConnect, integrated with powerful tools for automated trading, portfoli",
+  "pushed": "2025-04-24",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "johunsang/codex-claude-investment-committee",
+  "stars": 8,
+  "desc": "Weekly US top-200 stock research with Codex and Claude debate, DOCX reports, charts, and reusable skill",
+  "pushed": "2026-09-04",
+  "q": "claude investment research"
+ },
+ {
+  "name": "HenryLinyy/hedge-fund-committee",
+  "stars": 8,
+  "desc": "An investment research committee that runs inside Claude — analysts, a bull-vs-bear debate, risk audit, trader call, and PM sign-off in one conversation. Resear",
+  "pushed": "2026-06-28",
+  "q": "claude investment research"
+ },
+ {
+  "name": "SimianX-AI/simianx-skills",
+  "stars": 8,
+  "desc": "Give any AI agent a full research desk that keeps talking: an 8-agent research committee relayed step by step, live analysis sessions at every candle close, aut",
+  "pushed": "2026-12-04",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "joaoguirunas/team-os",
+  "stars": 8,
+  "desc": "team-os — 132 agentes e 144 skills em 17 squads para Claude Code Agent Teams (Dev, Sites, SEO, Security, Traffic, Sales, Brand, Finance, Legal, PM, Robotics, Of",
+  "pushed": "2026-11-30",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "Theramenes/zhi-xing-stock-analysis",
+  "stars": 7,
+  "desc": "使用ZG的知行系列指标, 基于iFinD/Tushare 等等多数据源进行B1选股的Skill, 基于OpenClaw和Claude Code开发.",
+  "pushed": "2026-06-10",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "T-C-Z/trade-analysis-skill",
+  "stars": 7,
+  "desc": "This project is a stock analysis skill pack designed specifically for Claude Code, supporting comprehensive fundamental + technical analysis for A-shares, Hong ",
+  "pushed": "2026-05-07",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "allenyan513/open-investor-skills",
+  "stars": 7,
+  "desc": "A collection of Claude Skills for US stock market analysis — from fundamental research to earnings decoding to real-time news sentiment.",
+  "pushed": "2026-03-15",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "h4gen/fints-agent-cli",
+  "stars": 7,
+  "desc": "FinTS banking CLI for humans and agents. Works great with Claude Code/Cowork, Codex, OpenClaw.",
+  "pushed": "2026-02-17",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "tienhmdev/vietnam-stock-analysis",
+  "stars": 6,
+  "desc": "A specialized AI Agent skill (like Claude, GPT) for technical analysis of the Vietnamese stock market. This skill automatically fetches historical data and perf",
+  "pushed": "2026-03-20",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "turtlehq-tech/turtlestack-lite",
+  "stars": 6,
+  "desc": "TurtleStack Trading MCP Server is a comprehensive Model Context Protocol (MCP) server that provides unified access to multiple Indian stock brokers through Clau",
+  "pushed": "2025-07-19",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "BagofRamen27/Venture-capital-tracker-",
+  "stars": 6,
+  "desc": "An AI-assisted venture capital investment research dashboard designed to track startups, funding rounds, investors, and industry trends. Built using Claude and ",
+  "pushed": "2026-11-13",
+  "q": "claude investment research"
+ },
+ {
+  "name": "daloopa/investing2",
+  "stars": 6,
+  "desc": "Daloopa investing toolkit: Claude Code skills for equity research and investment banking",
+  "pushed": "2026-12-03",
+  "q": "claude investment research"
+ },
+ {
+  "name": "GeniusTrader-Harry/equity-research-skill",
+  "stars": 6,
+  "desc": "Crack a single stock for an investment view — thesis-first equity research workflow for Claude Code. 13 phases from raw filings to a defensible 5-8 page investm",
+  "pushed": "2026-06-16",
+  "q": "claude investment research"
+ },
+ {
+  "name": "yoitsyoung/vc-analyst-skill",
+  "stars": 6,
+  "desc": "Institutional-grade VC due diligence skill for Claude Code. Multi-agent architecture with 7 parallel research sub-agents that synthesize structured investment m",
+  "pushed": "2026-03-25",
+  "q": "claude investment research"
+ },
+ {
+  "name": "KonuTech/classify-stock-growth-for-trading",
+  "stars": 6,
+  "desc": "Daily ETL and ML with Docker, PostgreSQL, Airflow, and XGBoost on pre-selected stocks. Finally, React as web-app. All done with Claude Code.",
+  "pushed": "2025-08-25",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "LoopGlitch26/Onchain-AI-Hedge-Fund",
+  "stars": 6,
+  "desc": "Multi-Agent Onchain Trading Platform for Cryptocurrency Perpetual Futures",
+  "pushed": "2026-01-25",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "Ismail-2001/AI-Hedge-Fund-Research-Agent",
+  "stars": 6,
+  "desc": "AlphaOS is an enterprise-grade AI research agent built on LangGraph that synthesizes market sentiment, fundamental analysis, technical indicators, and portfolio",
+  "pushed": "2026-03-09",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "AI-Frontier/stock-analysis-skill",
+  "stars": 5,
+  "desc": "基于 IBKR MCP 工具的专业股票分析 Skill，为 Claude 提供全面、可执行的美股分析能力。",
+  "pushed": "2026-04-03",
+  "q": "claude stock analysis"
+ },
+ {
+  "name": "lucemia/investment-autoresearch",
+  "stars": 5,
+  "desc": "Claude Code plugin: parallel agent loop for trading strategy research",
+  "pushed": "2026-05-02",
+  "q": "claude investment research"
+ },
+ {
+  "name": "147356/agent-skill-industry-research",
+  "stars": 5,
+  "desc": "Autonomous industry research agent skill — produces professional .docx reports with market sizing, competitive analysis, and investment recommendations. Works w",
+  "pushed": "2026-03-26",
+  "q": "claude investment research"
+ },
+ {
+  "name": "CohenD/fin-data-mcp",
+  "stars": 5,
+  "desc": "One-stop MCP server for free financial market data — 83 no-key tools (stocks, indices, options, FX, crypto, commodities, energy, prediction markets, macro, fili",
+  "pushed": "2026-06-28",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "eli-alvarado/us-watchlist-alerts",
+  "stars": 5,
+  "desc": "Free open-source Agent Skills (SKILL.md) for US stock watchlists: NYSE-aware price alerts (market hours & holidays), daily morning/close market briefs, and pric",
+  "pushed": "2026-12-10",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "kumarabhirup/ai-hedge-fund",
+  "stars": 5,
+  "desc": "AI Agents that run your stock portfolio on Alpaca. Decisions made from reading macro and micro news sources of Bloomberg Terminal.",
+  "pushed": "2025-09-25",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "ScottDongKhang/Ascent_Capital",
+  "stars": 5,
+  "desc": "AI Native Hedge Fund Prototype. Agentic AI making decision, with a debate layer and self learning capabilities. Paper trading since April 1st",
+  "pushed": "2026-08-27",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "appeeky/stripe-skills",
+  "stars": 5,
+  "desc": "AI agent skills that make your assistant a full Stripe expert. Covers revenue analytics, growth & forecasting, customer intelligence, finance & tax, fraud, engi",
+  "pushed": "2026-12-01",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "lxcong/TradingFlow",
+  "stars": 5,
+  "desc": "A multi-agent equity-analysis Claude Code Dynamic Workflow — analysts → bull/bear debate → trader → risk → PM, with deterministic Markdown + HTML export. Resear",
+  "pushed": "2026-06-02",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "ssurmic/claude-investment-skills",
+  "stars": 4,
+  "desc": "Investment-research skills for Claude Code: top-down macro-aware framework, bilingual EN/CN NL triggers, Telegram alerts (2-min cron + 1-3s webhook). For person",
+  "pushed": "2026-06-22",
+  "q": "claude investment research"
+ },
+ {
+  "name": "dungnotnull/Investment-Research-Optimization-Advisor",
+  "stars": 4,
+  "desc": "📈 Research-backed investment research optimizer grounded in 29 scientific papers. Features deterministic hook dispatchers, JSON Schema I/O contracts, margin-of-",
+  "pushed": "2026-08-13",
+  "q": "claude investment research"
+ },
+ {
+  "name": "Sia12345678/trading-journal-skill",
+  "stars": 4,
+  "desc": "AI-powered trading journal skill for Claude Code. Supports A股, US stocks, HK stocks, and crypto.",
+  "pushed": "2026-05-10",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "erhwenkuo/stock_skills",
+  "stars": 4,
+  "desc": "An undervalued stock screening system. Screens for undervalued stocks across 60+ regions using the Yahoo Finance API (yfinance). Runs as Claude Code Skills — ju",
+  "pushed": "2026-04-21",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "roicai/agents-plugin",
+  "stars": 4,
+  "desc": "Financial data agents plugin (Skills+MCP) for 60,000+ public companies (ChatGPT, Cursor, VS Code, Claude).",
+  "pushed": "2026-10-15",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "scalalang2/crypto-ai-hedge-fund",
+  "stars": 4,
+  "desc": "Crypto trading agents built in Autogen.NET",
+  "pushed": "2025-05-26",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "gugu-2/Vector-Osiris--AI-Finance-trading-agent",
+  "stars": 4,
+  "desc": "World's first AI Trading Hedge fund agent",
+  "pushed": "2026-05-29",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "mohin-io/Decentralized-Autonomous-Hedge-Fund-AI-DAO",
+  "stars": 4,
+  "desc": "This project envisions the hedge fund of the future (2030 and beyond) — one that is AI-powered, decentralized, and fully autonomous. It merges multi-agent reinf",
+  "pushed": "2025-11-16",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "TheBloodthirster/finance-claude-code-agent-web",
+  "stars": 4,
+  "desc": "finance-claude-code-agent-web",
+  "pushed": "2025-10-19",
+  "q": "claude code finance agents"
+ },
+ {
+  "name": "cKumar-pun/agentic-investment-system",
+  "stars": 4,
+  "desc": "It is an autonomous financial research system built on AgentField, designed to replicate the decision-making process of a professional investment committee. It ",
+  "pushed": "2026-05-11",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "java-jaydev/kiwoom-mcp",
+  "stars": 4,
+  "desc": "키움증권 REST API MCP 서버 - Claude Code 등 LLM에서 한국 주식 정보 조회",
+  "pushed": "2026-03-06",
+  "q": "claude 주식"
+ },
+ {
+  "name": "JeongSeongMok/tossinvest-openapi-mcp",
+  "stars": 4,
+  "desc": "토스증권 Open API(Toss Securities Open API)를 AI 에이전트가 쉽게 탐색·연동하도록 돕는 MCP 서버 (stdio). Claude·Cursor·Codex 지원.",
+  "pushed": "2026-09-28",
+  "q": "토스증권 claude"
+ },
+ {
+  "name": "xiaohai-feng/stockscope-cli",
+  "stars": 3,
+  "desc": "A股数据分析 CLI 工具，覆盖估值、行情、基本面、资金等维度，输出 PNG 图表和结构化 JSON，可被 AI agent（如 OpenClaw、Claude Code）直接调用。",
+  "pushed": "2026-04-07",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "zjzJoez/trading-agent",
+  "stars": 3,
+  "desc": "Claude Code + Moomoo paper + SEC EDGAR + self-learning RAG. Senior-trader agent for paper US stocks & options. Zero monthly cost. Phase-1 MVP.",
+  "pushed": "2026-09-29",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "sameer-sde/JavaBankIndia",
+  "stars": 3,
+  "desc": "From a 3-file beginner project to 56 files — full Java console banking with cyberpunk neon UI, Claude AI advisor, blockchain receipts, live stocks & QR code gen",
+  "pushed": "2026-04-26",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "erongcao/ai-hedge-fund-skill",
+  "stars": 3,
+  "desc": "AI Hedge Fund Skill - Multi-agent investment analysis system for OpenClaw",
+  "pushed": "2026-04-12",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "mtwn105/indian-ai-hedge-fund",
+  "stars": 3,
+  "desc": "AI Hedge Fund Agent for Indian Markets",
+  "pushed": "2025-05-05",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "cyber-prags/Agentic-AI-Hedge-Fund",
+  "stars": 3,
+  "desc": "This project uses AI Agents to simulate a Hedge Fund and give a complete analysis to the user based on Tickers and provide guidance on potential investments and",
+  "pushed": "2025-03-13",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "vishalmdi/ai-hedge-fund",
+  "stars": 3,
+  "desc": "Free AI investment committee for Claude — 13 legendary investors + 5 system agents. One command to install.",
+  "pushed": "2026-05-25",
+  "q": "ai hedge fund agents"
+ },
+ {
+  "name": "tycoon2323/investment-committee",
+  "stars": 3,
+  "desc": "A personal AI investment committee for Claude Code: a CIO skill and 10 specialist agents, long-term Buffett/Munger style. Not financial advice.",
+  "pushed": "2026-10-30",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "Aditya083103/AIRP---Autonomous-Investment-Research-Platform",
+  "stars": 3,
+  "desc": "Autonomous Investment Research Platform — 8-agent AI investment committee with LangGraph, FastAPI, and React",
+  "pushed": "2026-10-14",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "TLSRUF/ai-trader-team",
+  "stars": 3,
+  "desc": "AI 에이전트로 전문 투자 리서치 팀을 구성하는 Claude Code 프레임워크 — 병렬 서브에이전트 4관점 분석 + 결정론적 검증 도구 + 워크포워드 백테스트",
+  "pushed": "2026-12-07",
+  "q": "claude 투자"
+ },
+ {
+  "name": "jamartineztelecoengineer84-dotcom/cognitive-pmo",
+  "stars": 3,
+  "desc": "PMO platform with AI agents — portfolio governance, RAG-based document manager, executive dashboards, capacity forecasting (FastAPI + Postgres + Anthropic Claud",
+  "pushed": "2026-04-27",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "Zhao73/alphacouncil-agent",
+  "stars": 3,
+  "desc": "Inspectable, source-traceable public-equity research for Codex, Claude Code, OpenCode, Grok Build and ChatGPT Work developer mode. 26 provisional method lenses,",
+  "pushed": "2026-09-24",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "vfxprojoe/studiosignal-plugin",
+  "stars": 2,
+  "desc": "📡 Studio Signal Claude Plugin — AI-powered media & entertainment intelligence for Claude Code. Research, daily briefs, M&E stocks, and 25+ analytical frameworks",
+  "pushed": "2026-08-12",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "Lumiwealth/lumibot-trading-skills",
+  "stars": 2,
+  "desc": "Trading strategy skills for Claude Code, Codex and Cursor, built on LumiBot. Backtest and trade stocks, options, crypto and futures with AI.",
+  "pushed": "2026-12-01",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "atirek-pro/smc-analyst",
+  "stars": 2,
+  "desc": "Claude Code skill: top-down Smart Money Concepts (SMC/ICT) analysis for stocks, crypto and forex with a live candlestick dashboard and tracked trade plan.",
+  "pushed": "2026-11-18",
+  "q": "claude code stocks"
+ },
+ {
+  "name": "ZOES1827/ai-quant-investment-committee",
+  "stars": 2,
+  "desc": "An AI-powered multi-agent collaborative system for quantitative investment research. It integrates technical, fundamental, sentiment, and risk analysis agents t",
+  "pushed": "2026-03-07",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "MoutchouAnas/investment-committee-ai",
+  "stars": 2,
+  "desc": "Local multi-agent Investment Committee AI (VC, CFO, Target Customer, IC Chair) that stress-tests business plans and pitch decks (EN/FR) with deterministic corpo",
+  "pushed": "2026-12-02",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "SentiSenseApp/skills",
+  "stars": 2,
+  "desc": "The financial-analysis skill collection for AI agents: sentiment, smart money, filings, and an adversarial investment committee, on one API key.",
+  "pushed": "2026-11-25",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "auronsun/argus",
+  "stars": 2,
+  "desc": "Open-source AI investment-committee for US stocks, A-shares, and HK stocks. Six specialised analyst agents debate a ticker in real time and a CIO synthesises th",
+  "pushed": "2026-05-07",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "truongdatdev/junto",
+  "stars": 2,
+  "desc": "An MCP server that gives your AI agent an investment committee. Multi-agent equity research with cited sources, reproducible backtests, and an auditable track r",
+  "pushed": "2026-10-22",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "agent504330-ux/mcp-korean-stock",
+  "stars": 2,
+  "desc": "Korean Stock MCP Server — 네이버 증권 기반 한국 주식 데이터 MCP 서버 for Claude Code/Desktop",
+  "pushed": "2026-04-20",
+  "q": "claude 주식"
+ },
+ {
+  "name": "seulee26/my-stock-team-2",
+  "stars": 2,
+  "desc": "종목명을 넣으면 4인 애널리스트 서브에이전트가 협업해 리서치→PPTX 리포트를 만드는 가치투자 주식 분석 프로젝트 (Claude Code 실습용 더미)",
+  "pushed": "2026-06-16",
+  "q": "claude 주식"
+ },
+ {
+  "name": "Jeric1223/tossinvest-mcp",
+  "stars": 2,
+  "desc": "Claude에서 토스증권 계좌로 국내·미국 주식을 조회하고 주문하는 MCP 서버 · Toss Securities MCP server for Korean and US stocks",
+  "pushed": "2026-09-01",
+  "q": "토스증권 claude"
+ },
+ {
+  "name": "hypn4/tossinvest-mcp",
+  "stars": 2,
+  "desc": "MCP server for Toss Securities (토스증권) Open API: Korean stock (KRX) quotes, holdings, orders & technical analysis for Claude and other AI agents. Read-only by de",
+  "pushed": "2026-12-01",
+  "q": "토스증권 claude"
+ },
+ {
+  "name": "jsconu/pmo-skills",
+  "stars": 2,
+  "desc": "25 free AI skills for project managers and PMO leaders: meeting debriefs, status checks, impact tracing, portfolio reports and steering decisions. Works in Chat",
+  "pushed": "2026-12-07",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "akira231097/artha-council",
+  "stars": 2,
+  "desc": "Open-source multi-agent equity research and broker-aware portfolio automation with auditable, fail-closed execution gates.",
+  "pushed": "2026-11-01",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "ruthvikmohan/Multi-Agent-AI-Investment-Committee",
+  "stars": 1,
+  "desc": "An institutional-grade multi-agent autonomous investment framework built with CrewAI and Streamlit. Features real-time asset tracking using GARCH(1,1) volatilit",
+  "pushed": "2026-07-27",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "sidnov6/quorum-investment-committee",
+  "stars": 1,
+  "desc": "Multi-agent AI investment committee (bull/bear/macro/risk/PM/critic) that debates from real market data and converges on a documented allocation. Deterministic ",
+  "pushed": "2026-06-07",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "DiyarZhunussov/ventureiq-cfo-cpo-cto-ai-agents",
+  "stars": 1,
+  "desc": "AI investment committee agents for evaluating Central Asian IT startups at pre-seed and seed stage",
+  "pushed": "2026-03-15",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "IanFrog/Senate-Investment",
+  "stars": 1,
+  "desc": "Multi LLM agents investment committee system. Try to use mutiple AI/LLM agents to help people make profit and manager their investment 24*7. To be honest, this ",
+  "pushed": "2026-07-24",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "bhavyagallan-dev/litmus",
+  "stars": 1,
+  "desc": "The AI Investment Committee — 4 agents turn any pitch deck into a Sequoia-grade DD memo in 60 seconds",
+  "pushed": "2026-08-07",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "sophieamoure2026-ui/neuforge-legends",
+  "stars": 1,
+  "desc": "18 AI investment agents modeled on legendary investors (Buffett, Burry, Munger, Wood...). Run your own committee. Free & open source.",
+  "pushed": "2026-03-11",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "codesphere-u/ARGUS-AI",
+  "stars": 1,
+  "desc": "an autonomous AI trading desk that can disagree with itself. Instead of a single AI blindly making and executing market predictions, ARGUS AI convenes a special",
+  "pushed": "2026-12-08",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "samaunmahmud/zenith",
+  "stars": 1,
+  "desc": "Multi-agent AI investment committee: three NVIDIA Nemotron analysts argue a stock, an Ultra chair makes the call. Runs on Nebius Token Factory. Research tool, n",
+  "pushed": "2026-12-05",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "elakarborobhai21/before-you-build",
+  "stars": 1,
+  "desc": "An AI investment committee for founders. Claude Code agents research your market, model the numbers, argue against your idea like a sceptical investor, and give",
+  "pushed": "2026-10-21",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "leeje008/stock-agent",
+  "stars": 1,
+  "desc": "주식 포트폴리오 에이전트 - Streamlit + Claude LLM 기반 투자 분석 및 최적화 도구",
+  "pushed": "2026-07-22",
+  "q": "claude 주식"
+ },
+ {
+  "name": "jacob119/market-pulse",
+  "stars": 1,
+  "desc": "MarketPulse — AI 기반 주식 분석 및 투자 대시보드 (Claude Code + 한투 API)",
+  "pushed": "2026-04-06",
+  "q": "claude 주식"
+ },
+ {
+  "name": "lowtidebuild/StockAnalysisClaudeSkill",
+  "stars": 1,
+  "desc": "Generate comprehensive, premium investment analysis HTML dashboards for any publicly traded company. Use this skill whenever the user mentions a stock ticker, c",
+  "pushed": "2026-02-19",
+  "q": "claude 주식"
+ },
+ {
+  "name": "chaewonkong/nezip",
+  "stars": 1,
+  "desc": "Nezip(내집) Claude Code Skill을 이용한 똑똑한 아파트 투자 가치 분석",
+  "pushed": "2026-05-05",
+  "q": "claude 투자"
+ },
+ {
+  "name": "Aiden-Kwak/toss-trading-system",
+  "stars": 1,
+  "desc": "Claude Code + 토스증권 CLI 기반 AI 단타 트레이딩 시스템",
+  "pushed": "2026-04-17",
+  "q": "토스증권 claude"
+ },
+ {
+  "name": "cssddd3/trading_bot",
+  "stars": 1,
+  "desc": "토스증권 Open API 기반 AI 자동매매 봇 — 검증 게이트(백테스트+몬테카를로) 통과 전략만 실돈 사용 | AI-assisted stock trading bot for Toss Securities (KR/US), validation-gated strategies, Telegram ",
+  "pushed": "2026-10-01",
+  "q": "토스증권 claude"
+ },
+ {
+  "name": "dongju923/kispilot",
+  "stars": 1,
+  "desc": "한국투자증권 Open API용 AI 에이전트(MCP) 서버와 웹 트레이딩 콘솔",
+  "pushed": "2026-10-13",
+  "q": "한국투자증권 MCP"
+ },
+ {
+  "name": "Jowoodol/TextToTradeMCP",
+  "stars": 1,
+  "desc": "Model Context Protocol (MCP)와 한국투자증권 API를 활용한 Prompt단에서의 체계적인 Auto Trading System 개발",
+  "pushed": "2025-08-02",
+  "q": "한국투자증권 MCP"
+ },
+ {
+  "name": "ihavemage/defi-autopilot",
+  "stars": 1,
+  "desc": "🤖 Autonomous AI-powered DeFi portfolio manager. Set it. Forget it. Profit. Powered by Claude Sonnet 4.",
+  "pushed": "2026-05-18",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "21betmaster-byte/ai-candidate-evaluator",
+  "stars": 1,
+  "desc": "Autonomous email agent that screens job candidates end-to-end: parses resumes, fetches GitHub + portfolio signals, scores against a hiring-manager-defined rubri",
+  "pushed": "2026-04-10",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "lautbzehn/ai-solution-navigator",
+  "stars": 1,
+  "desc": "Take AI from pilot to production, with proof. A product manager's workspace for enterprise AI: an 8-stage lifecycle grounded in ISO/IEC 22989, NIST AI RMF and S",
+  "pushed": "2026-12-04",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "RealDeveloperX/Artha-Capital",
+  "stars": 1,
+  "desc": "AI-powered Indian equity portfolio manager — MCP server stack for NSE data, fundamentals, macro, and news with Claude skills for momentum trading and long-term ",
+  "pushed": "2026-05-24",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "Wuu26/claude-quant-research",
+  "stars": 1,
+  "desc": "A Claude Code plugin with quantitative research skills for stock analysis, market news, HK capital flow, and daily reports",
+  "pushed": "2026-04-22",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "Tanishqjagwani/stock-genie-agent",
+  "stars": 1,
+  "desc": "AI-powered daily stock market analysis agent — covers 150+ stocks across US, India, Europe & Asia with technical indicators, news aggregation, and Claude-genera",
+  "pushed": "2026-03-25",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "AWS-RK/equity-research-agent",
+  "stars": 1,
+  "desc": "Ticker in, fully cited earnings note out. Built with Claude Code from SEC filings, IR press releases and free APIs.",
+  "pushed": "2026-10-07",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "NaCl63/Equity-research-report-Claude-skill",
+  "stars": 1,
+  "desc": "Claude Agent Skill that turns a ticker into an analyst-grade equity research PDF plus a live Excel model — SEC EDGAR XBRL as the primary source, single-driver v",
+  "pushed": "2026-08-31",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "hanselhansel/investment-research-sdk",
+  "stars": 1,
+  "desc": "Multi-agent equity research prototype built with Claude Agent SDK (2025 exploration project)",
+  "pushed": "2025-11-27",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "wtjthenavvy/Investment-Research-Agent",
+  "stars": 1,
+  "desc": "A-Share Investment Research Agent - Claude Code plugin for generating equity research reports using AKShare",
+  "pushed": "2026-05-25",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "aditya699/equity-research-copilot",
+  "stars": 1,
+  "desc": "Turn NSE/BSE filings into a cited bull and bear case: PDF + table parsing, guidance, risk and audit agents with Claude, an orchestrator memo. FastAPI + React st",
+  "pushed": "2026-11-21",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "Algo-nav/finance-research-agent",
+  "stars": 1,
+  "desc": "Single-agent finance research system. Produces citation-grounded equity research notes using Claude, SEC EDGAR, FRED, FMP, and Tavily.",
+  "pushed": "2026-05-06",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "sreenathvemula/finance-research-agent",
+  "stars": 1,
+  "desc": "AI equity-research analyst for Indian equities (NSE/BSE) - Claude Agent SDK + 28 MCP tools + RAG + forensic/valuation/SWOT skills. Not investment advice.",
+  "pushed": "2026-08-04",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "shiladityabiswas92/equity-research-skill",
+  "stars": 1,
+  "desc": "Claude Agent Skill for institutional-grade equity research on any listed stock (US, India, UK, global). Live data only, price cross-checks, reverse DCF or inver",
+  "pushed": "2026-12-05",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "alysianoemail-source/er-pitch-agent",
+  "stars": 1,
+  "desc": "A file-driven Claude Code skill for equity research: 10-layer judgment chain, RP thought chains, evidence sourcing, and adversarial review.",
+  "pushed": "2026-12-10",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "joshivinod475-sudo/private-markets-ai-gtm",
+  "stars": 1,
+  "desc": "Account-based GTM engine for AI agents in private equity: Claude research agent, sourced buying signals, persona-to-agent mapping, Apollo + Saleshandy",
+  "pushed": "2026-10-30",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "PritamSonawane7798/india-stock-ai",
+  "stars": 1,
+  "desc": "IndiaStockAI — Deep Agentic Workflow for Indian Stock Market Analysis  Multi-agent AI system that orchestrates 8 specialized research agents to deliver institut",
+  "pushed": "2026-04-14",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "geo0apostolakis/stock-analysis-teardown",
+  "stars": 1,
+  "desc": "Type a ticker, get a 16:9 equity research deck as a PDF. A Claude Code skill where eight agents pull SEC data, research the company, check every number and desi",
+  "pushed": "2026-11-07",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "svd009/tradedesk",
+  "stars": 1,
+  "desc": "Multi-subagent equity research system for trading and fintech. Built with Claude API: 5 parallel specialized agents, extended thinking synthesis with conflict r",
+  "pushed": "2026-12-02",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "rynobrews88/ai-investment-committee",
+  "stars": 0,
+  "desc": "Multi-agent investment research and paper-trading system built with the OpenAI Agents SDK.",
+  "pushed": "2026-08-11",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "shriyajagan3-jpg/AI-Investment-Committee",
+  "stars": 0,
+  "desc": "Multi-agent AI system where  agents debate a leveraged buyout of any public company using real SEC filings: Python LBO engine, tool-calling agents.",
+  "pushed": "2026-11-21",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "modeyang/ai-investment-committee",
+  "stars": 0,
+  "desc": "multi-agent investment committee",
+  "pushed": "2026-06-13",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "sanjay-vasoya/ai-investment-committee",
+  "stars": 0,
+  "desc": "Multi-agent AI investment research committee: five specialist Claude agents analyze stocks in parallel with live market data; a Chair synthesizes conviction-sco",
+  "pushed": "2026-11-17",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "gauravchhabra706/ai-investment-committee",
+  "stars": 0,
+  "desc": "AI Investment Committee - Multi-agent trading system",
+  "pushed": "2025-09-15",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "SorenHagen14/ai-investment-committee",
+  "stars": 0,
+  "desc": "Local multi-agent investment research prototype with thesis tracking",
+  "pushed": "2026-08-20",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "sudheeryerra-10/ai-investment-committee",
+  "stars": 0,
+  "desc": "Multi-Agent AI Investment Committee using Gemini 2.5, Pydantic, and Streamlit",
+  "pushed": "2026-07-21",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "Megavardhan-web/AI-Investment-Committee",
+  "stars": 0,
+  "desc": "Multi-Agent AI Stock Advisor built using LangChain, Groq, Yahoo Finance and Tavily.",
+  "pushed": "2026-07-15",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "langezhang/OpenAgents-Investment-Committee-Room",
+  "stars": 0,
+  "desc": "A multi-agent chat room where AI agents roleplay as investment committee members - analyst, risk manager, and portfolio manager - discussing and debating invest",
+  "pushed": "2026-01-15",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "samvagh/investment-committee-agent",
+  "stars": 0,
+  "desc": "Enterprise Agentic AI reference architecture for investment committee decision support.",
+  "pushed": "2026-08-01",
+  "q": "ai investment committee agents"
+ },
+ {
+  "name": "woogamer/quant-claude-workshop",
+  "stars": 0,
+  "desc": "AI 도구로 한국 주식 모의투자 체험 — Codespaces + Claude Code + KIS API",
+  "pushed": "2026-06-02",
+  "q": "claude 주식"
+ },
+ {
+  "name": "eoghks/stock-market-research",
+  "stars": 0,
+  "desc": "주식 시장 분석 claude plugin",
+  "pushed": "2026-05-01",
+  "q": "claude 주식"
+ },
+ {
+  "name": "lon-lee/stock_research",
+  "stars": 0,
+  "desc": "claude code용 주식 리서치 전용 레포",
+  "pushed": "2026-06-21",
+  "q": "claude 주식"
+ },
+ {
+  "name": "hoshin1208/claude_stockBriefing",
+  "stars": 0,
+  "desc": "260607. claude가 만들어준 매일 7시에 주식 정보 수집하여 카톡으로 전송하는 action",
+  "pushed": "2026-12-10",
+  "q": "claude 주식"
+ },
+ {
+  "name": "jeongpilchoi1992-hash/my-stock-team",
+  "stars": 0,
+  "desc": "AI 주식 리서치 팀 (Claude Code 서브에이전트 실습용 더미)",
+  "pushed": "2026-06-16",
+  "q": "claude 주식"
+ },
+ {
+  "name": "dududumi/auto-trader",
+  "stars": 0,
+  "desc": "Claude AI 기반 한국 주식 자동매매 시스템 (KIS/토스증권)",
+  "pushed": "2026-06-24",
+  "q": "claude 주식"
+ },
+ {
+  "name": "kkch1012/StockHero",
+  "stars": 0,
+  "desc": "AI 주식 분석 서비스 - 3개 AI 교차검증 (Gemini, Claude, GPT)",
+  "pushed": "2026-03-19",
+  "q": "claude 주식"
+ },
+ {
+  "name": "stewardinvestors/stock-community-screener",
+  "stars": 0,
+  "desc": "주식 커뮤니티 시그널 스크리너 — 네이버 종목토론방 크롤링 + Claude AI 분석",
+  "pushed": "2026-03-22",
+  "q": "claude 주식"
+ },
+ {
+  "name": "sylee365/my-stock-team",
+  "stars": 0,
+  "desc": "한국 주식 분석 팀 Claude Code 플러그인 (실습용 더미 데이터)",
+  "pushed": "2026-06-11",
+  "q": "claude 주식"
+ },
+ {
+  "name": "hmc1ryan/stock-invesment",
+  "stars": 0,
+  "desc": "GPT-Claude 개인 주식 투자 분석 및 교차 검증 프로젝트",
+  "pushed": "2026-11-30",
+  "q": "claude 주식"
+ },
+ {
+  "name": "seohee-lee-kb/my-stock-team",
+  "stars": 0,
+  "desc": "역할별 애널리스트 에이전트 협업 주식 분석 Claude Code 플러그인 (실습용 더미)",
+  "pushed": "2026-06-11",
+  "q": "claude 주식"
+ },
+ {
+  "name": "mintorain/stocklens",
+  "stars": 0,
+  "desc": "AI 주식 뉴스 시황 분석 대시보드 - Next.js + FastAPI + Claude API",
+  "pushed": "2026-04-10",
+  "q": "claude 주식"
+ },
+ {
+  "name": "2015211384dg-ux/market",
+  "stars": 0,
+  "desc": "한국 주식 금융 대시보드 - React, Express, Finnhub/KIS/DART/Claude API 연동",
+  "pushed": "2026-05-28",
+  "q": "claude 주식"
+ },
+ {
+  "name": "inseo1321312-netizen/ai-invest-assistant",
+  "stars": 0,
+  "desc": "코인(OKX)·한국·미국 주식 정보를 보고 Claude·GPT에게 분석을 받는 개인용 웹앱",
+  "pushed": "2026-11-27",
+  "q": "claude 주식"
+ },
+ {
+  "name": "kpj2027/quant-stock-terminal",
+  "stars": 0,
+  "desc": "퀀트 — AI 주식 분석 터미널 (single-file HTML app powered by Claude API)",
+  "pushed": "2026-04-21",
+  "q": "claude 주식"
+ },
+ {
+  "name": "hig07/ai-stock-agent",
+  "stars": 0,
+  "desc": "Claude 주식 시장 심리 분석 → Oracle → Neo4j 지식 그래프 → GraphRAG / MCP 서버 (학습용)",
+  "pushed": "2026-11-09",
+  "q": "claude 주식"
+ },
+ {
+  "name": "t01040588614-source/auto-trading-news-bot",
+  "stars": 0,
+  "desc": "뉴스 요약(Claude→텔레그램) + 한국·미국 주식·코인 자동매매 봇 (KIS·Alpaca·Upbit)",
+  "pushed": "2026-12-03",
+  "q": "claude 주식"
+ },
+ {
+  "name": "badboy56756777-max/my-stock-team",
+  "stars": 0,
+  "desc": "5명의 AI 애널리스트가 협업해 주식 분석 리포트(md+PPTX)를 만드는 Claude Code 플러그인 (학습용)",
+  "pushed": "2026-06-11",
+  "q": "claude 주식"
+ },
+ {
+  "name": "keerhee/ai-native-hedge-fund",
+  "stars": 0,
+  "desc": "AI Native 헤지펀드 — 한국 주식 PIT DB와 LLM 멀티에이전트 사례 분석과 Claude Code 구현 제안",
+  "pushed": "2026-11-07",
+  "q": "claude 주식"
+ },
+ {
+  "name": "CSH250/my-stock-team",
+  "stars": 0,
+  "desc": "한국 주식 리서치 팀 Claude Code 플러그인 (실습용 더미 데이터) — 애널리스트 4종 + PPTX/PDF 리포트 스킬",
+  "pushed": "2026-06-11",
+  "q": "claude 주식"
+ },
+ {
+  "name": "Eastar0102/ai-trading-system",
+  "stars": 0,
+  "desc": "KIS Open API + Claude 기반 국내·미국 주식 자동매매 시스템 — 4개월 모의투자 실운영과 백테스트 편향 검증 기록",
+  "pushed": "2026-10-18",
+  "q": "claude 주식"
+ },
+ {
+  "name": "dev-minimalism/us-LLM-trading-bot",
+  "stars": 0,
+  "desc": "AI-powered US stock trading bot on Gemini + Alpaca: event-driven and hybrid (rule + AI) strategies with automatic stop-loss/take-profit, paper trading by defaul",
+  "pushed": "2026-10-16",
+  "q": "AI 주식 자동매매 LLM"
+ },
+ {
+  "name": "PYJ0915/Stock_agent",
+  "stars": 0,
+  "desc": "재무제표 기반으로 매수/매도를 판단하는 한국 주식 자동매매 에이전틱 AI — Claude 4단계 LLM 파이프라인(스크리닝→심층분석→반대심문→최종결정) + DART/KIS 연동, 모의투자 프로토타입",
+  "pushed": "2026-07-30",
+  "q": "AI 주식 자동매매 LLM"
+ },
+ {
+  "name": "foodie-repository/real-estate-investment-analysis-with-claude-code",
+  "stars": 0,
+  "desc": "'감을 확신으로 바꾸는 AI 부동산 투자' 독자 참고용 프롬프트 & 코드 저장소",
+  "pushed": "2026-11-25",
+  "q": "claude 투자"
+ },
+ {
+  "name": "swkim46/claude-skills-portfolio",
+  "stars": 0,
+  "desc": "금융 뉴스레터 기반 학습 노트·모의투자 시스템. 정보 검증, 리서치, 투자 시나리오, 실행 검사에 관한 설계와 코드를 기록합니다.",
+  "pushed": "2026-11-14",
+  "q": "claude 투자"
+ },
+ {
+  "name": "sgwannabe/b3-building-analyzer",
+  "stars": 0,
+  "desc": "B³ Building Analyzer — NYC 콘도 투자 분석 AI 스킬 (OpenClaw / Claude)",
+  "pushed": "2026-03-31",
+  "q": "claude 투자"
+ },
+ {
+  "name": "statmrg-cloud/alpha-vibe",
+  "stars": 0,
+  "desc": "AI 기반 투자 분석 + 자동매매 터미널 (Claude AI + Yahoo Finance + Alpaca)",
+  "pushed": "2026-03-12",
+  "q": "claude 투자"
+ },
+ {
+  "name": "ssungjun83/investment-idea-tool",
+  "stars": 0,
+  "desc": "AI 기반 투자 아이디어 분석 툴 (Claude API + Next.js + Cytoscape.js)",
+  "pushed": "2026-04-29",
+  "q": "claude 투자"
+ },
+ {
+  "name": "Vacayy/explorer",
+  "stars": 0,
+  "desc": "정형/비정형 데이터, LLM 기반 투자 리서치 시스템",
+  "pushed": "2026-11-22",
+  "q": "claude 투자"
+ },
+ {
+  "name": "dp-investor-club/ai-layer",
+  "stars": 0,
+  "desc": "DP Investor Club — 투자자가 Claude Code로 자신의 투자 판단 환경을 구축하는 5주 커리큘럼",
+  "pushed": "2026-07-23",
+  "q": "claude 투자"
+ },
+ {
+  "name": "varteostudio/rahpd-hedge-fund",
+  "stars": 0,
+  "desc": "종목 하나를 넣으면 월스트리트 전설 5명의 투자 방식을 흉내 낸 AI가 회의하는 윈도우 프로그램. AI Hedge Fund를 무료 데이터와 Claude 구독으로 (교육용, 투자 권유 아님)",
+  "pushed": "2026-12-09",
+  "q": "claude 투자"
+ },
+ {
+  "name": "YJEFFf/AI-Investing-Agent",
+  "stars": 0,
+  "desc": "초기 투자 에이전트 | Claude Vision 차트 분석·KIS API 자동화 실험 → 후속 프로젝트 SIMA로 재설계",
+  "pushed": "2026-11-02",
+  "q": "claude 투자"
+ },
+ {
+  "name": "keerhee/invest-ax-curriculum",
+  "stars": 0,
+  "desc": "투자 AX 업무혁신 - 개인 투자자 자동 매매 학습과정 (8주 + SP). n8n + Claude + Supabase + Alpaca paper.",
+  "pushed": "2026-04-29",
+  "q": "claude 투자"
+ },
+ {
+  "name": "choiaewoooon/signal-to-story",
+  "stars": 0,
+  "desc": "증시 시그널 → 숏폼 투자 콘텐츠 자동 생산 파이프라인 데모 (Claude·GPT·Veo 위임 + 컴플라이언스 HITL 게이트)",
+  "pushed": "2026-07-09",
+  "q": "claude 투자"
+ },
+ {
+  "name": "Daegyu519/portfolio-agent",
+  "stars": 0,
+  "desc": "근거 원문 링크와 무효화 조건이 붙은 투자 판단을 내리는 개인용 의사결정 에이전트 (읽기전용 · MCP · Claude Code)",
+  "pushed": "2026-07-12",
+  "q": "claude 투자"
+ },
+ {
+  "name": "woosungcho94/startup-research-skill",
+  "stars": 0,
+  "desc": "스타트업 투자 분석 리서치 에이전트팀 스킬 for Claude Code - 시장/BM/재무 분석, Investment Thesis, 리스크 체크리스트",
+  "pushed": "2026-05-21",
+  "q": "claude 투자"
+ },
+ {
+  "name": "0gnm0-afk/invest-agent-workbench",
+  "stars": 0,
+  "desc": "내 투자 공부를 위한 RAG 시스템 — 자료와 메모를 로컬 DB에 쌓고 Claude Code 세션이 다시 찾아 읽는다",
+  "pushed": "2026-12-02",
+  "q": "claude 투자"
+ },
+ {
+  "name": "kdw2003/daejini",
+  "stars": 0,
+  "desc": "미국 주식 중심 투자 비서 웹 앱 — 뉴스 요약·호재/악재, 기업 분석, 포트폴리오, 백테스트 (Streamlit + Claude API)",
+  "pushed": "2026-10-14",
+  "q": "claude 투자"
+ },
+ {
+  "name": "namhyo01/stockmate",
+  "stars": 0,
+  "desc": "여러 증권사 계좌를 한곳에 모으고, Claude Code 구독으로 AI가 차트·뉴스·포트폴리오를 분석해 매매 판단을 돕는 개인 투자 비서",
+  "pushed": "2026-12-08",
+  "q": "claude 투자"
+ },
+ {
+  "name": "DevScaryCat/tranche",
+  "stars": 0,
+  "desc": "AI 투자팀이 운용하는 미국 주식 투자 봇 — 리서치·강세/약세 토론·포트폴리오 결정·리스크 관리 (Claude + 토스증권 Open API)",
+  "pushed": "2026-12-10",
+  "q": "claude 투자"
+ },
+ {
+  "name": "choslion/stock-pro",
+  "stars": 0,
+  "desc": "Stock Pro — 투자 지표 대시보드. VIX·FGI·S&P500 시각화 + Claude API 마켓 브리핑·AI 챗봇 (React 19, Vite, Recharts, FastAPI)",
+  "pushed": "2026-12-09",
+  "q": "claude 투자"
+ },
+ {
+  "name": "alibabagini-cyber/newlywed-home-hunt",
+  "stars": 0,
+  "desc": "한국 신혼집·첫집 탐색 툴킷 — 국토부 실거래가 조회, 지역 비교 실거주/투자 렌즈, 금감원 대출금리 비교 CLI. Claude Code 스킬 지원.",
+  "pushed": "2026-07-09",
+  "q": "claude 투자"
+ },
+ {
+  "name": "hjsh200219/vc-research",
+  "stars": 0,
+  "desc": "한국 벤처투자조합을 피투자자 관점에서 조회하는 Claude Code 플러그인 — DIVA 전자공시 실시간 조회로 투자 가능한 조합·담당 펀드매니저·남은 투자재원·법규위반 이력을 찾는다",
+  "pushed": "2026-09-23",
+  "q": "claude 투자"
+ },
+ {
+  "name": "pentacon-dashboard/hacker-dashboard",
+  "stars": 0,
+  "desc": "금융 대시보드 MVP: 임의 투자 데이터에서 자동 분석 뷰 생성. Router + Analyzer 멀티-에이전트 구조 + 3단 품질 게이트. Claude Code /harness-run 개발 하네스 포함.",
+  "pushed": "2026-05-21",
+  "q": "claude 투자"
+ },
+ {
+  "name": "soyeonyoooon/risk_analyzer",
+  "stars": 0,
+  "desc": "AI-powered trading risk detector that flags chasing pumps, oversized bets, and impulse trades — built with Claude & React 급등 추격 매수·과도한 금액·충동 거래를 실시간 감지하는 AI 투자 ",
+  "pushed": "2026-03-29",
+  "q": "claude 투자"
+ },
+ {
+  "name": "YawnsDuzin/investment-advisor",
+  "stars": 0,
+  "desc": "Claude Code SDK 기반 일일 투자 분석 시스템. RSS 뉴스 수집 → 멀티스테이지 AI 분석(테마 발굴·시나리오·종목 심층분석) → PostgreSQL 저장. FastAPI 웹 UI로 일자별 변화 추적.",
+  "pushed": "2026-05-27",
+  "q": "claude 투자"
+ },
+ {
+  "name": "1ncarnati0n/PBai",
+  "stars": 0,
+  "desc": "토스증권 Open API(읽기 전용) + Claude API 기반 2-Track(원화/국내상장 해외ETF vs 미국 달러 직접투자) 일·주·월·분기 투자 전략 Rust 데스크톱 앱 (ely-gpui-component / GPUI)",
+  "pushed": "2026-12-10",
+  "q": "claude 투자"
+ },
+ {
+  "name": "HyeokjaeLee/koreainvestment-cli",
+  "stars": 0,
+  "desc": "한국투자증권(KIS) · 토스증권(Toss) Open API 를 위한 에이전트 친화 TypeScript CLI. 당신의 손가락이 아니라, 당신의 LLM 에이전트(Claude Code, OpenCode, Cursor 등)가 대신 쓰게 설계되었습니다. 두 개의 바이너리를 함께 제공합니다",
+  "pushed": "2026-06-29",
+  "q": "토스증권 claude"
+ },
+ {
+  "name": "uchegug-blip/stock-mcp-server",
+  "stars": 0,
+  "desc": "한국투자증권 API MCP 서버",
+  "pushed": "2025-10-12",
+  "q": "한국투자증권 MCP"
+ },
+ {
+  "name": "nangchang/stock-kis-mcp",
+  "stars": 0,
+  "desc": "한국투자증권 KIS Developers Open API MCP Server",
+  "pushed": "2026-10-26",
+  "q": "한국투자증권 MCP"
+ },
+ {
+  "name": "juiceb7597/kis-mcp-autotrader",
+  "stars": 0,
+  "desc": "한국투자증권 MCP와 n8n 워크플로우를 활용한 AI 기반 주식 자동 매매 시스템",
+  "pushed": "2026-05-27",
+  "q": "한국투자증권 MCP"
+ },
+ {
+  "name": "novatecoder/kis_mcp_server_adk",
+  "stars": 0,
+  "desc": "한국투자증권 KIS Open API 기반 자연어 주식 조회·매매 MCP 서버",
+  "pushed": "2025-11-23",
+  "q": "한국투자증권 MCP"
+ },
+ {
+  "name": "kissman911/kissapi",
+  "stars": 0,
+  "desc": "KissAPI — Unified AI API Gateway. One key, 200+ models (Claude, GPT, Gemini, DeepSeek). OpenAI-compatible.",
+  "pushed": "2026-06-29",
+  "q": "KIS API claude"
+ },
+ {
+  "name": "cskwork/kr-ai-trader",
+  "stars": 0,
+  "desc": "LLM-driven automated trading template for Korean retail (KIS Open API + multi-LLM: Claude API / OpenAI / Claude Code CLI / Codex CLI / Ollama)",
+  "pushed": "2026-10-21",
+  "q": "KIS API claude"
+ },
+ {
+  "name": "waasi0917/invest-ai",
+  "stars": 0,
+  "desc": "Local-first AI portfolio manager powered by Claude",
+  "pushed": "2026-11-26",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "finskills/portfolio-manager",
+  "stars": 0,
+  "desc": "portfolio-manager — AI skill for Claude powered by finskills.net API",
+  "pushed": "2026-05-04",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "batualicii/AI_Portfolio_Manager",
+  "stars": 0,
+  "desc": "Advisory swing-trading Telegram bot for US + BIST markets. Core-satellite strategy, deterministic signal engine, Claude-narrated daily digest.",
+  "pushed": "2026-09-22",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "sophie-nguyenthuthuy/ai-portfolio-manager",
+  "stars": 0,
+  "desc": "AI hedge-fund copilot: HRP / Mean-Variance / Black-Litterman optimizers, risk exposure, rebalance advisor, and Claude LLM reasoning layer. CLI + FastAPI + Strea",
+  "pushed": "2026-05-18",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "vishnudevjeyaraj/portfolio-manager",
+  "stars": 0,
+  "desc": "Athena Capital Labs — AI-powered portfolio manager for US equities. 7-factor quant signals + Claude AI overlay, automated trading via Alpaca API.",
+  "pushed": "2026-07-16",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "Sebbelinho/portfolio-manager",
+  "stars": 0,
+  "desc": "Portfolio-Analyse & CapEx-Frühwarnsystem — PWA powered by Claude AI mit Web Search. Überwacht Hyperscaler-CapEx,   analysiert Timing-Chancen und liefert Handlun",
+  "pushed": "2026-05-14",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "Osher99/mycover-portfolio",
+  "stars": 0,
+  "desc": "AI financial portfolio manager — take-home assignment (React + Node.js + Claude)",
+  "pushed": "2026-07-02",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "aanshidesai/ai-automation-portfolio",
+  "stars": 0,
+  "desc": "Sanitized case studies: AI-assisted workflows and agents I build as a product manager — n8n, Claude, MCP.",
+  "pushed": "2026-08-26",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "pedroliveirapodc/ai-builder-portfolio",
+  "stars": 0,
+  "desc": "Things I built with AI: Claude Code skills, a scheduled agent, n8n automations and a portfolio manager in production",
+  "pushed": "2026-12-07",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "Apatheticco/multi-agent-stock-analysis",
+  "stars": 0,
+  "desc": "Multi-Agent AI Hedge Fund Skill for Claude Code — 19 analyst agents + Risk Manager + Portfolio Manager",
+  "pushed": "2026-04-13",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "Akkish1/My-Portfolio",
+  "stars": 0,
+  "desc": "Personal brand portfolio for Shourya Akkiraju, Senior Program Manager in cloud, infrastructure and AI. Features a Claude Code risk dashboard demo with synthetic",
+  "pushed": "2026-10-07",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "callum-coder/PAM-Plugin",
+  "stars": 0,
+  "desc": "PAM — Property AI Manager plugin for Claude and ChatGPT: run your UK rental portfolio from a conversation.",
+  "pushed": "2026-10-28",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "MohalesD/mo-portfolio",
+  "stars": 0,
+  "desc": "[Claude Code Experiment] Personal portfolio site for Mohales Deis, Principal People Consultant and AI Product Manager. Built with React, Vite, and Tailwind CSS.",
+  "pushed": "2026-04-02",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "SanyaBoroda4/emg-console-portfolio",
+  "stars": 0,
+  "desc": "Mobile ops console (FastAPI + React PWA) where managers and yard staff act on AI-read payments and slab scans: Web Push decision cards, Claude vision OCR, 105 t",
+  "pushed": "2026-10-29",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "tttaliesin/foliopilot",
+  "stars": 0,
+  "desc": "Career portfolio website manager for the AI era — edit with a desktop app or let AI agents (Claude, Cursor, Codex) manage it over MCP.",
+  "pushed": "2026-09-25",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "adityakalkar/portfolio-sentinel",
+  "stars": 0,
+  "desc": "AI agent for portfolio managers: answers questions about a fund vs its benchmark and risk limits, and writes a daily morning brief. Built on a custom MCP server",
+  "pushed": "2026-10-28",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "iqnco/claudio-ai-trading-system",
+  "stars": 0,
+  "desc": "Autonomous AI trading system: rule-based screening, risk engine with live broker stops, and an LLM portfolio manager that reviews every trade. Python, Schwab AP",
+  "pushed": "2026-09-29",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "Tunasisman/portfolio-analysis-bot",
+  "stars": 0,
+  "desc": "Telegram bot that analyses BIST and US stocks with four parallel AI agents and a manager agent, using the Claude API, live market data and web search.",
+  "pushed": "2026-09-29",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "smunozthomen/ai-sales-to-customer-success-assistant",
+  "stars": 0,
+  "desc": "Independent portfolio prototype using n8n, Claude and Google Sheets to turn sales discovery into customer onboarding drafts. Built for a Customer Success Manage",
+  "pushed": "2026-12-03",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "dhirajpatra/Personal-Finance-Agent-Local-LLM-and-OpenClaw",
+  "stars": 0,
+  "desc": "Multi-agent AI portfolio manager running on your Windows laptop/desktop. Gemma4 (local via Ollama) + Claude API fallback + MCP tool server + Gradio UI",
+  "pushed": "2026-04-11",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "aitmai/vc-startup-tracker",
+  "stars": 0,
+  "desc": "AI-powered startup tracker for Investor Managers — monitor portfolio companies across funding stages with automated tech stack recommendations and Claude-genera",
+  "pushed": "2026-07-05",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "bykcyc/pmo-portal",
+  "stars": 0,
+  "desc": "Project & portfolio management portal with a built-in MCP server for AI assistants — FastAPI, React, PostgreSQL. Built by a project manager with AI coding agent",
+  "pushed": "2026-10-28",
+  "q": "AI portfolio manager claude"
+ },
+ {
+  "name": "shamchittesh/Global-Macro-Intelligence-Dashboard",
+  "stars": 0,
+  "desc": "daily/weekly market report… shows major instrument that drive market, single line explains what going on, weekly + daily market report. Made with claude",
+  "pushed": "2026-07-07",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "patryk-grabowski-m/claude-video-marketing-manager",
+  "stars": 0,
+  "desc": "Daily organic video marketing loop for Claude Code: experiments, AI voice-over, 9:16 + 4:5 videos from your product screens, Buffer drafts, GA4 reports.",
+  "pushed": "2026-12-06",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "anahebba/LLM-Daily-Equity-Report",
+  "stars": 0,
+  "desc": "An automated backend pipeline that uses Generative AI (Anthropic Claude) to research undervalued small-cap and micro-cap stocks across global markets and delive",
+  "pushed": "2026-04-16",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "smikey007/indian-stockmarket-dailyreport-ALLINONE-prompt",
+  "stars": 0,
+  "desc": "India Stock Market Daily Report. A professional swing trader intelligence prompt for the Indian stock market. Built for use with Claude AI.  ## How to use 1. Co",
+  "pushed": "2026-04-22",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "regrow1123/market-digest",
+  "stars": 0,
+  "desc": "Daily KR/US market report digest agent — fetches Hankyung Consensus + SEC EDGAR + yfinance, summarizes via headless Claude Code, delivers to Telegram + NAS",
+  "pushed": "2026-04-21",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "Arul-Santoshi/ai-market-intelligence",
+  "stars": 0,
+  "desc": "Automated daily AI market intelligence reports combining stock data, news sentiment, GitHub trends, and economic indicators with Claude AI analysis",
+  "pushed": "2026-09-15",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "akshaysinghhada/d2c-performance-marketing-claude-skills",
+  "stars": 0,
+  "desc": "7 free Claude skills for Indian D2C performance marketers: true ROAS after COD and RTO, daily Meta ads report, ROAS drop doctor, festive planner, Hinglish hooks",
+  "pushed": "2026-11-23",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "smkazempour/economic-market-model",
+  "stars": 0,
+  "desc": "Daily market model: cross-asset data, market-cap-weighted S&P 500 sector return/contribution decomposition, and a multi-agent Claude market-report generator.",
+  "pushed": "2026-06-13",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "tommycui1234/daily-global-financial-news",
+  "stars": 0,
+  "desc": "Cross-agent global financial news digest skill — supports Hermes, Claude Code, Codex, OpenClaw. Fetches A-share/HK/US market data and generates structured daily",
+  "pushed": "2026-08-09",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "moanimorais/Orlando-Market-Scout",
+  "stars": 0,
+  "desc": "An AI-powered prospecting agent built with Claude Code that runs automatically every morning, researches the Orlando, FL market, and delivers a daily business a",
+  "pushed": "2026-05-12",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "moanimorais/Florian-polis-Market-Scout",
+  "stars": 0,
+  "desc": "An AI-powered prospecting agent built with Claude Code that runs automatically every morning, researches the Florianópolis, SC market, and delivers a daily busi",
+  "pushed": "2026-05-12",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "yotamgillon/premarket-ai-agent",
+  "stars": 0,
+  "desc": "AI agent that writes a daily pre-market research report for NQ/ES futures (Claude tool use, Docker, Prometheus/Grafana, GitHub Actions)",
+  "pushed": "2026-10-11",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "Jan-Siczynski/crypto-agent",
+  "stars": 0,
+  "desc": "AI-powered cryptocurrency market agent built with Python and Claude API. Automatically fetches real-time BTC, ETH, and SOL prices, trending coins, and global ma",
+  "pushed": "2026-06-28",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "hasanberkyanikkaya/Portfolio",
+  "stars": 0,
+  "desc": "FastAPI + React portfolio tracker with AI-assisted market analysis: live Finnhub prices and P&L, Claude-generated daily reports, sector rotation, sentiment, opp",
+  "pushed": "2026-11-12",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "dli-invest/tsx-dividend-ta",
+  "stars": 0,
+  "desc": "Low-resource technical-analysis bot for core Canadian (TSX) dividend stocks: pandas-ta signals for bull & bear markets, explainable scoring, optional Claude rev",
+  "pushed": "2026-11-06",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "Aurelp84/Project_Statistical_Machine-Learning",
+  "stars": 0,
+  "desc": "Statistical machine learning on the daily sales of a 750-market retail chain: data cleaning, interpretable linear and log-linear models, and 15 models compared ",
+  "pushed": "2026-10-21",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "karolinacooper/growth-campaign-agent",
+  "stars": 0,
+  "desc": "Claude-based workflow for running B2B paid campaigns: market analysis, tracking audit, campaign build, daily monitoring, weekly optimisation with a human approv",
+  "pushed": "2026-11-05",
+  "q": "claude daily market report"
+ },
+ {
+  "name": "trevorzhang3461-art/Research-Agent-Infra",
+  "stars": 0,
+  "desc": "Claude Code agent for equity research workflow",
+  "pushed": "2026-05-30",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "gmanish10/equity-research-agent",
+  "stars": 0,
+  "desc": "Aggressive-growth equity research skill for Claude, built on the Yahoo Finance MCP",
+  "pushed": "2026-06-11",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "ruchirrsharma/equity-research-agent",
+  "stars": 0,
+  "desc": "Claude Code subagent for equity research: live fundamentals, risk stats, and DCF with sensitivity grids",
+  "pushed": "2026-10-29",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "KevinBenass/equity-research-agents",
+  "stars": 0,
+  "desc": "Multi-agent equity research team in LangGraph: planner, parallel specialists, writer and critic, with memory, grounding checks, tracing, and evaluation against ",
+  "pushed": "2026-11-17",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "DevRobi/agentic-equity-research",
+  "stars": 0,
+  "desc": "Agent that reads SEC filings and writes evidence-cited investment memos with Bear/Base/Bull DCF (Claude, Python, Streamlit)",
+  "pushed": "2026-11-28",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "Rahilakbar22/equity-research-agents",
+  "stars": 0,
+  "desc": "Multi-agent equity research assistant on Claude tool use: parallel analyst agents, a bear-case critic and a writer produce a one-page investment memo.",
+  "pushed": "2026-09-27",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "haochenxie56/AI-Equity-Research-Multi-Agent",
+  "stars": 0,
+  "desc": "Multi-agent US equity research workflow powered by Claude AI",
+  "pushed": "2026-08-07",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "kanyewestl0ver/Tickr-agentic-equity-research",
+  "stars": 0,
+  "desc": "Multi-agent equity research platform pairing deterministic SEC/macro evidence with Claude on Bedrock for gated memos",
+  "pushed": "2026-09-16",
+  "q": "equity research agent claude"
+ },
+ {
+  "name": "nabeofchanKo/equity-research-agent",
+  "stars": 0,
+  "desc": "銘柄コードから株価・財務・ニュースを集め、8セクションのHTML株式リサーチレポートを自動生成するエージェント（MCP × Claude Code / LLMなしのCLI版あり） | MCP-based equity research agent — three FastMCP servers, Claude Code",
+  "pushed": "2026-09-30",
+  "q": "equity research agent claude"
+ }
+]

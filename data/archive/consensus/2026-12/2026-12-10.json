@@ -1,0 +1,197 @@
+{
+ "updated": "2026-12-10 16:16",
+ "note": "Yahoo financialData 컨센서스 스냅샷. 과거 시계열은 API가 주지 않으므로 오늘부터 archive_daily로 누적해야 '언제 바뀌었나'가 답이 된다.",
+ "rows": [
+  {
+   "symbol": "NVDA",
+   "price": 132.82,
+   "target_mean": 235.6312,
+   "target_high": 369.0,
+   "target_low": 130.0,
+   "rec_key": "buy",
+   "n_analysts": 59,
+   "gap_pct": 77.4,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "VOO",
+   "error": "HTTP Error 404: Not Found"
+  },
+  {
+   "symbol": "GOOGL",
+   "price": 282.54,
+   "target_mean": 392.67126,
+   "target_high": 500.0,
+   "target_low": 300.0,
+   "rec_key": "strong_buy",
+   "n_analysts": 55,
+   "gap_pct": 39.0,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "ORCL",
+   "price": 99.35,
+   "target_mean": 227.4966,
+   "target_high": 400.0,
+   "target_low": 100.0,
+   "rec_key": "strong_buy",
+   "n_analysts": 41,
+   "gap_pct": 129.0,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "MU",
+   "price": 739.08,
+   "target_mean": 1450.5778,
+   "target_high": 3000.0,
+   "target_low": 361.0,
+   "rec_key": "strong_buy",
+   "n_analysts": 45,
+   "gap_pct": 96.3,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "AVGO",
+   "price": 316.37,
+   "target_mean": 507.42957,
+   "target_high": 660.0,
+   "target_low": 350.0,
+   "rec_key": "strong_buy",
+   "n_analysts": 47,
+   "gap_pct": 60.4,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "SPCX",
+   "price": 137.98,
+   "target_mean": 253.03384,
+   "target_high": 800.0,
+   "target_low": 70.0,
+   "rec_key": "buy",
+   "n_analysts": 39,
+   "gap_pct": 83.4,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "AAPL",
+   "price": 352.27,
+   "target_mean": 349.41104,
+   "target_high": 425.0,
+   "target_low": 250.0,
+   "rec_key": "buy",
+   "n_analysts": 38,
+   "gap_pct": -0.8,
+   "flag": ""
+  },
+  {
+   "symbol": "GEV",
+   "price": 741.49,
+   "target_mean": 1121.4943,
+   "target_high": 1400.0,
+   "target_low": 590.0,
+   "rec_key": "buy",
+   "n_analysts": 33,
+   "gap_pct": 51.2,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "AMD",
+   "price": 437.85,
+   "target_mean": 646.82446,
+   "target_high": 1250.0,
+   "target_low": 500.0,
+   "rec_key": "strong_buy",
+   "n_analysts": 49,
+   "gap_pct": 47.7,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "TSM",
+   "price": 341.43,
+   "target_mean": 590.09296,
+   "target_high": 1000.0,
+   "target_low": 440.0,
+   "rec_key": "none",
+   "n_analysts": 20,
+   "gap_pct": 72.8,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "CDNS",
+   "price": 311.87,
+   "target_mean": 411.36792,
+   "target_high": 470.0,
+   "target_low": 300.0,
+   "rec_key": "strong_buy",
+   "n_analysts": 24,
+   "gap_pct": 31.9,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "ANET",
+   "price": 195.0,
+   "target_mean": 249.30179,
+   "target_high": 305.0,
+   "target_low": 201.73,
+   "rec_key": "strong_buy",
+   "n_analysts": 29,
+   "gap_pct": 27.8,
+   "flag": ""
+  },
+  {
+   "symbol": "MSFT",
+   "price": 457.89,
+   "target_mean": 636.5469,
+   "target_high": 870.0,
+   "target_low": 440.0,
+   "rec_key": "strong_buy",
+   "n_analysts": 54,
+   "gap_pct": 39.0,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "LRCX",
+   "price": 191.72,
+   "target_mean": 355.4,
+   "target_high": 500.0,
+   "target_low": 230.0,
+   "rec_key": "strong_buy",
+   "n_analysts": 30,
+   "gap_pct": 85.4,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "VRT",
+   "price": 185.03,
+   "target_mean": 321.05267,
+   "target_high": 416.0,
+   "target_low": 200.0,
+   "rec_key": "strong_buy",
+   "n_analysts": 30,
+   "gap_pct": 73.5,
+   "flag": "🟢 추가매수 검토(상방 큼)"
+  },
+  {
+   "symbol": "LLY",
+   "price": 1407.69,
+   "target_mean": 1509.5923,
+   "target_high": 1750.0,
+   "target_low": 940.0,
+   "rec_key": "buy",
+   "n_analysts": 30,
+   "gap_pct": 7.2,
+   "flag": ""
+  },
+  {
+   "symbol": "BRK-B",
+   "price": 571.49,
+   "target_mean": 564.6667,
+   "target_high": 628.0,
+   "target_low": 510.0,
+   "rec_key": "hold",
+   "n_analysts": 3,
+   "gap_pct": -1.2,
+   "flag": ""
+  }
+ ]
+}

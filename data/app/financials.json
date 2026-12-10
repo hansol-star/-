@@ -1,15 +1,16 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "covered": [
   "AAPL",
   "AVGO",
   "GOOGL",
-  "MU",
   "NVDA",
   "ORCL",
   "SPCX"
  ],
- "errors": {},
+ "errors": {
+  "MU": "HTTP 429"
+ },
  "stocks": {
   "NVDA": {
    "ticker": "NVDA",
@@ -19,7 +20,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-09",
+   "as_of": "2026-12-10",
    "annual": [
     {
      "end": "2026-01-25",
@@ -233,6 +234,50 @@
     }
    ],
    "quarterly": [
+    {
+     "end": "2026-10-25",
+     "period": "quarterly",
+     "revenue": 115844000000,
+     "gross_profit": 86676000000,
+     "operating_income": 77520000000,
+     "net_income": 65287000000,
+     "eps_diluted": 2.7,
+     "shares_diluted": 24186000000,
+     "rnd": 7454000000,
+     "assets": 372188000000,
+     "liabilities": 105522000000,
+     "equity": 266666000000,
+     "cash": 29089000000,
+     "marketable_securities": 24423000000,
+     "inventory": 39724000000,
+     "receivables": 81033000000,
+     "assets_current": 221994000000,
+     "liabilities_current": 54361000000,
+     "deferred_revenue": 2738000000,
+     "cfo": 48254000000,
+     "capex": 4422000000,
+     "buyback": 22122000000,
+     "total_debt": 32371000000,
+     "fcf": 43832000000,
+     "_derived": [
+      "ytd_diff: cfo,capex,buyback"
+     ],
+     "gross_margin": 0.7482,
+     "op_margin": 0.6692,
+     "net_margin": 0.5636,
+     "fcf_margin": 0.3784,
+     "roe": 0.2448,
+     "debt_to_equity": 0.1214,
+     "current_ratio": 4.0837,
+     "net_cash": 21141000000,
+     "revenue_yoy": 103.2137,
+     "eps_yoy": 107.6923,
+     "net_income_yoy": 104.5973,
+     "inventory_yoy": 100.7885,
+     "receivables_yoy": 142.6792,
+     "shares_yoy": -1.2131,
+     "deferred_yoy": 119.391
+    },
     {
      "end": "2026-07-26",
      "period": "quarterly",
@@ -542,114 +587,70 @@
      "receivables_yoy": 130.6731,
      "shares_yoy": null,
      "deferred_yoy": 9.555
-    },
-    {
-     "end": "2024-10-27",
-     "period": "quarterly",
-     "revenue": 35082000000,
-     "gross_profit": 26156000000,
-     "operating_income": 21869000000,
-     "net_income": 19309000000,
-     "eps_diluted": 0.78,
-     "shares_diluted": 24774000000,
-     "rnd": 3390000000,
-     "assets": 96013000000,
-     "liabilities": 30114000000,
-     "equity": 65899000000,
-     "cash": 9107000000,
-     "marketable_securities": 29380000000,
-     "inventory": 7654000000,
-     "receivables": 17693000000,
-     "assets_current": 67640000000,
-     "liabilities_current": 16479000000,
-     "deferred_revenue": 752000000,
-     "cfo": 17627000000,
-     "capex": 813000000,
-     "buyback": 10997000000,
-     "total_debt": 8462000000,
-     "fcf": 16814000000,
-     "_derived": [
-      "ytd_diff: cfo,capex,buyback"
-     ],
-     "gross_margin": 0.7456,
-     "op_margin": 0.6234,
-     "net_margin": 0.5504,
-     "fcf_margin": 0.4793,
-     "roe": 0.293,
-     "debt_to_equity": 0.1284,
-     "current_ratio": 4.1046,
-     "net_cash": 30025000000,
-     "revenue_yoy": 93.6093,
-     "eps_yoy": 110.8108,
-     "net_income_yoy": 108.904,
-     "inventory_yoy": 60.159,
-     "receivables_yoy": 112.9378,
-     "shares_yoy": -0.6656,
-     "deferred_yoy": 46.5887
     }
    ],
    "flags": [
     {
      "code": "debt_buildup",
      "severity": "med",
-     "message": "순현금 48.3B → 23.2B (1년 새 25.1B 악화)",
+     "message": "순현금 52.1B → 21.1B (1년 새 31.0B 악화)",
      "evidence": [
       {
-       "end": "2026-07-26",
-       "net_cash": 23220000000
+       "end": "2026-10-25",
+       "net_cash": 21141000000
       },
       {
-       "end": "2025-07-27",
-       "net_cash": 48325000000
+       "end": "2025-10-26",
+       "net_cash": 52141000000
       }
      ]
     },
     {
      "code": "debt_buildup",
      "severity": "med",
-     "message": "총차입금 8.5B → 33.4B (YoY +294.1%) · 순현금 23.2B (여유 — 캐펙스 조달 성격) — 조달한 현금을 쌓아두면 순현금 지표엔 안 잡힌다",
+     "message": "총차입금 8.5B → 32.4B (YoY +282.3%) · 순현금 21.1B (여유 — 캐펙스 조달 성격) — 조달한 현금을 쌓아두면 순현금 지표엔 안 잡힌다",
      "evidence": [
       {
-       "end": "2026-07-26",
-       "total_debt": 33366000000
+       "end": "2026-10-25",
+       "total_debt": 32371000000
       },
       {
-       "end": "2025-07-27",
-       "total_debt": 8466000000
+       "end": "2025-10-26",
+       "total_debt": 8467000000
       }
      ]
     },
     {
      "code": "receivable_divergence",
      "severity": "med",
-     "message": "매출채권 YoY +126.8% 가 매출 YoY +105.9% 를 크게 상회 — 매출의 질 점검",
+     "message": "매출채권 YoY +142.7% 가 매출 YoY +103.2% 를 크게 상회 — 매출의 질 점검",
      "evidence": [
       {
-       "end": "2026-07-26",
-       "receivables_yoy": 126.7657,
-       "revenue_yoy": 105.8511
+       "end": "2026-10-25",
+       "receivables_yoy": 142.6792,
+       "revenue_yoy": 103.2137
       }
      ]
     },
     {
      "code": "backlog_growth",
      "severity": "bull",
-     "message": "계약부채(선수금·백로그) YoY +371.0% — 수주 잔고 확대",
+     "message": "계약부채(선수금·백로그) YoY +119.4% — 수주 잔고 확대",
      "evidence": [
       {
-       "end": "2026-07-26",
-       "deferred_yoy": 371.0204
+       "end": "2026-10-25",
+       "deferred_yoy": 119.391
       }
      ]
     }
    ],
-   "fund_subscore": 92.4,
+   "fund_subscore": 92.6,
    "graded_weight": 100,
    "axes": {
     "C_분기EPS": {
      "score": 25,
      "max": 25,
-     "why": "분기 희석EPS YoY +127.8%"
+     "why": "분기 희석EPS YoY +107.7%"
     },
     "A_연간EPS": {
      "score": 25,
@@ -657,9 +658,9 @@
      "why": "연간 희석EPS YoY +66.7%"
     },
     "마진방향": {
-     "score": 12.4,
+     "score": 12.6,
      "max": 20,
-     "why": "영업마진 +1.22%p (최근 연속 3분기)"
+     "why": "영업마진 +1.32%p (최근 연속 3분기)"
     },
     "FCF건전성": {
      "score": 15,
@@ -1291,7 +1292,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-09",
+   "as_of": "2026-12-10",
    "annual": [
     {
      "end": "2026-09-26",
@@ -1903,7 +1904,8 @@
      "why": "순현금 -21.4B · D/E 0.7"
     }
    },
-   "source_conflict": []
+   "source_conflict": [],
+   "edgar_supplement_error": "submissions 조회 실패 — HTTPError: HTTP Error 429: Too Many Requests"
   },
   "MSFT": {
    "ticker": "MSFT",
@@ -3151,7 +3153,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-09",
+   "as_of": "2026-12-10",
    "annual": [
     {
      "end": "2025-11-02",
@@ -3785,7 +3787,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-09",
+   "as_of": "2026-12-10",
    "annual": [
     {
      "end": "2025-12-31",
@@ -5049,7 +5051,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-09",
+   "as_of": "2026-12-10",
    "annual": [
     {
      "end": "2026-05-31",
@@ -15493,7 +15495,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-09",
+   "as_of": "2026-12-10",
    "annual": [],
    "quarterly": [
     {

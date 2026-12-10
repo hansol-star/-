@@ -1,16 +1,33 @@
 {
-  "_comment": "보유 종목 카드 (desk_v2). why = 기록에서 뽑은 초안 — 정훈이 확인하면 confirmed=true. breaks의 check: rule8(exit_rules.json) / 8k:코드(edgar_events.json) / human(사람 판단).",
+  "_comment": "보유 종목 카드 (desk_v2). why = 기록에서 뽑은 초안 — 정훈이 확인하면 confirmed=true. breaks의 check: rule8(exit_rules.json) / 8k:코드(edgar_events.json) / human(사람 판단). ack = 사람이 확인한 날(그날까지의 중요 공시·-20% 알림은 끈다. 새 공시나 정리 기준 개수 변화는 다시 켜진다).",
   "updated": "2026-12-11",
   "cards": {
     "NVDA": {
       "why": "AI 가속기 1위. AI 데이터센터 투자 사이클의 중심.",
       "confirmed": false,
       "breaks": [
-        {"text": "정리 기준 3개 중 2개(이익전망 하향·분기마진 2연속 하락·재무 악화)", "check": "rule8"},
-        {"text": "재무제표를 못 믿는다는 공시, 감사인 교체", "check": "8k:4.01,4.02"},
-        {"text": "정부 조사에서 중대한 벌금·제재가 확정", "check": "human"},
-        {"text": "고객에게 돈 빌려주는 방식의 매출이 흔들림", "check": "human"}
-      ]
+        {
+          "text": "정리 기준 3개 중 2개(이익전망 하향·분기마진 2연속 하락·재무 악화)",
+          "check": "rule8"
+        },
+        {
+          "text": "재무제표를 못 믿는다는 공시, 감사인 교체",
+          "check": "8k:4.01,4.02"
+        },
+        {
+          "text": "정부 조사에서 중대한 벌금·제재가 확정",
+          "check": "human"
+        },
+        {
+          "text": "고객에게 돈 빌려주는 방식의 매출이 흔들림",
+          "check": "human"
+        }
+      ],
+      "ack": {
+        "date": "2026-12-10",
+        "rule8": 0,
+        "note": "v154-r2: 10-Q 확인 · -20% 재점검 후 보유"
+      }
     },
     "VOO": {
       "why": "미국 시장 전체를 사는 중심 자산(목표 45% 이상).",
@@ -21,50 +38,107 @@
       "why": "광고에서 나오는 현금 + 클라우드·AI 성장.",
       "confirmed": false,
       "breaks": [
-        {"text": "정리 기준 3개 중 2개", "check": "rule8"},
-        {"text": "재무제표를 못 믿는다는 공시, 감사인 교체", "check": "8k:4.01,4.02"},
-        {"text": "AI 설비투자가 현금흐름을 계속 갉아먹음", "check": "human"}
+        {
+          "text": "정리 기준 3개 중 2개",
+          "check": "rule8"
+        },
+        {
+          "text": "재무제표를 못 믿는다는 공시, 감사인 교체",
+          "check": "8k:4.01,4.02"
+        },
+        {
+          "text": "AI 설비투자가 현금흐름을 계속 갉아먹음",
+          "check": "human"
+        }
       ]
     },
     "ORCL": {
       "why": "AI 클라우드 수주 잔고가 매출로 바뀌는지에 대한 베팅.",
       "confirmed": false,
       "breaks": [
-        {"text": "정리 기준 3개 중 2개", "check": "rule8"},
-        {"text": "재무제표를 못 믿는다는 공시, 감사인 교체", "check": "8k:4.01,4.02"},
-        {"text": "수주가 매출로 안 바뀌고 현금 적자가 커짐", "check": "human"}
-      ]
+        {
+          "text": "정리 기준 3개 중 2개",
+          "check": "rule8"
+        },
+        {
+          "text": "재무제표를 못 믿는다는 공시, 감사인 교체",
+          "check": "8k:4.01,4.02"
+        },
+        {
+          "text": "수주가 매출로 안 바뀌고 현금 적자가 커짐",
+          "check": "human"
+        }
+      ],
+      "ack": {
+        "date": "2026-12-10",
+        "rule8": 1,
+        "note": "v154-r2: -20% 재점검 후 보유"
+      }
     },
     "MU": {
       "why": "메모리(HBM) 호황. 남은 양은 0.02주.",
       "confirmed": false,
       "breaks": [
-        {"text": "정리 기준 3개 중 2개", "check": "rule8"},
-        {"text": "마진이 정점을 찍고 내려가기 시작", "check": "human"}
+        {
+          "text": "정리 기준 3개 중 2개",
+          "check": "rule8"
+        },
+        {
+          "text": "마진이 정점을 찍고 내려가기 시작",
+          "check": "human"
+        }
       ]
     },
     "AVGO": {
       "why": "맞춤형 AI 칩과 네트워크 장비 성장.",
       "confirmed": false,
       "breaks": [
-        {"text": "정리 기준 3개 중 2개", "check": "rule8"},
-        {"text": "재무제표를 못 믿는다는 공시, 감사인 교체", "check": "8k:4.01,4.02"},
-        {"text": "받을 돈 회수 기간이 다음 분기에도 50일 넘음 → 깊게 점검", "check": "human"}
-      ]
+        {
+          "text": "정리 기준 3개 중 2개",
+          "check": "rule8"
+        },
+        {
+          "text": "재무제표를 못 믿는다는 공시, 감사인 교체",
+          "check": "8k:4.01,4.02"
+        },
+        {
+          "text": "받을 돈 회수 기간이 다음 분기에도 50일 넘음 → 깊게 점검",
+          "check": "human"
+        }
+      ],
+      "ack": {
+        "date": "2026-12-10",
+        "rule8": 0,
+        "note": "v154-r2: 12/9 실적 확인 · 홀드 연장"
+      }
     },
     "SPCX": {
       "why": "직접 고른 소액 위성. 추가 매수 없음.",
       "confirmed": false,
       "breaks": [
-        {"text": "첫 분기 실적에서 매출 성장·현금흐름이 기대 이하", "check": "human"}
-      ]
+        {
+          "text": "첫 분기 실적에서 매출 성장·현금흐름이 기대 이하",
+          "check": "human"
+        }
+      ],
+      "ack": {
+        "date": "2026-12-10",
+        "rule8": 0,
+        "note": "v153: 12/4 GPU 리스 공시 확인 · 기한부 홀드 유지"
+      }
     },
     "AAPL": {
       "why": "소액 보유.",
       "confirmed": false,
       "breaks": [
-        {"text": "정리 기준 3개 중 2개", "check": "rule8"},
-        {"text": "재무제표를 못 믿는다는 공시, 감사인 교체", "check": "8k:4.01,4.02"}
+        {
+          "text": "정리 기준 3개 중 2개",
+          "check": "rule8"
+        },
+        {
+          "text": "재무제표를 못 믿는다는 공시, 감사인 교체",
+          "check": "8k:4.01,4.02"
+        }
       ]
     }
   }

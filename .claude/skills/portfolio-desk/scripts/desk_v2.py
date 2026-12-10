@@ -130,7 +130,9 @@ def judge(ticker, today, card, exit_row, filings, orders, events, extensions):
             red.append(f"정리 기준 {exit_row['count']}/3 — 매도 검토 대상")
         elif exit_row["count"] == 1:
             yellow.append("정리 기준 1/3")
-    if exit_row and exit_row.get("review"):
+    ack = card.get("ack") or {}
+    acked_on = _date(ack.get("date"))
+    if exit_row and exit_row.get("review") and not (acked_on and ack.get("rule8") == exit_row.get("count")):
         yellow.append("매수가 대비 -20% 넘음 (자동 매도 아님)")
 
     watched = set()
@@ -144,7 +146,7 @@ def judge(ticker, today, card, exit_row, filings, orders, events, extensions):
         codes = {i.get("code") for i in ev.get("items", [])}
         if codes & watched:
             red.append(f"{d:%m/%d} 깨지는 조건 공시 ({', '.join(sorted(codes & watched))})")
-        elif ev.get("severity") == "critical":
+        elif ev.get("severity") == "critical" and not (acked_on and d <= acked_on):
             yellow.append(f"{d:%m/%d} 중요 공시 — 읽어볼 것")
 
     for o in orders:
@@ -266,20 +268,44 @@ def _closes(ticker):
     return out
 
 
-def classify_buy(closes, date, price):
-    """매수 직전 20거래일 흐름과 그 뒤 성적. closes = [(date, close)] 오름차순. 자료가 부족하면 None."""
+def classify_buy(closes, date, price, now):
+    """매수 직전 20거래일 흐름과 지금까지 성적. closes = [(date, close)] 오름차순. 자료가 부족하면 None."""
     before = [c for d, c in closes if d < date]
-    if len(before) < 21 or not price:
+    if len(before) < 21 or not price or not now:
         return None
     trend = before[-1] / before[-21] - 1
-    since = closes[-1][1] / price - 1
-    return ("falling" if trend <= -0.05 else "other"), since
+    return ("falling" if trend <= -0.05 else "other"), now / price - 1
 
 
-def mirror(start="2026-06-15"):
+def group_stats(items):
+    """items = [(수익률, 매수금액 원)] → 건수·중간값·금액 손익."""
+    rets = sorted(r for r, _ in items)
+    invested = sum(k for _, k in items)
+    krw = sum(r * k for r, k in items)
+    return {"n": len(items), "wins": sum(r > 0 for r in rets), "median": rets[len(rets) // 2] if rets else None,
+            "invested": invested, "krw": krw}
+
+
+def _now_price(ticker, closes, today):
+    """(가격, 기준일). 캐시가 4일 넘게 낡았으면(판 종목은 수집이 멈춘다) 실시세를 받는다."""
+    if closes and (today - _date(closes[-1][0])).days <= 4:
+        return closes[-1][1], closes[-1][0]
+    sys.path.insert(0, HERE)
+    try:
+        from market_data import fetch_quote
+        q = fetch_quote(ticker) or {}
+    except Exception:  # 시세 실패는 '제외'로 보고한다
+        q = {}
+    price = q.get("price")
+    return (price, "실시세") if price else (None, None)
+
+
+def mirror(start="2026-06-15", today=None):
+    today = today or _today()
+    fx = ((_load(os.path.join(HERE, "..", "portfolio.json"), {}) or {}).get("us_avg_fx_cost"))
+    fx = fx if isinstance(fx, (int, float)) else 1400.0
     groups = {"falling": [], "other": []}
-    skipped = 0
-    cache = {}
+    skipped, cache, now = [], {}, {}
     with open(os.path.join(APP, "trades.jsonl"), encoding="utf-8") as f:
         for line in f:
             if not line.startswith("{"):
@@ -290,22 +316,29 @@ def mirror(start="2026-06-15"):
             tk = t.get("ticker")
             if tk not in cache:
                 cache[tk] = _closes(tk)
-            r = classify_buy(cache[tk], t["date"], t.get("price"))
+                now[tk] = _now_price(tk, cache[tk], today)
+            r = classify_buy(cache[tk], t["date"], t.get("price"), now[tk][0])
             if r is None:
-                skipped += 1
+                skipped.append(tk)
                 continue
-            groups[r[0]].append(r[1])
-    out = [f"내 매수 거울 ({start} 이후 · 그 종목 최근 종가 기준 · 팔았어도 계속 들고 있었다고 가정)"]
-    for key, label in [("falling", "20거래일에 5% 넘게 빠지던 중에 산 것"), ("other", "그 밖의 매수")]:
-        v = sorted(groups[key])
-        if v:
-            wins = sum(x > 0 for x in v)
-            out.append(f"- {label}: {len(v)}건 · 지금 이익 {wins}건 · 중간값 {v[len(v) // 2] * 100:+.1f}%")
+            amount = float(t.get("amount") or t["price"] * t.get("shares", 0))
+            if t.get("currency") == "USD":
+                amount *= float(t.get("fx_rate") or fx)
+            groups[r[0]].append((r[1], amount))
+    out = [f"{start} 이후 산 것 · 지금 가격 기준 · 팔았어도 계속 들고 있었다고 가정", "",
+           "| 살 때 상황 | 건수 | 산 금액 | 지금 손익 | 비율 | 이익 난 건 |", "|---|---|---|---|---|---|"]
+    for key, label in [("falling", "20거래일에 5% 넘게 빠지던 중"), ("other", "그 밖")]:
+        g = group_stats(groups[key])
+        if g["n"]:
+            out.append(f"| {label} | {g['n']} | {g['invested']:,.0f}원 | {g['krw']:+,.0f}원 | {g['krw'] / g['invested'] * 100:+.1f}% | {g['wins']} |")
         else:
-            out.append(f"- {label}: 없음")
+            out.append(f"| {label} | 0 | - | - | - | - |")
     if skipped:
-        out.append(f"- 가격 자료가 없어 뺀 것: {skipped}건")
-    out.append("(표본이 작고 한 번의 하락장이라 참고용)")
+        out.append(f"\n가격 자료가 없어 뺀 것: {len(skipped)}건 ({', '.join(sorted(set(skipped)))})")
+    live = sorted(k for k, v in now.items() if v[1] == "실시세")
+    if live:
+        out.append(f"\n캐시가 낡아 실시세를 쓴 종목: {', '.join(live)}")
+    out.append("\n표본이 작고 한 번의 하락장이라 참고용. 환율 변동은 뺐다.")
     return "\n".join(out)
 
 
@@ -341,7 +374,13 @@ def selftest():
     hold = lambda exp, status="🟢": [{"ticker": "X", "action": "홀드(기한부)", "expires": exp, "status": status}]
     f402 = [{"date": "2026-12-09", "severity": "critical", "items": [{"code": "4.02"}]}]
     f202 = [{"date": "2026-12-09", "severity": "critical", "items": [{"code": "2.02"}]}]
+    acked = dict(card, ack={"date": "2026-12-10", "rule8": 0})
+    f_new = [{"date": "2026-12-11", "severity": "critical", "items": [{"code": "1.01"}]}]
     cases = [
+        ("확인한 공시·-20%는 초록", judge("X", today, acked, {"count": 0, "review": True}, f202, [], [], 0)[0], GREEN),
+        ("확인 뒤 새 공시는 다시 켜짐", judge("X", today, acked, ok_row, f_new, [], [], 0)[0], YELLOW),
+        ("확인해도 깨지는 공시는 빨강", judge("X", today, acked, ok_row, f402, [], [], 0)[0], RED),
+        ("금액 합계", round(group_stats([(-0.5, 100000), (0.1, 10000)])["krw"]), -49000),
         ("정상", judge("X", today, card, ok_row, [], [], [], 0)[0], GREEN),
         ("정리 2/3", judge("X", today, card, {"count": 2}, [], [], [], 0)[0], RED),
         ("정리 1/3", judge("X", today, card, {"count": 1}, [], [], [], 0)[0], YELLOW),
@@ -354,8 +393,8 @@ def selftest():
         ("홀드 곧 만기", judge("X", today, card, ok_row, [], hold("2026-12-14"), [], 0)[0], YELLOW),
         ("실적 임박", judge("X", today, card, ok_row, [], [], [{"ticker": "X", "type": "earnings", "days_until": 3}], 0)[0], YELLOW),
         ("연기 횟수", hold_extensions([("X", "2026-09-30"), ("X", "2026-09-30"), ("X", "2026-12-31"), ("X", "2027-03-15")]), {"X": 2}),
-        ("하락 중 매수", classify_buy([(f"2026-01-{i:02d}", 130 - i) for i in range(1, 29)], "2026-01-25", 106.0)[0], "falling"),
-        ("자료 부족", classify_buy([("2026-01-01", 1.0)], "2026-01-02", 1.0), None),
+        ("하락 중 매수", classify_buy([(f"2026-01-{i:02d}", 130 - i) for i in range(1, 29)], "2026-01-25", 106.0, 100.0)[0], "falling"),
+        ("자료 부족", classify_buy([("2026-01-01", 1.0)], "2026-01-02", 1.0, 1.0), None),
     ]
     bad = [(n, got, want) for n, got, want in cases if got != want]
     for n, got, want in bad:

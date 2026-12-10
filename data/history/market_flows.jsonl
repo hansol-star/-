@@ -174,5 +174,5 @@
 {"date": "2026-12-08", "index": "KOSPI", "foreign": -10005, "inst": 3084, "indiv": -2225, "src": "naver", "basis": "regular", "integrated": {"foreign": -10520, "inst": 2850, "indiv": -1523}}
 {"date": "2026-12-09", "index": "KOSDAQ", "foreign": -1274, "inst": 797, "indiv": 643, "src": "naver", "basis": "regular", "integrated": {"foreign": -1227, "inst": 795, "indiv": 604}}
 {"date": "2026-12-09", "index": "KOSPI", "foreign": -9194, "inst": -3710, "indiv": 3416, "src": "naver", "basis": "regular", "integrated": {"foreign": -9306, "inst": -3592, "indiv": 3409}}
-{"date": "2026-12-10", "index": "KOSDAQ", "foreign": 413, "inst": 448, "indiv": -691, "src": "naver", "basis": "integrated"}
-{"date": "2026-12-10", "index": "KOSPI", "foreign": -5240, "inst": 1577, "indiv": -5873, "src": "naver", "basis": "integrated"}
+{"date": "2026-12-10", "index": "KOSDAQ", "foreign": 416, "inst": 441, "indiv": -687, "src": "naver", "basis": "integrated"}
+{"date": "2026-12-10", "index": "KOSPI", "foreign": -5429, "inst": 1575, "indiv": -5682, "src": "naver", "basis": "integrated"}

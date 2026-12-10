@@ -23,7 +23,7 @@
 | 3 | **미룬 횟수를 센다 — 세 번째엔 강제 결정** | [fadacai-portfolio](https://github.com/PatrickSUDO/fadacai-portfolio) | 만기 지난 홀드 경고만 있고 연장 횟수 제한 없음(AVGO 홀드를 12/10에 연장) | 우리 고질병("관망" 반복) |
 | 4 | **AI가 스스로 늘린 규칙을 주기적으로 덜어낸다** | [AllPath](https://arxiv.org/abs/2610.26662) — 사람이 AI가 추가한 규칙 19개 중 11개를 삭제 | 추가만 함(검사 71개) | 기반이 무거워진 원인 |
 | 5 | **규칙마다 성적표** — 맞은 횟수·틀린 횟수·우연일 확률. 점수로 존폐 결정 | fadacai-portfolio | 도입 전 검정만 있고 도입 후 성적은 대부분 없음 | 안 맞는 규칙을 버릴 근거 |
-| 6 | **매수 전에 내 과거 실수를 먼저 보여준다** | [tradememory](https://github.com/mnemox-ai/tradememory-protocol) · [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 사후 회고만 있음 | 우리 손실은 내려가는 중의 매수(-56만원)에 몰려 있다 |
+| 6 | **매수 전에 내 과거 실수를 먼저 보여준다** | [tradememory](https://github.com/mnemox-ai/tradememory-protocol) · [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 사후 회고만 있음 | 매수 전체 기여가 -56만원 (※정정 12/11: "내려가는 중의 매수에 몰려 있다"는 틀렸다 — `desk_v2.py mirror`: 하락 중 16건 중간값 -6.9% vs 그 밖 14건 -9.4%) |
 | 7 | **직접 매매도 이유를 한 줄 남기고, 주간에 손익이 아니라 결정을 채점** | [매매일지 스킬](https://github.com/georgezouq/awesome-ai-in-finance)(목록 설명 기준) | 체결만 기록 · 11/23~12/4 직접 체결 10건이 원장에 늦게 들어옴 | 누구의 판단이 맞는지 알 수 있다 |
 | 8 | **AI는 "사라"가 아니라 "사지 마라" 장치** | [Zenn 기록](https://zenn.dev/ino38/articles/ai-investment-engine-full-record) (일본 · 시뮬레이션과 AI 자기 분석 — 증거가 아니라 아이디어) | 오더북이 "살 것"을 제안 | AI는 "아무것도 안 함"을 잘 못 고른다 |
 | 9 | **"지금 감시하지 못하는 것"을 화면에 띄운다** | AllPath — 큰 사고는 검사를 통과한 '조용히 감시 빠짐'이었고 사람이 손으로 찾음 | 경고 20여 개에 묻힘 | 조용한 실패 방지 |

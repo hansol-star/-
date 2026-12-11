@@ -1,69 +1,65 @@
 {
- "date": "2026-12-10",
- "run_at": "2026-12-10 20:10",
+ "date": "2026-12-11",
+ "run_at": "2026-12-11 23:08",
  "status": "ok",
  "notes": [
+  "정규장 캡처 없음(16:10 실행 누락) — 게이트②는 이날 |외인| ≥ 3,000억일 때만 부호를 인정하고 아니면 '판정 보류' · 매체 마감시황(정규장)으로 수기 보충하면 basis=regular로 적는다",
   "일봉 캐시 날짜 불일치(개정창 밖) — 캐시 구멍 0건 · 캐시에만 있는 날짜 4건 (예: CL=F 2026-11-26, BZ=F 2026-11-26, DX-Y.NYB 2026-11-26) · `history_backfill.py --audit-yahoo 30`로 확인",
   "Yahoo 감사: 1심볼 응답 없음(^MERV) — 못 본 것이지 일치가 아니다"
  ],
  "kospi": {
-  "close": 5351.09,
-  "pct": 1.71,
+  "close": 5064.32,
+  "pct": -5.36,
   "peak": 9114.55,
   "peak_date": "2026-06-22",
-  "dd_pct": -41.29
+  "dd_pct": -44.44
  },
  "kosdaq": {
-  "close": 733.78,
-  "pct": 1.26
+  "close": 707.88,
+  "pct": -3.53
  },
  "first": {
-  "foreign": -4598,
-  "inst": 2047,
-  "indiv": -6906,
-  "at": "15:30",
-  "src": "복수 매체 마감시황 교차일치(외인 -4,585~-4,611억·기관 +1,993~2,101억·개인 -6,878~-6,935억, 범위 중앙값) — KRX 원본 미대조"
+  "foreign": -26647,
+  "inst": -5203,
+  "indiv": 23093,
+  "at": "23:08",
+  "final": true,
+  "src": "네이버 시장수급 23:08 — 정규장+애프터마켓 통합(애프터 종료 뒤 최종) · KRX 원본 미대조"
  },
  "flows": {
-  "foreign": -4598,
-  "inst": 2047,
-  "indiv": -6906,
-  "at": "15:30",
-  "src": "복수 매체 마감시황 교차일치(외인 -4,585~-4,611억·기관 +1,993~2,101억·개인 -6,878~-6,935억, 범위 중앙값) — KRX 원본 미대조"
- },
- "regular": {
-  "foreign": -4598,
-  "inst": 2047,
-  "indiv": -6906,
-  "at": "15:30",
-  "src": "복수 매체 마감시황 교차일치(외인 -4,585~-4,611억·기관 +1,993~2,101억·개인 -6,878~-6,935억, 범위 중앙값) — KRX 원본 미대조"
- },
- "integrated": {
-  "foreign": -5429,
-  "inst": 1575,
-  "indiv": -5682,
-  "at": "20:10",
+  "foreign": -26647,
+  "inst": -5203,
+  "indiv": 23093,
+  "at": "23:08",
   "final": true,
-  "src": "네이버 시장수급 20:10 — 정규장+애프터마켓 통합(애프터 종료 뒤 최종) · KRX 원본 미대조"
+  "src": "네이버 시장수급 23:08 — 정규장+애프터마켓 통합(애프터 종료 뒤 최종) · KRX 원본 미대조"
  },
- "basis": "regular",
- "grade": "확정",
- "after_market_foreign": -831,
- "flows_action": "kept_manual",
+ "regular": null,
+ "integrated": {
+  "foreign": -26647,
+  "inst": -5203,
+  "indiv": 23093,
+  "at": "23:08",
+  "final": true,
+  "src": "네이버 시장수급 23:08 — 정규장+애프터마켓 통합(애프터 종료 뒤 최종) · KRX 원본 미대조"
+ },
+ "basis": "integrated",
+ "grade": "통합만(정규장 캡처 없음)",
+ "flows_action": "added",
  "streak": {
-  "days": 5,
+  "days": 6,
   "side": "매도",
-  "cum_eok": -38906,
+  "cum_eok": -65553,
   "lower_bound": false,
   "gate2": false,
-  "basis": "regular",
-  "reason": "2026-12-10 정규장 기준 순매도"
+  "basis": "sign_safe",
+  "reason": "2026-12-11 정규장 기준 순매도"
  },
  "pending_nulls": [],
  "history_audit": {
   "days": 7,
-  "checked": 89,
-  "unresolved": 2,
+  "checked": 91,
+  "unresolved": 0,
   "adjusted": 0,
   "error": null,
   "no_key": false,
@@ -73,7 +69,7 @@
  "yahoo_audit": {
   "days": 30,
   "symbols": 54,
-  "checked": 1163,
+  "checked": 1112,
   "pending": 0,
   "unverifiable": 0,
   "error": null,

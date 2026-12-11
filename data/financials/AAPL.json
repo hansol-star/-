@@ -5,9 +5,8 @@
  "currency": "USD",
  "source": "SEC EDGAR XBRL companyfacts",
  "depth": "full",
- "as_of": "2026-12-10",
- "saved_at": "2026-12-10",
- "edgar_supplement_error": "submissions 조회 실패 — HTTPError: HTTP Error 429: Too Many Requests",
+ "as_of": "2026-12-11",
+ "saved_at": "2026-12-11",
  "annual": [
   {
    "end": "2026-09-26",

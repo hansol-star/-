@@ -1,16 +1,15 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "covered": [
   "AAPL",
   "AVGO",
   "GOOGL",
+  "MU",
   "NVDA",
   "ORCL",
   "SPCX"
  ],
- "errors": {
-  "MU": "HTTP 429"
- },
+ "errors": {},
  "stocks": {
   "NVDA": {
    "ticker": "NVDA",
@@ -20,7 +19,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-11",
    "annual": [
     {
      "end": "2026-01-25",
@@ -683,7 +682,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-09",
+   "as_of": "2026-12-11",
    "annual": [
     {
      "end": "2026-09-03",
@@ -1292,7 +1291,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-11",
    "annual": [
     {
      "end": "2026-09-26",
@@ -1904,8 +1903,7 @@
      "why": "순현금 -21.4B · D/E 0.7"
     }
    },
-   "source_conflict": [],
-   "edgar_supplement_error": "submissions 조회 실패 — HTTPError: HTTP Error 429: Too Many Requests"
+   "source_conflict": []
   },
   "MSFT": {
    "ticker": "MSFT",
@@ -3151,9 +3149,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": "Yahoo fundamentals-timeseries",
+   "cross_source": null,
    "depth": "full",
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-11",
    "annual": [
     {
      "end": "2025-11-02",
@@ -3787,7 +3785,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-11",
    "annual": [
     {
      "end": "2025-12-31",
@@ -5051,7 +5049,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-11",
    "annual": [
     {
      "end": "2026-05-31",
@@ -15493,9 +15491,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": "Yahoo fundamentals-timeseries",
+   "cross_source": null,
    "depth": "full",
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-11",
    "annual": [],
    "quarterly": [
     {

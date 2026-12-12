@@ -140,3 +140,4 @@
 {"run_at": "2026-11-28 09:19", "symbol": "^KS11", "date": "2026-11-27", "kind": "patched", "old": null, "new": 4915.68, "src": "naver-지수일봉(KRX 정규장 종가)"}
 {"run_at": "2026-11-28 09:19", "symbol": "^KQ11", "date": "2026-11-27", "kind": "patched", "old": null, "new": 708.99, "src": "naver-지수일봉(KRX 정규장 종가)"}
 {"run_at": "2026-12-05 09:11", "symbol": "^KS11", "date": "2026-12-04", "kind": "patched", "old": 5241.5498, "new": 5241.55, "src": "naver-지수일봉(KRX 정규장 종가)"}
+{"run_at": "2026-12-12 09:12", "symbol": "^KS11", "date": "2026-12-11", "kind": "patched", "old": 5064.3198, "new": 5064.32, "src": "naver-지수일봉(KRX 정규장 종가)"}

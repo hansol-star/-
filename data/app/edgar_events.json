@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-11 16:21",
+ "updated": "2026-12-14 16:19",
  "days": 30,
  "note": "SEC 8-K item 코드 스트림. item 코드는 '사건이 있었다'는 사실이지 내용이 아니다 — 논지를 바꿀 건이면 원문 URL로 내려갈 것.",
- "as_of": "2026-12-11 07:21",
+ "as_of": "2026-12-14 07:19",
  "source": "SEC EDGAR",
  "universe": {
   "held": [
@@ -83,23 +83,6 @@
       }
      ],
      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
-    },
-    {
-     "date": "2026-11-12",
-     "severity": "notable",
-     "items": [
-      {
-       "code": "5.02",
-       "label": "임원 선임·사임",
-       "severity": "notable"
-      },
-      {
-       "code": "9.01",
-       "label": "재무제표·첨부",
-       "severity": "routine"
-      }
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm"
     }
    ]
   },
@@ -250,25 +233,7 @@
   {
    "ticker": "VRT",
    "error": null,
-   "events": [
-    {
-     "date": "2026-11-13",
-     "severity": "notable",
-     "items": [
-      {
-       "code": "7.01",
-       "label": "Reg FD 공개",
-       "severity": "notable"
-      },
-      {
-       "code": "9.01",
-       "label": "재무제표·첨부",
-       "severity": "routine"
-      }
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026073564/vrt-20261113.htm"
-    }
-   ]
+   "events": []
   },
   {
    "ticker": "LLY",
@@ -356,48 +321,13 @@
       }
      ],
      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm"
-    },
-    {
-     "date": "2026-11-12",
-     "severity": "notable",
-     "items": [
-      {
-       "code": "8.01",
-       "label": "기타 중요사항",
-       "severity": "notable"
-      },
-      {
-       "code": "9.01",
-       "label": "재무제표·첨부",
-       "severity": "routine"
-      }
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526458525/d177728d8k.htm"
     }
    ]
   },
   {
    "ticker": "AMAT",
    "error": null,
-   "events": [
-    {
-     "date": "2026-11-12",
-     "severity": "critical",
-     "items": [
-      {
-       "code": "2.02",
-       "label": "실적 발표",
-       "severity": "critical"
-      },
-      {
-       "code": "9.01",
-       "label": "재무제표·첨부",
-       "severity": "routine"
-      }
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026073360/amat-20261112.htm"
-    }
-   ]
+   "events": []
   },
   {
    "ticker": "ISRG",

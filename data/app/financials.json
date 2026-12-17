@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "covered": [
   "AAPL",
   "AVGO",
@@ -19,7 +19,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-17",
    "annual": [
     {
      "end": "2026-01-25",
@@ -680,9 +680,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": null,
+   "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-17",
    "annual": [
     {
      "end": "2026-09-03",
@@ -1289,9 +1289,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": null,
+   "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-17",
    "annual": [
     {
      "end": "2026-09-26",
@@ -3151,8 +3151,50 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": null,
    "depth": "full",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-17",
    "annual": [
+    {
+     "end": "2026-11-01",
+     "period": "annual",
+     "revenue": 106531000000,
+     "gross_profit": 73013000000,
+     "operating_income": 54742000000,
+     "net_income": 45466000000,
+     "eps_diluted": 9.31,
+     "shares_diluted": 4883000000,
+     "rnd": 11826000000,
+     "assets": 203203000000,
+     "liabilities": 90715000000,
+     "equity": 112488000000,
+     "cash": 28624000000,
+     "marketable_securities": null,
+     "inventory": 5733000000,
+     "receivables": 19910000000,
+     "assets_current": 67048000000,
+     "liabilities_current": 22832000000,
+     "deferred_revenue": 9749000000,
+     "cfo": 47239000000,
+     "capex": 1958000000,
+     "buyback": 8450000000,
+     "total_debt": 58827000000,
+     "fcf": 45281000000,
+     "_derived": [],
+     "gross_margin": 0.6854,
+     "op_margin": 0.5139,
+     "net_margin": 0.4268,
+     "fcf_margin": 0.425,
+     "roe": 0.4042,
+     "debt_to_equity": 0.523,
+     "current_ratio": 2.9366,
+     "net_cash": -30203000000,
+     "revenue_yoy": 66.7491,
+     "eps_yoy": 95.1782,
+     "net_income_yoy": 96.6012,
+     "inventory_yoy": 152.5551,
+     "receivables_yoy": 178.6564,
+     "shares_yoy": 0.6182,
+     "deferred_yoy": 2.957
+    },
     {
      "end": "2025-11-02",
      "period": "annual",
@@ -3320,51 +3362,56 @@
      "receivables_yoy": 42.8296,
      "shares_yoy": 886.4802,
      "deferred_yoy": 11.9129
-    },
-    {
-     "end": "2021-10-31",
-     "period": "annual",
-     "revenue": 27450000000,
-     "gross_profit": 16844000000,
-     "operating_income": 8519000000,
-     "net_income": 6736000000,
-     "eps_diluted": 15,
-     "shares_diluted": 429000000,
-     "rnd": 4854000000,
-     "assets": 75570000000,
-     "liabilities": 50581000000,
-     "equity": 24962000000,
-     "cash": 12163000000,
-     "marketable_securities": null,
-     "inventory": 1297000000,
-     "receivables": 2071000000,
-     "assets_current": 16586000000,
-     "liabilities_current": 6281000000,
-     "deferred_revenue": 2619000000,
-     "cfo": 13764000000,
-     "capex": 443000000,
-     "buyback": 0,
-     "total_debt": 41499000000,
-     "fcf": 13321000000,
-     "_derived": [],
-     "gross_margin": 0.6136,
-     "op_margin": 0.3103,
-     "net_margin": 0.2454,
-     "fcf_margin": 0.4853,
-     "roe": 0.2699,
-     "debt_to_equity": 1.6625,
-     "current_ratio": 2.6407,
-     "net_cash": -29336000000,
-     "revenue_yoy": 14.9113,
-     "eps_yoy": 136.9668,
-     "net_income_yoy": 127.5676,
-     "inventory_yoy": 29.3121,
-     "receivables_yoy": -9.8389,
-     "shares_yoy": 1.9002,
-     "deferred_yoy": -0.0382
     }
    ],
    "quarterly": [
+    {
+     "end": "2026-11-01",
+     "period": "quarterly",
+     "revenue": 35442000000,
+     "gross_profit": 23985000000,
+     "operating_income": 19436000000,
+     "net_income": 15719000000,
+     "eps_diluted": 3.22,
+     "shares_diluted": 4881000000,
+     "rnd": 2971000000,
+     "assets": 203203000000,
+     "liabilities": 90715000000,
+     "equity": 112488000000,
+     "cash": 28624000000,
+     "marketable_securities": null,
+     "inventory": 5733000000,
+     "receivables": 19910000000,
+     "assets_current": 67048000000,
+     "liabilities_current": 22832000000,
+     "deferred_revenue": 9749000000,
+     "cfo": 14289000000,
+     "capex": 945000000,
+     "buyback": 0,
+     "total_debt": 58827000000,
+     "q4_derived": true,
+     "fcf": 13344000000,
+     "_derived": [
+      "q4=annual-(q1+q2+q3): revenue,gross_profit,operating_income,net_income,rnd,cfo,capex,buyback",
+      "shares_diluted≈(연간 가중평균×연간일수 − Σ분기 가중평균×분기일수)÷4분기일수 [근사]",
+      "eps_diluted≈net_income÷shares_diluted [근사 — 희석 EPS는 분기 합이 연간과 같지 않다]"
+     ],
+     "gross_margin": 0.6767,
+     "op_margin": 0.5484,
+     "net_margin": 0.4435,
+     "fcf_margin": 0.3765,
+     "roe": 0.1397,
+     "debt_to_equity": 0.523,
+     "current_ratio": 2.9366,
+     "net_cash": -30203000000,
+     "revenue_yoy": 96.7361,
+     "eps_yoy": 85.0575,
+     "net_income_yoy": 84.5386,
+     "inventory_yoy": 152.5551,
+     "receivables_yoy": 178.6564,
+     "shares_yoy": -0.184,
+     "deferred_yoy": 2.957
+    },
     {
      "end": "2026-08-02",
      "period": "quarterly",
@@ -3671,77 +3718,30 @@
      "receivables_yoy": -0.2817,
      "shares_yoy": 3.6434,
      "deferred_yoy": 3.2836
-    },
-    {
-     "end": "2024-11-03",
-     "period": "quarterly",
-     "revenue": 14054000000,
-     "gross_profit": 9002000000,
-     "operating_income": 4627000000,
-     "net_income": 4324000000,
-     "eps_diluted": 0.87,
-     "shares_diluted": 4992615385,
-     "rnd": 2234000000,
-     "assets": 165645000000,
-     "liabilities": 97967000000,
-     "equity": 67678000000,
-     "cash": 9348000000,
-     "marketable_securities": null,
-     "inventory": 1760000000,
-     "receivables": 4416000000,
-     "assets_current": 19595000000,
-     "liabilities_current": 16697000000,
-     "deferred_revenue": 9395000000,
-     "cfo": 5604000000,
-     "capex": 122000000,
-     "buyback": 0,
-     "total_debt": 69847000000,
-     "q4_derived": true,
-     "fcf": 5482000000,
-     "_derived": [
-      "q4=annual-(q1+q2+q3): revenue,gross_profit,operating_income,net_income,rnd,cfo,capex,buyback",
-      "shares_diluted≈(연간 가중평균×연간일수 − Σ분기 가중평균×분기일수)÷4분기일수 [근사]",
-      "eps_diluted≈net_income÷shares_diluted [근사 — 희석 EPS는 분기 합이 연간과 같지 않다]"
-     ],
-     "gross_margin": 0.6405,
-     "op_margin": 0.3292,
-     "net_margin": 0.3077,
-     "fcf_margin": 0.3901,
-     "roe": 0.0639,
-     "debt_to_equity": 1.032,
-     "current_ratio": 1.1736,
-     "net_cash": -60499000000,
-     "revenue_yoy": 51.1996,
-     "eps_yoy": null,
-     "net_income_yoy": 22.7015,
-     "inventory_yoy": -7.2708,
-     "receivables_yoy": 40.0127,
-     "shares_yoy": null,
-     "deferred_yoy": 277.7644
     }
    ],
    "flags": [
     {
      "code": "inventory_surge",
      "severity": "high",
-     "message": "재고 YoY +107.5% 가 매출 YoY +85.5% 를 22.0%p 초과 — 사이클 정점 선행신호",
+     "message": "재고 YoY +152.6% 가 매출 YoY +96.7% 를 55.8%p 초과 — 사이클 정점 선행신호",
      "evidence": [
       {
-       "end": "2026-08-02",
-       "inventory_yoy": 107.4771,
-       "revenue_yoy": 85.5003
+       "end": "2026-11-01",
+       "inventory_yoy": 152.5551,
+       "revenue_yoy": 96.7361
       }
      ]
     },
     {
      "code": "receivable_divergence",
      "severity": "med",
-     "message": "매출채권 YoY +111.1% 가 매출 YoY +85.5% 를 크게 상회 — 매출의 질 점검",
+     "message": "매출채권 YoY +178.7% 가 매출 YoY +96.7% 를 크게 상회 — 매출의 질 점검",
      "evidence": [
       {
-       "end": "2026-08-02",
-       "receivables_yoy": 111.0718,
-       "revenue_yoy": 85.5003
+       "end": "2026-11-01",
+       "receivables_yoy": 178.6564,
+       "revenue_yoy": 96.7361
       }
      ]
     }
@@ -3752,27 +3752,27 @@
     "C_분기EPS": {
      "score": 25,
      "max": 25,
-     "why": "분기 희석EPS YoY +215.3%"
+     "why": "분기 희석EPS YoY +85.1% (4분기 역산 · EPS 근사)"
     },
     "A_연간EPS": {
      "score": 25,
      "max": 25,
-     "why": "연간 희석EPS YoY +287.8%"
+     "why": "연간 희석EPS YoY +95.2%"
     },
     "마진방향": {
      "score": 20,
      "max": 20,
-     "why": "영업마진 +9.58%p (최근 연속 3분기)"
+     "why": "영업마진 +6.22%p (최근 연속 3분기)"
     },
     "FCF건전성": {
      "score": 15,
      "max": 15,
-     "why": "FCF 마진 +42.1%"
+     "why": "FCF 마진 +42.5%"
     },
     "재무건전성": {
      "score": 4.5,
      "max": 15,
-     "why": "순현금 -50.9B · D/E 0.83"
+     "why": "순현금 -30.2B · D/E 0.52"
     }
    },
    "source_conflict": []
@@ -3785,7 +3785,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-17",
    "annual": [
     {
      "end": "2025-12-31",
@@ -5049,7 +5049,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-17",
    "annual": [
     {
      "end": "2026-05-31",
@@ -15640,7 +15640,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-17",
    "annual": [],
    "quarterly": [
     {

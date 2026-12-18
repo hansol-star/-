@@ -3248,3 +3248,32 @@
 {"date": "2026-12-17", "ts": "2026-12-17T16:16:52+09:00", "group": "watchlist", "label": "Eli Lilly", "symbol": "LLY", "price": 1331.11, "change_pct": -1.21, "currency": "USD"}
 {"date": "2026-12-17", "ts": "2026-12-17T16:16:52+09:00", "group": "watchlist", "label": "Berkshire Hathaway B", "symbol": "BRK-B", "price": 558.17, "change_pct": 0.71, "currency": "USD"}
 {"date": "2026-12-17", "ts": "2026-12-17T16:16:52+09:00", "group": "watchlist", "label": "셀트리온", "symbol": "068270.KS", "price": 213500.0, "change_pct": 0.47, "currency": "KRW"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "index", "label": "코스피", "symbol": "^KS11", "price": 5150.48, "change_pct": -0.06, "currency": "KRW"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "index", "label": "코스닥", "symbol": "^KQ11", "price": 746.92, "change_pct": 0.47, "currency": "KRW"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "index", "label": "S&P500", "symbol": "^GSPC", "price": 7196.6, "change_pct": 3.19, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "index", "label": "나스닥", "symbol": "^IXIC", "price": 24420.176, "change_pct": 4.14, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "index", "label": "다우", "symbol": "^DJI", "price": 48973.79, "change_pct": 2.21, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "index", "label": "필라델피아반도체", "symbol": "^SOX", "price": 10180.034, "change_pct": 8.65, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "fx", "label": "USD/KRW", "symbol": "KRW=X", "price": 1342.88, "change_pct": -0.76, "currency": "KRW"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "holdings", "label": "NVDA", "symbol": "NVDA", "price": 137.77, "change_pct": 11.75, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "holdings", "label": "VOO", "symbol": "VOO", "price": 660.95, "change_pct": 3.3, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "holdings", "label": "GOOGL", "symbol": "GOOGL", "price": 279.92, "change_pct": 5.23, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "holdings", "label": "ORCL", "symbol": "ORCL", "price": 120.01, "change_pct": 6.75, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "holdings", "label": "MU", "symbol": "MU", "price": 859.81, "change_pct": 7.24, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "holdings", "label": "AVGO", "symbol": "AVGO", "price": 389.05, "change_pct": 7.87, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "holdings", "label": "SpaceX", "symbol": "SPCX", "price": 152.41, "change_pct": 3.53, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "holdings", "label": "AAPL", "symbol": "AAPL", "price": 328.73, "change_pct": 0.66, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "GE Vernova", "symbol": "GEV", "price": 805.2, "change_pct": 4.97, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "삼성전기", "symbol": "009150.KS", "price": 977000.0, "change_pct": 0.1, "currency": "KRW"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "SK하이닉스", "symbol": "000660.KS", "price": 1225000.0, "change_pct": 0.08, "currency": "KRW"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "KT&G", "symbol": "033780.KS", "price": 161400.0, "change_pct": 0.37, "currency": "KRW"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "AMD", "symbol": "AMD", "price": 507.18, "change_pct": 11.6, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "TSMC", "symbol": "TSM", "price": 357.07, "change_pct": 7.1, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "Cadence Design", "symbol": "CDNS", "price": 322.16, "change_pct": 4.86, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "Arista", "symbol": "ANET", "price": 219.67, "change_pct": 7.62, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "Microsoft", "symbol": "MSFT", "price": 439.2, "change_pct": 4.0, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "Lam Research", "symbol": "LRCX", "price": 199.65, "change_pct": 7.99, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "Vertiv", "symbol": "VRT", "price": 190.33, "change_pct": 5.08, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "Eli Lilly", "symbol": "LLY", "price": 1325.0, "change_pct": -0.46, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "Berkshire Hathaway B", "symbol": "BRK-B", "price": 566.62, "change_pct": 1.51, "currency": "USD"}
+{"date": "2026-12-18", "ts": "2026-12-18T16:14:00+09:00", "group": "watchlist", "label": "셀트리온", "symbol": "068270.KS", "price": 211500.0, "change_pct": -0.94, "currency": "KRW"}

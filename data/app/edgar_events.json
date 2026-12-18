@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-17 16:17",
+ "updated": "2026-12-18 16:14",
  "days": 30,
  "note": "SEC 8-K item 코드 스트림. item 코드는 '사건이 있었다'는 사실이지 내용이 아니다 — 논지를 바꿀 건이면 원문 URL로 내려갈 것.",
- "as_of": "2026-12-17 07:17",
+ "as_of": "2026-12-18 07:14",
  "source": "SEC EDGAR",
  "universe": {
   "held": [
@@ -66,23 +66,6 @@
       }
      ],
      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm"
-    },
-    {
-     "date": "2026-11-17",
-     "severity": "critical",
-     "items": [
-      {
-       "code": "2.02",
-       "label": "실적 발표",
-       "severity": "critical"
-      },
-      {
-       "code": "9.01",
-       "label": "재무제표·첨부",
-       "severity": "routine"
-      }
-     ],
-     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
     }
    ]
   },
@@ -140,7 +123,25 @@
   {
    "ticker": "MU",
    "error": null,
-   "events": []
+   "events": [
+    {
+     "date": "2026-12-17",
+     "severity": "critical",
+     "items": [
+      {
+       "code": "2.02",
+       "label": "실적 발표",
+       "severity": "critical"
+      },
+      {
+       "code": "9.01",
+       "label": "재무제표·첨부",
+       "severity": "routine"
+      }
+     ],
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm"
+    }
+   ]
   },
   {
    "ticker": "AVGO",

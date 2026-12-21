@@ -180,3 +180,5 @@
 {"date": "2026-12-11", "index": "KOSPI", "foreign": -26647, "inst": -5203, "indiv": 23093, "src": "naver", "basis": "integrated"}
 {"date": "2026-12-17", "index": "KOSDAQ", "foreign": 302, "inst": 892, "indiv": -1304, "src": "naver"}
 {"date": "2026-12-17", "index": "KOSPI", "foreign": -4769, "inst": 8374, "indiv": -3819, "src": "naver"}
+{"date": "2026-12-21", "index": "KOSDAQ", "foreign": -1031, "inst": 1286, "indiv": 52, "src": "naver", "basis": "regular"}
+{"date": "2026-12-21", "index": "KOSPI", "foreign": -4273, "inst": 13001, "indiv": -9100, "src": "naver", "basis": "regular"}

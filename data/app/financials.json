@@ -1,30 +1,15 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-21",
  "covered": [
-  "000660.KS",
-  "009150.KS",
   "AAPL",
-  "AMD",
-  "ANET",
   "AVGO",
-  "BRK-B",
-  "CDNS",
-  "GEV",
   "GOOGL",
-  "LLY",
-  "LRCX",
-  "MSFT",
   "MU",
   "NVDA",
   "ORCL",
-  "SPCX",
-  "VRT"
+  "SPCX"
  ],
- "errors": {
-  "TSM": "1차·2차 모두 기수 0 — 재무 데이터 부재",
-  "033780.KS": "종목 타임아웃 180초 — 포기(네트워크 대기)",
-  "068270.KS": "종목 타임아웃 180초 — 포기(네트워크 대기)"
- },
+ "errors": {},
  "stocks": {
   "NVDA": {
    "ticker": "NVDA",
@@ -34,7 +19,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-21",
    "annual": [
     {
      "end": "2026-01-25",
@@ -695,9 +680,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": null,
+   "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-21",
    "annual": [
     {
      "end": "2026-09-03",
@@ -1317,9 +1302,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": null,
+   "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-21",
    "annual": [
     {
      "end": "2026-09-26",
@@ -3177,9 +3162,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": null,
+   "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-21",
    "annual": [
     {
      "end": "2026-11-01",
@@ -3813,7 +3798,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-21",
    "annual": [
     {
      "end": "2025-12-31",
@@ -5075,9 +5060,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": null,
+   "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-21",
    "annual": [
     {
      "end": "2026-05-31",
@@ -15666,9 +15651,9 @@
    "region": "US",
    "currency": "USD",
    "source": "SEC EDGAR XBRL companyfacts",
-   "cross_source": null,
+   "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-21",
    "annual": [],
    "quarterly": [
     {

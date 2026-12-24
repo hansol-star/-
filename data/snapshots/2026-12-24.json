@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-24",
+  "fx_usdkrw": 1334.79,
+  "kr_value": 0,
+  "kr_pnl": 0,
+  "us_value_usd": 4062.57,
+  "us_pnl_usd": -454.64,
+  "cash_krw": 17,
+  "cash_usd": 242.61,
+  "total_assets_krw": 5746532,
+  "stock_pnl_krw": -606852,
+  "positions": {
+    "NVDA": {
+      "price": 140.81,
+      "ret_pct": -26.79
+    },
+    "VOO": {
+      "price": 675.39,
+      "ret_pct": 1.05
+    },
+    "GOOGL": {
+      "price": 289.42,
+      "ret_pct": -12.13
+    },
+    "ORCL": {
+      "price": 117.82,
+      "ret_pct": -15.19
+    },
+    "MU": {
+      "price": 771.03,
+      "ret_pct": 2.91
+    },
+    "AVGO": {
+      "price": 399.65,
+      "ret_pct": 12.11
+    },
+    "SpaceX": {
+      "price": 154.91,
+      "ret_pct": 10.51
+    },
+    "AAPL": {
+      "price": 342.43,
+      "ret_pct": -2.1
+    }
+  },
+  "index_state": {
+    "^KS11": {
+      "garch_fc": 43.4,
+      "storm_pct": 28.0,
+      "regime": "차분",
+      "bias": "약약세",
+      "rsi": 50.8,
+      "cross": "데드크로스",
+      "struct": "up",
+      "macd_h": 27.9,
+      "pct_from_hi": -44.0
+    },
+    "^KQ11": {
+      "garch_fc": 27.7,
+      "storm_pct": 23.0,
+      "regime": "차분",
+      "bias": "약강세",
+      "rsi": 53.6,
+      "cross": "데드크로스(가격회복)",
+      "struct": "up",
+      "macd_h": 3.4,
+      "pct_from_hi": -39.7
+    }
+  },
+  "market_state": {
+    "NVDA": {
+      "garch_fc": 86.8,
+      "storm_pct": 92.0,
+      "regime": "폭풍",
+      "bias": "약세",
+      "rsi": 46.7,
+      "cross": "데드크로스",
+      "struct": "down",
+      "macd_h": 3.3,
+      "pct_from_hi": -42.1
+    },
+    "VOO": {
+      "garch_fc": 20.5,
+      "storm_pct": 86.0,
+      "regime": "높음",
+      "bias": "약약세",
+      "rsi": 54.4,
+      "cross": "골든크로스(가격이탈·래깅)",
+      "struct": "range",
+      "macd_h": 3.5,
+      "pct_from_hi": -6.0
+    },
+    "GOOGL": {
+      "garch_fc": 36.2,
+      "storm_pct": 73.0,
+      "regime": "높음",
+      "bias": "약세",
+      "rsi": 53.6,
+      "cross": "데드크로스",
+      "struct": "down",
+      "macd_h": 2.7,
+      "pct_from_hi": -29.2
+    },
+    "ORCL": {
+      "garch_fc": 68.7,
+      "storm_pct": 84.0,
+      "regime": "높음",
+      "bias": "약강세",
+      "rsi": 56.1,
+      "cross": "데드크로스(가격회복)",
+      "struct": "down",
+      "macd_h": 3.0,
+      "pct_from_hi": -52.9
+    },
+    "MU": {
+      "garch_fc": 94.1,
+      "storm_pct": 71.0,
+      "regime": "높음",
+      "bias": "약세",
+      "rsi": 51.1,
+      "cross": "데드크로스",
+      "struct": "range",
+      "macd_h": 11.7,
+      "pct_from_hi": -38.6
+    },
+    "AVGO": {
+      "garch_fc": 56.2,
+      "storm_pct": 80.0,
+      "regime": "높음",
+      "bias": "강세",
+      "rsi": 66.9,
+      "cross": "데드크로스(가격회복)",
+      "struct": "up",
+      "macd_h": 7.8,
+      "pct_from_hi": -19.3
+    },
+    "SPCX": {
+      "garch_fc": 55.0,
+      "storm_pct": 28.0,
+      "regime": "차분",
+      "bias": "강세",
+      "rsi": 62.0,
+      "cross": null,
+      "struct": "up",
+      "macd_h": 1.8,
+      "pct_from_hi": -31.3
+    },
+    "AAPL": {
+      "garch_fc": 25.2,
+      "storm_pct": 34.0,
+      "regime": "차분",
+      "bias": "약약세",
+      "rsi": 49.8,
+      "cross": "골든크로스(가격이탈·래깅)",
+      "struct": "down",
+      "macd_h": -0.1,
+      "pct_from_hi": -5.1
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "covered": [
   "AAPL",
   "AVGO",
@@ -19,7 +19,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "annual": [
     {
      "end": "2026-01-25",
@@ -682,7 +682,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "annual": [
     {
      "end": "2026-09-03",
@@ -1304,7 +1304,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "annual": [
     {
      "end": "2026-09-26",
@@ -3164,7 +3164,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "annual": [
     {
      "end": "2026-11-01",
@@ -3798,7 +3798,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "annual": [
     {
      "end": "2025-12-31",
@@ -5062,7 +5062,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "annual": [
     {
      "end": "2026-05-31",
@@ -15653,7 +15653,7 @@
    "source": "SEC EDGAR XBRL companyfacts",
    "cross_source": "Yahoo fundamentals-timeseries",
    "depth": "full",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "annual": [],
    "quarterly": [
     {

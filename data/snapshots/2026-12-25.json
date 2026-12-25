@@ -1,14 +1,14 @@
 {
   "date": "2026-12-25",
-  "fx_usdkrw": 1332.99,
+  "fx_usdkrw": 1342.17,
   "kr_value": 0,
   "kr_pnl": 0,
   "us_value_usd": 4094.83,
   "us_pnl_usd": -422.39,
   "cash_krw": 17,
   "cash_usd": 242.61,
-  "total_assets_krw": 5781781,
-  "stock_pnl_krw": -563035,
+  "total_assets_krw": 5821599,
+  "stock_pnl_krw": -566913,
   "positions": {
     "NVDA": {
       "price": 141.83,
@@ -45,26 +45,26 @@
   },
   "index_state": {
     "^KS11": {
-      "garch_fc": 43.0,
-      "storm_pct": 28.0,
+      "garch_fc": 41.1,
+      "storm_pct": 24.0,
       "regime": "차분",
       "bias": "약약세",
-      "rsi": 49.9,
+      "rsi": 50.6,
       "cross": "데드크로스",
       "struct": "up",
-      "macd_h": 25.9,
-      "pct_from_hi": -44.3
+      "macd_h": 27.4,
+      "pct_from_hi": -44.1
     },
     "^KQ11": {
-      "garch_fc": 27.8,
-      "storm_pct": 23.0,
+      "garch_fc": 25.2,
+      "storm_pct": 18.0,
       "regime": "차분",
       "bias": "약강세",
-      "rsi": 53.5,
+      "rsi": 52.6,
       "cross": "데드크로스(가격회복)",
       "struct": "up",
-      "macd_h": 3.4,
-      "pct_from_hi": -39.8
+      "macd_h": 2.2,
+      "pct_from_hi": -40.0
     }
   },
   "market_state": {

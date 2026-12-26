@@ -1,32 +1,32 @@
 {
- "generated_at": "2026-12-19 00:12",
+ "generated_at": "2026-12-26 00:08",
  "from": "2026-06-15",
- "to": "2026-12-18",
- "days": 134,
+ "to": "2026-12-24",
+ "days": 138,
  "method": "주식=일별 Modified Dietz 기하연결(원장 재생 수량) · 계좌=주식손익+달러현금 환평가 / (주식+스냅샷 현금)",
  "actual": {
-  "stocks_twr_pct": -27.15,
-  "account_twr_pct": -26.4,
+  "stocks_twr_pct": -26.75,
+  "account_twr_pct": -26.07,
   "stocks_mdd_pct": -35.08,
   "account_mdd_pct": -34.05
  },
  "hold": {
-  "stocks_twr_pct": -21.98,
+  "stocks_twr_pct": -20.28,
   "stocks_mdd_pct": -28.77,
   "note": "2026-06-15 수량을 그대로 들고 아무 매매도 안 했다면"
  },
- "desk_value_pct": -5.16,
+ "desk_value_pct": -6.47,
  "benchmarks": {
   "코스피": {
-   "twr_pct": -39.73,
+   "twr_pct": -38.61,
    "mdd_pct": -48.46
   },
   "S&P500(원화)": {
-   "twr_pct": -13.36,
+   "twr_pct": -12.92,
    "mdd_pct": -21.45
   },
   "혼합(시작 국내비중)": {
-   "twr_pct": -19.07,
+   "twr_pct": -18.4,
    "mdd_pct": -26.12
   }
  },
@@ -34,15 +34,15 @@
  "trade_days": 27,
  "net_into_stocks_krw": -303768,
  "cash": {
-  "avg_weight_pct": 7.0,
-  "vs_spx_krw": 23610,
-  "vs_kospi": -140784,
+  "avg_weight_pct": 6.9,
+  "vs_spx_krw": 29332,
+  "vs_kospi": -134612,
   "note": "현금을 S&P500(원화)·코스피에 넣어뒀다면의 손익. 음수 = 현금이 손실을 피했다"
  },
  "trades": {
   "by_side_krw": {
-   "buy": -409267,
-   "sell": -95676
+   "buy": -278427,
+   "sell": -326747
   },
   "n": 50,
   "worst": [
@@ -53,9 +53,9 @@
     "side": "sell",
     "shares": 1.0,
     "price": 580.0,
-    "end_price": 712.46,
-    "krw": -179245,
-    "move_pct": 22.8
+    "end_price": 736.89,
+    "krw": -209644,
+    "move_pct": 27.0
    },
    {
     "date": "2026-07-07",
@@ -64,9 +64,20 @@
     "side": "buy",
     "shares": 1.0,
     "price": 295500.0,
-    "end_price": 178100.0,
-    "krw": -117400,
-    "move_pct": -39.7
+    "end_price": 183700.0,
+    "krw": -111800,
+    "move_pct": -37.8
+   },
+   {
+    "date": "2026-11-20",
+    "ticker": "005380.KS",
+    "label": "005380.KS",
+    "side": "sell",
+    "shares": 1.0,
+    "price": 254500.0,
+    "end_price": 326500.0,
+    "krw": -72000,
+    "move_pct": 28.3
    },
    {
     "date": "2026-07-17",
@@ -75,20 +86,9 @@
     "side": "buy",
     "shares": 1.0,
     "price": 345.0,
-    "end_price": 282.49,
-    "krw": -84589,
-    "move_pct": -18.1
-   },
-   {
-    "date": "2026-11-24",
-    "ticker": "005930.KS",
-    "label": "삼성전자",
-    "side": "buy",
-    "shares": 4.0,
-    "price": 196100.0,
-    "end_price": 178100.0,
-    "krw": -72000,
-    "move_pct": -9.2
+    "end_price": 292.91,
+    "krw": -69605,
+    "move_pct": -15.1
    },
    {
     "date": "2026-07-20",
@@ -97,9 +97,9 @@
     "side": "buy",
     "shares": 1.0,
     "price": 248500.0,
-    "end_price": 178100.0,
-    "krw": -70400,
-    "move_pct": -28.3
+    "end_price": 183700.0,
+    "krw": -64800,
+    "move_pct": -26.1
    }
   ],
   "best": [
@@ -110,9 +110,9 @@
     "side": "sell",
     "shares": 1.0,
     "price": 541.77,
-    "end_price": 452.15,
-    "krw": 121274,
-    "move_pct": -16.5
+    "end_price": 466.63,
+    "krw": 100406,
+    "move_pct": -13.9
    },
    {
     "date": "2026-10-22",
@@ -121,31 +121,9 @@
     "side": "buy",
     "shares": 1.0,
     "price": 177.0,
-    "end_price": 226.2,
-    "krw": 66577,
-    "move_pct": 27.8
-   },
-   {
-    "date": "2026-11-24",
-    "ticker": "005930.KS",
-    "label": "삼성전자",
-    "side": "sell",
-    "shares": 4.0,
-    "price": 193200.0,
-    "end_price": 178100.0,
-    "krw": 60400,
-    "move_pct": -7.8
-   },
-   {
-    "date": "2026-11-10",
-    "ticker": "MSFT",
-    "label": "Microsoft",
-    "side": "sell",
-    "shares": 0.443,
-    "price": 543.33,
-    "end_price": 452.15,
-    "krw": 54659,
-    "move_pct": -16.8
+    "end_price": 234.54,
+    "krw": 76888,
+    "move_pct": 32.5
    },
    {
     "date": "2026-11-18",
@@ -154,20 +132,42 @@
     "side": "buy",
     "shares": 1.0,
     "price": 351.87,
-    "end_price": 391.05,
-    "krw": 53018,
-    "move_pct": 11.1
+    "end_price": 398.38,
+    "krw": 62149,
+    "move_pct": 13.2
+   },
+   {
+    "date": "2026-11-10",
+    "ticker": "MSFT",
+    "label": "Microsoft",
+    "side": "sell",
+    "shares": 0.443,
+    "price": 543.33,
+    "end_price": 466.63,
+    "krw": 45403,
+    "move_pct": -14.1
+   },
+   {
+    "date": "2026-11-24",
+    "ticker": "005930.KS",
+    "label": "삼성전자",
+    "side": "sell",
+    "shares": 4.0,
+    "price": 193200.0,
+    "end_price": 183700.0,
+    "krw": 38000,
+    "move_pct": -4.9
    }
   ],
   "note": "체결가→기간 말 종가 · 매도는 '팔지 않았다면'의 반대 부호 · 사후확신이지 판정이 아니다"
  },
  "reconcile": {
-  "n": 142,
+  "n": 147,
   "worst": [
    "2026-12-03",
    -10.75
   ],
-  "within_1pct": 103,
+  "within_1pct": 108,
   "snapshot_lag": 39,
   "unexplained": [],
   "ok": true
@@ -1249,11 +1249,43 @@
   },
   {
    "d": "2026-12-18",
-   "act": 0.72854,
-   "hold": 0.78018,
-   "acct": 0.73599,
+   "act": 0.72078,
+   "hold": 0.77321,
+   "acct": 0.72816,
    "ks": 0.60268,
-   "spx": 0.86644
+   "spx": 0.85722
+  },
+  {
+   "d": "2026-12-21",
+   "act": 0.73086,
+   "hold": 0.79015,
+   "acct": 0.73787,
+   "ks": 0.61904,
+   "spx": 0.86515
+  },
+  {
+   "d": "2026-12-22",
+   "act": 0.71346,
+   "hold": 0.7781,
+   "acct": 0.72095,
+   "ks": 0.60536,
+   "spx": 0.8545
+  },
+  {
+   "d": "2026-12-23",
+   "act": 0.7268,
+   "hold": 0.78792,
+   "acct": 0.73381,
+   "ks": 0.61122,
+   "spx": 0.86467
+  },
+  {
+   "d": "2026-12-24",
+   "act": 0.73253,
+   "hold": 0.79724,
+   "acct": 0.73927,
+   "ks": 0.61391,
+   "spx": 0.87077
   }
  ]
 }

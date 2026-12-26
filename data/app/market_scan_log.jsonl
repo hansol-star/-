@@ -317,3 +317,50 @@
 {"scan": "2026-12-12", "ticker": "267270.KS", "market": "KR", "date": "2026-12-11", "price": 79000.0, "screens": ["CONTRA"], "bottom": [], "from_high": -63.7, "own": false}
 {"scan": "2026-12-12", "ticker": "086520.KQ", "market": "KR", "date": "2026-12-11", "price": 70000.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "상대강도 전환"], "from_high": -63.2, "own": false}
 {"scan": "2026-12-12", "ticker": "009830.KS", "market": "KR", "date": "2026-12-11", "price": 21950.0, "screens": ["CONTRA"], "bottom": ["투매→고갈"], "from_high": -63.0, "own": false}
+{"scan": "2026-12-26", "ticker": "053800.KQ", "market": "KR", "date": "2026-12-24", "price": 358000.0, "screens": ["LEADER", "HOLDUP"], "bottom": [], "from_high": -9.4, "own": false}
+{"scan": "2026-12-26", "ticker": "468530.KQ", "market": "KR", "date": "2026-12-24", "price": 95400.0, "screens": ["GAP", "HOLDUP"], "bottom": [], "from_high": -20.6, "own": false}
+{"scan": "2026-12-26", "ticker": "281820.KS", "market": "KR", "date": "2026-12-24", "price": 115000.0, "screens": ["LEADER", "HOLDUP"], "bottom": [], "from_high": -14.2, "own": false}
+{"scan": "2026-12-26", "ticker": "181710.KS", "market": "KR", "date": "2026-12-24", "price": 76900.0, "screens": ["LEADER", "HOLDUP"], "bottom": [], "from_high": -13.7, "own": false}
+{"scan": "2026-12-26", "ticker": "028050.KS", "market": "KR", "date": "2026-12-24", "price": 71100.0, "screens": ["LEADER", "HOLDUP"], "bottom": [], "from_high": -3.7, "own": false}
+{"scan": "2026-12-26", "ticker": "192820.KS", "market": "KR", "date": "2026-12-24", "price": 344000.0, "screens": ["LEADER", "HOLDUP"], "bottom": [], "from_high": -6.5, "own": false}
+{"scan": "2026-12-26", "ticker": "018260.KS", "market": "KR", "date": "2026-12-24", "price": 306000.0, "screens": ["LEADER", "HOLDUP"], "bottom": [], "from_high": -21.2, "own": false}
+{"scan": "2026-12-26", "ticker": "008930.KS", "market": "KR", "date": "2026-12-24", "price": 59900.0, "screens": ["LEADER", "HOLDUP"], "bottom": [], "from_high": -6.1, "own": false}
+{"scan": "2026-12-26", "ticker": "161890.KS", "market": "KR", "date": "2026-12-24", "price": 129600.0, "screens": ["LEADER", "HOLDUP"], "bottom": [], "from_high": -21.9, "own": false}
+{"scan": "2026-12-26", "ticker": "437730.KQ", "market": "KR", "date": "2026-12-24", "price": 77700.0, "screens": ["HOLDUP"], "bottom": [], "from_high": -15.1, "own": false}
+{"scan": "2026-12-26", "ticker": "100790.KQ", "market": "KR", "date": "2026-12-24", "price": 23900.0, "screens": ["GAP"], "bottom": ["저점 안정", "상대강도 전환"], "from_high": -66.2, "own": false}
+{"scan": "2026-12-26", "ticker": "121600.KQ", "market": "KR", "date": "2026-12-24", "price": 79100.0, "screens": ["HOLDUP"], "bottom": [], "from_high": -17.0, "own": false}
+{"scan": "2026-12-26", "ticker": "036540.KQ", "market": "KR", "date": "2026-12-24", "price": 9470.0, "screens": ["LEADER"], "bottom": [], "from_high": -23.4, "own": false}
+{"scan": "2026-12-26", "ticker": "012750.KS", "market": "KR", "date": "2026-12-24", "price": 99500.0, "screens": ["HOLDUP"], "bottom": [], "from_high": -11.5, "own": false}
+{"scan": "2026-12-26", "ticker": "001450.KS", "market": "KR", "date": "2026-12-24", "price": 45150.0, "screens": ["HOLDUP"], "bottom": [], "from_high": -17.5, "own": false}
+{"scan": "2026-12-26", "ticker": "009420.KS", "market": "KR", "date": "2026-12-24", "price": 57400.0, "screens": ["HOLDUP"], "bottom": [], "from_high": -21.4, "own": false}
+{"scan": "2026-12-26", "ticker": "011200.KS", "market": "KR", "date": "2026-12-24", "price": 23900.0, "screens": ["LEADER"], "bottom": [], "from_high": -4.8, "own": false}
+{"scan": "2026-12-26", "ticker": "138040.KS", "market": "KR", "date": "2026-12-24", "price": 133500.0, "screens": ["LEADER"], "bottom": [], "from_high": -10.9, "own": false}
+{"scan": "2026-12-26", "ticker": "047050.KS", "market": "KR", "date": "2026-12-24", "price": 53300.0, "screens": ["GAP"], "bottom": ["저점 안정", "50일선 탈환", "상대강도 전환"], "from_high": -41.6, "own": false}
+{"scan": "2026-12-26", "ticker": "476830.KQ", "market": "KR", "date": "2026-12-24", "price": 30900.0, "screens": ["GAP"], "bottom": [], "from_high": -74.8, "own": false}
+{"scan": "2026-12-26", "ticker": "127120.KQ", "market": "KR", "date": "2026-12-24", "price": 24050.0, "screens": ["GAP"], "bottom": ["저점 안정", "50일선 탈환"], "from_high": -51.8, "own": false}
+{"scan": "2026-12-26", "ticker": "083650.KQ", "market": "KR", "date": "2026-12-24", "price": 46300.0, "screens": ["GAP"], "bottom": ["저점 안정", "50일선 탈환"], "from_high": -59.5, "own": false}
+{"scan": "2026-12-26", "ticker": "000250.KQ", "market": "KR", "date": "2026-12-24", "price": 186700.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환", "투매→고갈", "상대강도 전환"], "from_high": -84.9, "own": false}
+{"scan": "2026-12-26", "ticker": "011070.KS", "market": "KR", "date": "2026-12-24", "price": 369000.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환"], "from_high": -79.4, "own": false}
+{"scan": "2026-12-26", "ticker": "064350.KS", "market": "KR", "date": "2026-12-24", "price": 73000.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환"], "from_high": -74.1, "own": false}
+{"scan": "2026-12-26", "ticker": "000150.KS", "market": "KR", "date": "2026-12-24", "price": 667000.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "투매→고갈"], "from_high": -73.2, "own": false}
+{"scan": "2026-12-26", "ticker": "001440.KS", "market": "KR", "date": "2026-12-24", "price": 20750.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환"], "from_high": -72.7, "own": false}
+{"scan": "2026-12-26", "ticker": "047040.KS", "market": "KR", "date": "2026-12-24", "price": 11900.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환"], "from_high": -70.5, "own": false}
+{"scan": "2026-12-26", "ticker": "006800.KS", "market": "KR", "date": "2026-12-24", "price": 26350.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환", "상대강도 전환"], "from_high": -70.0, "own": false}
+{"scan": "2026-12-26", "ticker": "402340.KS", "market": "KR", "date": "2026-12-24", "price": 714000.0, "screens": ["CONTRA"], "bottom": ["저점 안정"], "from_high": -67.4, "own": false}
+{"scan": "2026-12-26", "ticker": "000990.KS", "market": "KR", "date": "2026-12-24", "price": 76100.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "투매→고갈"], "from_high": -67.0, "own": false}
+{"scan": "2026-12-26", "ticker": "042660.KS", "market": "KR", "date": "2026-12-24", "price": 52200.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환", "투매→고갈"], "from_high": -66.3, "own": false}
+{"scan": "2026-12-26", "ticker": "454910.KS", "market": "KR", "date": "2026-12-24", "price": 57600.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환", "상대강도 전환"], "from_high": -66.1, "own": false}
+{"scan": "2026-12-26", "ticker": "011790.KS", "market": "KR", "date": "2026-12-24", "price": 66100.0, "screens": ["CONTRA"], "bottom": ["상대강도 전환"], "from_high": -64.2, "own": false}
+{"scan": "2026-12-26", "ticker": "086520.KQ", "market": "KR", "date": "2026-12-24", "price": 68200.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "상대강도 전환"], "from_high": -64.1, "own": false}
+{"scan": "2026-12-26", "ticker": "247540.KQ", "market": "KR", "date": "2026-12-24", "price": 94300.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환", "상대강도 전환"], "from_high": -63.7, "own": false}
+{"scan": "2026-12-26", "ticker": "329180.KS", "market": "KR", "date": "2026-12-24", "price": 278500.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환"], "from_high": -63.6, "own": false}
+{"scan": "2026-12-26", "ticker": "240810.KQ", "market": "KR", "date": "2026-12-24", "price": 70100.0, "screens": ["CONTRA"], "bottom": ["저점 안정"], "from_high": -62.7, "own": false}
+{"scan": "2026-12-26", "ticker": "009830.KS", "market": "KR", "date": "2026-12-24", "price": 22300.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "투매→고갈", "상대강도 전환"], "from_high": -62.4, "own": false}
+{"scan": "2026-12-26", "ticker": "272210.KS", "market": "KR", "date": "2026-12-24", "price": 70800.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환", "상대강도 전환"], "from_high": -61.5, "own": false}
+{"scan": "2026-12-26", "ticker": "079550.KS", "market": "KR", "date": "2026-12-24", "price": 430500.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환"], "from_high": -61.5, "own": false}
+{"scan": "2026-12-26", "ticker": "267260.KS", "market": "KR", "date": "2026-12-24", "price": 552000.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "50일선 탈환", "상대강도 전환"], "from_high": -61.4, "own": false}
+{"scan": "2026-12-26", "ticker": "042700.KS", "market": "KR", "date": "2026-12-24", "price": 165100.0, "screens": ["CONTRA"], "bottom": [], "from_high": -61.2, "own": false}
+{"scan": "2026-12-26", "ticker": "009150.KS", "market": "KR", "date": "2026-12-24", "price": 940000.0, "screens": ["CONTRA"], "bottom": ["저점 안정"], "from_high": -61.1, "own": true}
+{"scan": "2026-12-26", "ticker": "006260.KS", "market": "KR", "date": "2026-12-24", "price": 235500.0, "screens": ["CONTRA"], "bottom": ["50일선 탈환"], "from_high": -61.0, "own": false}
+{"scan": "2026-12-26", "ticker": "034220.KS", "market": "KR", "date": "2026-12-24", "price": 7020.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "상대강도 전환"], "from_high": -60.9, "own": false}
+{"scan": "2026-12-26", "ticker": "015760.KS", "market": "KR", "date": "2026-12-24", "price": 27250.0, "screens": ["CONTRA"], "bottom": ["저점 안정", "상대강도 전환"], "from_high": -60.8, "own": false}

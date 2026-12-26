@@ -5,8 +5,8 @@
  "currency": "USD",
  "source": "SEC EDGAR XBRL companyfacts",
  "depth": "full",
- "as_of": "2026-12-24",
- "saved_at": "2026-12-24",
+ "as_of": "2026-12-26",
+ "saved_at": "2026-12-26",
  "annual": [
   {
    "end": "2026-09-03",

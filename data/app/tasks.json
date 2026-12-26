@@ -2032,6 +2032,27 @@
    "why": "11/1 조사의 같은 제안이 연구 문서에만 있다가 반영되지 않았다",
    "how": "docs/research/system_redesign_2026-12-11.md · docs/research/idea_catalog_2026-12-11.md · 12/11 시험판 완성(desk_v2.py light/cards/mirror/weekly · 읽기 전용·미배선) — 남은 것 = R1·R2 끄기 + close_reconcile에 신호등 연결(바뀐 것만 카톡), 정훈 승인 대기. 전환 때 일일 보고서 전제 가드(check_freshness·check_rule_ledger·vN 토큰)도 같이 정리",
    "done_note": "12/11 정훈 승인 \"응, 전환해\" — R1·R2·C3 끔 · 신호등을 마감 대사에 연결(바뀐 날만 카톡). 남은 것 = 2단계(CLAUDE.md 축약)·JD-brief 유지 여부"
+  },
+  {
+   "id": "pre-1226-ktg-rescore",
+   "added": "2026-12-26",
+   "done": false,
+   "text": "KT&G(033780.KS) 워치 펀더 서브스코어 69.6 → 77.4(+7.8p · 12/26 주간 DART 갱신). R3가 사본만 동기화했다 — 스코어 64·⭐3의 밴드 재판정은 보고서 몫. 12/5에 같은 종목이 46.7→69.6(+22.9p)였다 = 두 번째다.",
+   "how": "financials.py --tickers 033780.KS --score → stocks.json watchlist score/stars/score_rationale + prose_as_of"
+  },
+  {
+   "id": "pre-1226-nvda-rule8",
+   "added": "2026-12-26",
+   "done": false,
+   "text": "NVDA 원가대비 -26.3% = 룰8 재점검 문턱(-20%) 2주 연속 통과. 다음 보고서에 3조건 판정을 표로 적을 것(12/26 판정 0/3 = 보유 유지 · 자동 매도 아님).",
+   "how": "exit_rules.py --save 출력의 NVDA 행(A EPS90 +6.0% · B 분기마진 66.9→66.2→65.6 · C 룰2 0/3)을 보고서 표에 전재"
+  },
+  {
+   "id": "pre-1226-voo-dca",
+   "added": "2026-12-26",
+   "done": false,
+   "text": "룰9 VOO 12월 정액 적립(월 10만)이 체결 원장에도 오더북에도 없다. 집행했으면 원장 기입, 입금이 없어 건너뛰었으면 사유를 남길 것 — 룰9는 타이밍 판단 없이 돈을 넣는 유일한 경로다.",
+   "how": "trades.py --add 또는 tasks.json orders에 'ord-voo-dca-2026-12' 사유 기입"
   }
  ],
  "memo": "수요일 v138(대화형·9일 공백 메움): 정훈 직접 매매 9건 원장 반영(MSFT·ANET 전량 매도·SPCX 편입) · NAVER 3Q 영업마진 13.0% → 정리 191,100 등록 · NVDA CEO 사임(11/12) → 이벤트형 훼손 검토 · 22:30 NVDA·TSLA $50 미체결 결정",

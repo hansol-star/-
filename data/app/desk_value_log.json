@@ -35,14 +35,14 @@
    "desk_value_net_pct": -8.86
   },
   "2026-12": {
-   "to": "2026-12-18",
-   "days": 134,
-   "desk_value_pct": -5.16,
-   "actual_pct": -27.15,
-   "hold_pct": -21.98,
+   "to": "2026-12-24",
+   "days": 138,
+   "desk_value_pct": -6.47,
+   "actual_pct": -26.75,
+   "hold_pct": -20.28,
    "trade_days": 27,
-   "system_cost_pct": 3.38,
-   "desk_value_net_pct": -8.54
+   "system_cost_pct": 3.48,
+   "desk_value_net_pct": -9.95
   }
  }
 }

@@ -186,5 +186,5 @@
 {"date": "2026-12-22", "index": "KOSPI", "foreign": -11372, "inst": 42, "indiv": 10098, "src": "naver"}
 {"date": "2026-12-24", "index": "KOSDAQ", "foreign": 334, "inst": -508, "indiv": 600, "src": "naver"}
 {"date": "2026-12-24", "index": "KOSPI", "foreign": -4091, "inst": 15422, "indiv": -11778, "src": "naver"}
-{"date": "2026-12-30", "index": "KOSDAQ", "foreign": 740, "inst": 2138, "indiv": -3091, "src": "naver"}
-{"date": "2026-12-30", "index": "KOSPI", "foreign": -2466, "inst": -9254, "indiv": 11487, "src": "naver"}
+{"date": "2026-12-30", "index": "KOSDAQ", "foreign": 695, "inst": 2137, "indiv": -3047, "src": "naver", "basis": "integrated"}
+{"date": "2026-12-30", "index": "KOSPI", "foreign": -2408, "inst": -9307, "indiv": 11490, "src": "naver", "basis": "integrated"}

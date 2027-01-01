@@ -1,22 +1,22 @@
 // 자동 생성 — build_app_data.py. 직접 수정 금지.
 window.APP_DATA = {
-  "generated_at": "2027-01-01 10:30 KST",
+  "generated_at": "2027-01-02 01:48 KST",
   "as_of": "2026-12-21",
   "source_report": "docs/reports/report_v155_2026-12-21.md",
   "offline": false,
   "fx": {
-    "usdkrw": 1330.31
+    "usdkrw": 1326.8
   },
   "totals": {
-    "assets_krw": 5571342,
-    "stocks_value_krw": 5248578,
+    "assets_krw": 5556642,
+    "stocks_value_krw": 5234730,
     "cash_krw": 17,
     "cash_usd": 242.61,
-    "cash_usd_krw": 322747,
-    "day_change_krw": -47285,
+    "cash_usd_krw": 321895,
+    "day_change_krw": -47160,
     "day_change_pct": -0.89,
-    "total_pnl_krw": -1350621,
-    "total_pnl_pct": -20.47
+    "total_pnl_krw": -1364470,
+    "total_pnl_pct": -20.68
   },
   "safety": {
     "price": 5177.8,
@@ -38,7 +38,7 @@ window.APP_DATA = {
     "kr_track": {
       "krw_cash": 17,
       "dd_pct": -43.61663589791347,
-      "today": "2027-01-01",
+      "today": "2027-01-02",
       "rule": "d223",
       "n": 6,
       "rule6_block": false,
@@ -351,9 +351,9 @@ window.APP_DATA = {
       "cost": 192.341441,
       "price": 134.85,
       "change_pct": -1.33,
-      "value_krw": 1157421,
+      "value_krw": 1154367,
       "pnl_pct": -29.89,
-      "pnl_krw": -655509,
+      "pnl_krw": -658562,
       "outlook": "core",
       "stars": 4,
       "score": 76,
@@ -493,7 +493,8 @@ window.APP_DATA = {
         141.83,
         141.85,
         140.11,
-        136.67
+        136.67,
+        134.85
       ],
       "sector": "반도체·AI",
       "margins": [
@@ -530,9 +531,9 @@ window.APP_DATA = {
       "cost": 668.357145,
       "price": 665.01,
       "change_pct": -0.87,
-      "value_krw": 1585708,
+      "value_krw": 1581524,
       "pnl_pct": -0.5,
-      "pnl_krw": -164426,
+      "pnl_krw": -168610,
       "outlook": "core",
       "stars": 4,
       "score": null,
@@ -632,7 +633,8 @@ window.APP_DATA = {
         680.68,
         679.22,
         676.87,
-        670.86
+        670.86,
+        665.01
       ],
       "sector": "지수ETF",
       "margins": [],
@@ -647,9 +649,9 @@ window.APP_DATA = {
       "cost": 329.362571,
       "price": 281.25,
       "change_pct": -0.28,
-      "value_krw": 1548080,
+      "value_krw": 1543995,
       "pnl_pct": -14.61,
-      "pnl_krw": -442789,
+      "pnl_krw": -446874,
       "outlook": "core",
       "stars": 3,
       "score": 64,
@@ -764,7 +766,8 @@ window.APP_DATA = {
         292.91,
         290.16,
         285.55,
-        282.05
+        282.05,
+        281.25
       ],
       "sector": "빅테크",
       "margins": [
@@ -801,9 +804,9 @@ window.APP_DATA = {
       "cost": 138.924697,
       "price": 111.04,
       "change_pct": -2.1,
-      "value_krw": 179505,
+      "value_krw": 179031,
       "pnl_pct": -20.07,
-      "pnl_krw": -67124,
+      "pnl_krw": -67598,
       "outlook": "hold",
       "stars": 2,
       "score": 52,
@@ -918,7 +921,8 @@ window.APP_DATA = {
         120.04,
         117.71,
         115.26,
-        113.42
+        113.42,
+        111.04
       ],
       "sector": "빅테크",
       "margins": [
@@ -955,9 +959,9 @@ window.APP_DATA = {
       "cost": 749.239988,
       "price": 680.03,
       "change_pct": -2.61,
-      "value_krw": 18094,
+      "value_krw": 18046,
       "pnl_pct": -9.24,
-      "pnl_krw": -3798,
+      "pnl_krw": -3846,
       "outlook": "core",
       "stars": 5,
       "score": 85,
@@ -1047,7 +1051,8 @@ window.APP_DATA = {
         760.19,
         746.26,
         712.35,
-        698.22
+        698.22,
+        680.03
       ],
       "sector": "반도체·AI",
       "margins": [
@@ -1084,9 +1089,9 @@ window.APP_DATA = {
       "cost": 356.4675,
       "price": 386.85,
       "change_pct": -1.74,
-      "value_krw": 551260,
+      "value_krw": 549806,
       "pnl_pct": 8.52,
-      "pnl_krw": -6569,
+      "pnl_krw": -8024,
       "outlook": "hold",
       "stars": 4,
       "score": 72,
@@ -1176,7 +1181,8 @@ window.APP_DATA = {
         398.38,
         404.12,
         397.98,
-        393.69
+        393.69,
+        386.85
       ],
       "sector": "반도체·AI",
       "margins": [
@@ -1213,9 +1219,9 @@ window.APP_DATA = {
       "cost": 140.18,
       "price": 152.34,
       "change_pct": 0.89,
-      "value_krw": 144426,
+      "value_krw": 144045,
       "pnl_pct": 8.67,
-      "pnl_krw": -1518,
+      "pnl_krw": -1899,
       "outlook": "momentum",
       "stars": 2,
       "score": 48,
@@ -1270,7 +1276,8 @@ window.APP_DATA = {
         155.15,
         154.47,
         154.5,
-        151.0
+        151.0,
+        152.34
       ],
       "sector": "빅테크",
       "margins": [],
@@ -1285,9 +1292,9 @@ window.APP_DATA = {
       "cost": 349.779999,
       "price": 337.33,
       "change_pct": -0.78,
-      "value_krw": 64084,
+      "value_krw": 63915,
       "pnl_pct": -3.56,
-      "pnl_krw": -8888,
+      "pnl_krw": -9057,
       "outlook": "core",
       "stars": 3,
       "score": 60,
@@ -1337,7 +1344,8 @@ window.APP_DATA = {
         345.67,
         343.76,
         343.4,
-        339.98
+        339.98,
+        337.33
       ],
       "sector": "빅테크",
       "margins": [
@@ -2072,7 +2080,8 @@ window.APP_DATA = {
       "2026-12-28",
       "2026-12-29",
       "2026-12-30",
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
     "closes": [
       1323.98,
@@ -2096,7 +2105,8 @@ window.APP_DATA = {
       1333.25,
       1337.14,
       1330.55,
-      1333.61
+      1333.61,
+      1326.8
     ]
   },
   "kospi_history": {
@@ -38222,7 +38232,7 @@ window.APP_DATA = {
   "events": [
     {
       "date": "2027-01-28",
-      "days_until": 27,
+      "days_until": 26,
       "kind": "실적",
       "label": "AAPL",
       "note": "",
@@ -38233,7 +38243,7 @@ window.APP_DATA = {
     },
     {
       "date": "2027-02-03",
-      "days_until": 33,
+      "days_until": 32,
       "kind": "실적",
       "label": "GOOGL",
       "note": "",
@@ -38244,7 +38254,7 @@ window.APP_DATA = {
     },
     {
       "date": "2027-02-09",
-      "days_until": 39,
+      "days_until": 38,
       "kind": "실적",
       "label": "SpaceX",
       "note": "",
@@ -43083,16 +43093,16 @@ window.APP_DATA = {
     "reconcile": []
   },
   "fx_exposure": {
-    "fx_rate": 1330.31,
+    "fx_rate": 1326.8,
     "fx_cost_basis": 1460.9,
-    "total_krw": 5571342,
+    "total_krw": 5556641,
     "buckets": [
       {
         "currency": "USD",
-        "value_krw": 5571325,
+        "value_krw": 5556624,
         "weight": 100.0,
-        "stock_krw": 5248578,
-        "cash_krw": 322747
+        "stock_krw": 5234729,
+        "cash_krw": 321895
       },
       {
         "currency": "KRW",
@@ -43102,105 +43112,105 @@ window.APP_DATA = {
         "cash_krw": 17
       }
     ],
-    "sensitivity_1pct_krw": 55713,
+    "sensitivity_1pct_krw": 55566,
     "attribution": {
       "price_krw": -835394,
-      "fx_krw": -589903,
-      "cross_krw": 74676,
-      "total_krw": -1350621,
+      "fx_krw": -605759,
+      "cross_krw": 76683,
+      "total_krw": -1364470,
       "note": "미국주만 분해 · F₀=us_avg_fx_cost(체결 실측·시장종가 기준)라 환 기여 절대액에 잔여 오차"
     },
     "by_stock": [
       {
         "label": "GOOGL",
         "ticker": "GOOGL",
-        "total_krw": -442789,
+        "total_krw": -446874,
         "price_krw": -290822,
-        "fx_krw": -177964,
-        "cross_krw": 25997
+        "fx_krw": -182747,
+        "cross_krw": 26695
       },
       {
         "label": "NVDA",
         "ticker": "NVDA",
-        "total_krw": -655509,
+        "total_krw": -658562,
         "price_krw": -541890,
-        "fx_krw": -162058,
-        "cross_krw": 48440
+        "fx_krw": -166414,
+        "cross_krw": 49742
       },
       {
         "label": "VOO",
         "ticker": "VOO",
-        "total_krw": -164426,
+        "total_krw": -168610,
         "price_krw": -8765,
-        "fx_krw": -156445,
-        "cross_krw": 783
+        "fx_krw": -160650,
+        "cross_krw": 805
       },
       {
         "label": "AVGO",
         "ticker": "AVGO",
-        "total_krw": -6569,
+        "total_krw": -8024,
         "price_krw": 47545,
-        "fx_krw": -49864,
-        "cross_krw": -4250
+        "fx_krw": -51205,
+        "cross_krw": -4364
       },
       {
         "label": "ORCL",
         "ticker": "ORCL",
-        "total_krw": -67124,
+        "total_krw": -67598,
         "price_krw": -49503,
-        "fx_krw": -22046,
-        "cross_krw": 4425
+        "fx_krw": -22639,
+        "cross_krw": 4544
       },
       {
         "label": "SpaceX",
         "ticker": "SPCX",
-        "total_krw": -1518,
+        "total_krw": -1899,
         "price_krw": 12660,
-        "fx_krw": -13046,
-        "cross_krw": -1132
+        "fx_krw": -13397,
+        "cross_krw": -1162
       },
       {
         "label": "AAPL",
         "ticker": "AAPL",
-        "total_krw": -8888,
+        "total_krw": -9057,
         "price_krw": -2597,
-        "fx_krw": -6523,
-        "cross_krw": 232
+        "fx_krw": -6698,
+        "cross_krw": 238
       },
       {
         "label": "MU",
         "ticker": "MU",
-        "total_krw": -3798,
+        "total_krw": -3846,
         "price_krw": -2022,
-        "fx_krw": -1957,
-        "cross_krw": 181
+        "fx_krw": -2010,
+        "cross_krw": 186
       }
     ],
     "percentile": {
       "symbol": "KRW=X",
       "windows": {
         "1y": {
-          "percentile": 11.5,
+          "percentile": 7.1,
           "low": 1311.71,
           "high": 1554.48,
           "n": 252
         },
         "3y": {
-          "percentile": 10.3,
+          "percentile": 5.0,
           "low": 1309.3,
           "high": 1554.48,
           "n": 756
         },
         "5y": {
-          "percentile": 36.0,
-          "low": 1197.59,
+          "percentile": 31.3,
+          "low": 1200.93,
           "high": 1554.48,
           "n": 1260
         }
       },
       "status": "live",
-      "current": 1333.61,
-      "chg_3m_pct": -0.46
+      "current": 1326.8,
+      "chg_3m_pct": -0.92
     },
     "status": "live"
   },
@@ -43520,7 +43530,7 @@ window.APP_DATA = {
         "level": "warning",
         "category": "currency",
         "title": "통화 쏠림 — 달러 편중",
-        "detail": "달러 자산 100.0% · 원/달러 5년 36.0%ile 중립. 환율 1% 변동 = 총자산 +55,713원. 룰6 통화 판정 = 조정 근거 없음."
+        "detail": "달러 자산 100.0% · 원/달러 5년 31.3%ile 중립. 환율 1% 변동 = 총자산 +55,566원. 룰6 통화 판정 = 조정 근거 없음."
       },
       {
         "level": "warning",
@@ -43550,7 +43560,7 @@ window.APP_DATA = {
         "level": "info",
         "category": "currency",
         "title": "환손익이 종목손익을 잠식 중",
-        "detail": "미국주 종목 기여 -835,394원인데 환 기여 -589,903원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +74,676원)."
+        "detail": "미국주 종목 기여 -835,394원인데 환 기여 -605,759원 — 주가로 번 걸 환율이 되돌리고 있다(교차 +76,683원)."
       },
       {
         "level": "info",
@@ -43564,7 +43574,7 @@ window.APP_DATA = {
     "status": "live"
   },
   "performance": {
-    "generated_at": "2027-01-01 01:30",
+    "generated_at": "2027-01-01 16:48",
     "from": "2026-06-15",
     "to": "2026-12-28",
     "days": 139,
@@ -43727,12 +43737,12 @@ window.APP_DATA = {
       "note": "체결가→기간 말 종가 · 매도는 '팔지 않았다면'의 반대 부호 · 사후확신이지 판정이 아니다"
     },
     "reconcile": {
-      "n": 152,
+      "n": 153,
       "worst": [
         "2026-12-03",
         -10.75
       ],
-      "within_1pct": 113,
+      "within_1pct": 114,
       "snapshot_lag": 39,
       "unexplained": [],
       "ok": true
@@ -43859,7 +43869,7 @@ window.APP_DATA = {
   },
   "us_track": {
     "usd_cash": 242.61,
-    "today": "2027-01-01",
+    "today": "2027-01-02",
     "rule": "d205",
     "cycle_start": "2026-09-21",
     "schedule": [

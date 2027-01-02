@@ -1617,6 +1617,25 @@ INJECTION_TESTS = [
         "args": (),
     },
     {
+        "name": "check_score_basis",
+        "desc": "**워치** 종목의 스코어↔펀더 괴리(밴드를 바꿀 크기)를 잡는가",
+        "why": "1/2 실사고 — 12/5에 워치 '사본 신선도'만 붙이고 **괴리 검사**는 보유 루프에 남겼다. "
+               "셀트리온 score 60 vs 펀더 97.1 = -37.1p(밴드 ⭐5→⭐3 = 두 칸)·BRK-B -18.0p가 "
+               "사본이 최신이라 신선도 검사를 통과하고 괴리 검사는 워치를 안 봐서 한 건도 안 떴다",
+        "pattern": "\\[워치\\] 068270.KS: score 60 vs 펀더 서브스코어",
+        "violate": {
+            "data/app/stocks.json": json.dumps({"stocks": {},
+                                                "watchlist": {"068270.KS": {"score": 60, "fund_subscore": 97.1}}}),
+            "data/app/financials.json": json.dumps({"stocks": {"068270.KS": {"fund_subscore": 97.1}}}),
+        },
+        "clean": {
+            "data/app/stocks.json": json.dumps({"stocks": {},
+                                                "watchlist": {"068270.KS": {"score": 90, "fund_subscore": 97.1}}}),
+            "data/app/financials.json": json.dumps({"stocks": {"068270.KS": {"fund_subscore": 97.1}}}),
+        },
+        "args": (),
+    },
+    {
         "name": "check_target_basis",
         "desc": "목표가 근거가 60일 넘게 낡으면 잡는가",
         "why": "8/8 실사고 — ORCL 목표가 $225~268이 한 달간 'stale 의심' 딱지만 달린 채 재산정되지 "

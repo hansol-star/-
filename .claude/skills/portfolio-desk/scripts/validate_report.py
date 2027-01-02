@@ -1854,6 +1854,29 @@ def check_score_basis():
                      f"({cur - rec:+.1f}p stale) — 주간 financials 갱신 후 stocks.json watchlist 동기화 누락. "
                      "워치 별점·스코어의 근거값이 낡았다(밴드 재판정 후보)")
 
+        # ★[1/2 신설·R3 27회차] 12/5 수정이 반만 갔다 — 워치엔 **사본 신선도**만 붙이고
+        # **괴리(score ↔ fund_subscore)** 검사는 아래 루프가 여전히 보유만 돈다.
+        # 실측(1/2): 셀트리온 score 60 vs 펀더 97.1 = **-37.1p**(밴드 ⭐5→⭐3 = 두 칸) ·
+        # BRK-B 66 vs 84.0 = -18.0p — 둘 다 사본은 최신이라 신선도 검사를 통과했고
+        # 괴리 검사는 워치를 보지 않아 **한 건도 안 떴다.**
+        # 워치 별점은 매 보고서 풀표에 나가므로 근거 괴리는 보유와 같은 층위의 결함이다.
+        # ⚠️ 보유는 근거 없으면 FAIL이지만 워치는 **WARN만** 한다(포지션이 아니다 · 12/5 규약 승계).
+        for tk, v in wl.items():
+            if not isinstance(v, dict):
+                continue
+            s, f = v.get("score"), v.get("fund_subscore")
+            if not isinstance(s, (int, float)) or not isinstance(f, (int, float)):
+                continue
+            gap = s - f
+            if abs(gap) < 15:
+                continue
+            moved = band(s) != band(f)
+            why = (v.get("score_rationale") or "").strip()
+            warn(f"[워치] {tk}: score {s} vs 펀더 서브스코어 {f:.1f} = {gap:+.1f}p 괴리"
+                 + (f" (밴드 ⭐{band(f)}→⭐{band(s)} 이동)" if moved else "")
+                 + (" — 근거 있음, 타당성 재확인" if why
+                    else " — 워치 밴드 재판정 후보(근거 미기재 · score_rationale 권장)"))
+
     for tk, v in (d.get("stocks") or {}).items():
         s, f = v.get("score"), v.get("fund_subscore")
         if s is None or f is None:

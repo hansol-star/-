@@ -1,6 +1,6 @@
 // 자동 생성 — build_app_data.py. 직접 수정 금지.
 window.APP_DATA = {
-  "generated_at": "2027-01-02 01:48 KST",
+  "generated_at": "2027-01-02 10:26 KST",
   "as_of": "2026-12-21",
   "source_report": "docs/reports/report_v155_2026-12-21.md",
   "offline": false,
@@ -22,7 +22,7 @@ window.APP_DATA = {
     "price": 5177.8,
     "change_pct": -1.16,
     "rule": "원화 6개월 균등 분할",
-    "drawdown_pct": -43.6,
+    "drawdown_pct": -43.2,
     "trigger_pct": -20.0,
     "peak": 9114.55,
     "peak_date": "2026-06-22",
@@ -37,7 +37,7 @@ window.APP_DATA = {
     "ladder_allowed_krw": 0,
     "kr_track": {
       "krw_cash": 17,
-      "dd_pct": -43.61663589791347,
+      "dd_pct": -43.19193033538531,
       "today": "2027-01-02",
       "rule": "d223",
       "n": 6,
@@ -2080,8 +2080,7 @@ window.APP_DATA = {
       "2026-12-28",
       "2026-12-29",
       "2026-12-30",
-      "2026-12-31",
-      "2027-01-01"
+      "2026-12-31"
     ],
     "closes": [
       1323.98,
@@ -2105,8 +2104,7 @@ window.APP_DATA = {
       1333.25,
       1337.14,
       1330.55,
-      1333.61,
-      1326.8
+      1333.61
     ]
   },
   "kospi_history": {
@@ -43190,103 +43188,103 @@ window.APP_DATA = {
       "symbol": "KRW=X",
       "windows": {
         "1y": {
-          "percentile": 7.1,
+          "percentile": 11.5,
           "low": 1311.71,
           "high": 1554.48,
           "n": 252
         },
         "3y": {
-          "percentile": 5.0,
+          "percentile": 10.3,
           "low": 1309.3,
           "high": 1554.48,
           "n": 756
         },
         "5y": {
-          "percentile": 31.3,
-          "low": 1200.93,
+          "percentile": 36.0,
+          "low": 1197.59,
           "high": 1554.48,
           "n": 1260
         }
       },
       "status": "live",
-      "current": 1326.8,
-      "chg_3m_pct": -0.92
+      "current": 1333.61,
+      "chg_3m_pct": -0.46
     },
     "status": "live"
   },
   "stats": {
     "status": "live",
     "window": 60,
-    "from": "2026-09-28",
-    "to": "2026-12-24",
+    "from": "2026-10-01",
+    "to": "2026-12-30",
     "holdings": 8,
     "missing": [],
-    "portfolio_vol": 41.7,
-    "weighted_vol": 50.9,
-    "diversification_ratio": 1.22,
-    "effective_bets": 1.49,
+    "portfolio_vol": 41.6,
+    "weighted_vol": 50.5,
+    "diversification_ratio": 1.216,
+    "effective_bets": 1.48,
     "effective_bets_weight_only": 4.17,
     "enb_note": "상관 기반 ENB = 분산비율²(등가중·등변동성 가정하의 근사). 비중만 본 역-HHI와 갈리면 그 차이가 **라벨로는 안 보이던 동조**다.",
     "vol_fallback": [],
     "max_drawdown_pct": -25.5,
-    "period_return_pct": -12.5,
+    "period_return_pct": -14.7,
     "benchmarks": {
       "코스피": {
-        "beta": 0.181,
-        "corr": 0.225,
+        "beta": 0.179,
+        "corr": 0.223,
         "vol": 52.1
       },
       "S&P500": {
-        "beta": 1.665,
-        "corr": 0.905,
+        "beta": 1.669,
+        "corr": 0.907,
         "vol": 22.6
       },
       "필라델피아반도체": {
-        "beta": 0.517,
-        "corr": 0.89,
-        "vol": 71.8
+        "beta": 0.519,
+        "corr": 0.892,
+        "vol": 71.6
       },
       "원/달러": {
-        "beta": 0.72,
-        "corr": 0.158,
-        "vol": 8.6
+        "beta": 0.77,
+        "corr": 0.166,
+        "vol": 8.7
       }
     },
     "vols": [
       {
         "label": "MU",
         "ticker": "MU",
-        "vol": 98.3,
+        "vol": 98.5,
         "weight": 0.3
       },
       {
         "label": "NVDA",
         "ticker": "NVDA",
-        "vol": 90.0,
+        "vol": 89.8,
         "weight": 22.1
       },
       {
         "label": "ORCL",
         "ticker": "ORCL",
-        "vol": 73.4,
+        "vol": 73.3,
         "weight": 3.4
       },
       {
         "label": "AVGO",
         "ticker": "AVGO",
-        "vol": 64.3,
+        "vol": 63.6,
         "weight": 10.5
       },
       {
         "label": "SpaceX",
         "ticker": "SPCX",
-        "vol": 61.6,
+        "vol": 57.6,
         "weight": 2.8
       },
       {
         "label": "GOOGL",
         "ticker": "GOOGL",
-        "vol": 43.2,
+        "vol": 43.0,
         "weight": 29.5
       },
       {
@@ -43310,45 +43308,45 @@ window.APP_DATA = {
         "w_sum": 52.3
       },
       {
-        "a": "NVDA",
-        "b": "MU",
-        "corr": 0.727,
-        "w_sum": 22.4
-      },
-      {
         "a": "ORCL",
         "b": "MU",
-        "corr": 0.726,
+        "corr": 0.73,
         "w_sum": 3.8
       },
       {
-        "a": "VOO",
+        "a": "NVDA",
         "b": "MU",
-        "corr": 0.706,
-        "w_sum": 30.6
+        "corr": 0.724,
+        "w_sum": 22.4
       },
       {
         "a": "MU",
         "b": "AVGO",
-        "corr": 0.706,
+        "corr": 0.717,
         "w_sum": 10.8
+      },
+      {
+        "a": "VOO",
+        "b": "MU",
+        "corr": 0.707,
+        "w_sum": 30.6
       },
       {
         "a": "AVGO",
         "b": "SpaceX",
-        "corr": 0.694,
+        "corr": 0.693,
         "w_sum": 13.3
       },
       {
         "a": "VOO",
         "b": "AVGO",
-        "corr": 0.687,
+        "corr": 0.692,
         "w_sum": 40.7
       },
       {
         "a": "VOO",
         "b": "ORCL",
-        "corr": 0.656,
+        "corr": 0.662,
         "w_sum": 33.6
       }
     ],
@@ -43358,27 +43356,27 @@ window.APP_DATA = {
         "VOO": 0.78,
         "GOOGL": 0.49,
         "ORCL": 0.63,
-        "MU": 0.73,
-        "AVGO": 0.51,
-        "SpaceX": 0.48,
-        "AAPL": 0.24
+        "MU": 0.72,
+        "AVGO": 0.52,
+        "SpaceX": 0.49,
+        "AAPL": 0.25
       },
       "VOO": {
         "NVDA": 0.78,
         "VOO": 1.0,
-        "GOOGL": 0.6,
+        "GOOGL": 0.61,
         "ORCL": 0.66,
         "MU": 0.71,
         "AVGO": 0.69,
         "SpaceX": 0.56,
-        "AAPL": 0.52
+        "AAPL": 0.55
       },
       "GOOGL": {
         "NVDA": 0.49,
-        "VOO": 0.6,
+        "VOO": 0.61,
         "GOOGL": 1.0,
-        "ORCL": 0.52,
-        "MU": 0.49,
+        "ORCL": 0.53,
+        "MU": 0.5,
         "AVGO": 0.47,
         "SpaceX": 0.29,
         "AAPL": 0.22
@@ -43386,51 +43384,51 @@ window.APP_DATA = {
       "ORCL": {
         "NVDA": 0.63,
         "VOO": 0.66,
-        "GOOGL": 0.52,
+        "GOOGL": 0.53,
         "ORCL": 1.0,
         "MU": 0.73,
-        "AVGO": 0.63,
+        "AVGO": 0.64,
         "SpaceX": 0.45,
-        "AAPL": 0.1
+        "AAPL": 0.14
       },
       "MU": {
-        "NVDA": 0.73,
+        "NVDA": 0.72,
         "VOO": 0.71,
-        "GOOGL": 0.49,
+        "GOOGL": 0.5,
         "ORCL": 0.73,
         "MU": 1.0,
-        "AVGO": 0.71,
+        "AVGO": 0.72,
         "SpaceX": 0.52,
-        "AAPL": 0.05
+        "AAPL": 0.07
       },
       "AVGO": {
-        "NVDA": 0.51,
+        "NVDA": 0.52,
         "VOO": 0.69,
         "GOOGL": 0.47,
-        "ORCL": 0.63,
-        "MU": 0.71,
+        "ORCL": 0.64,
+        "MU": 0.72,
         "AVGO": 1.0,
         "SpaceX": 0.69,
-        "AAPL": 0.1
+        "AAPL": 0.11
       },
       "SpaceX": {
-        "NVDA": 0.48,
+        "NVDA": 0.49,
         "VOO": 0.56,
         "GOOGL": 0.29,
         "ORCL": 0.45,
         "MU": 0.52,
         "AVGO": 0.69,
         "SpaceX": 1.0,
-        "AAPL": 0.03
+        "AAPL": 0.05
       },
       "AAPL": {
-        "NVDA": 0.24,
-        "VOO": 0.52,
+        "NVDA": 0.25,
+        "VOO": 0.55,
         "GOOGL": 0.22,
-        "ORCL": 0.1,
-        "MU": 0.05,
-        "AVGO": 0.1,
-        "SpaceX": 0.03,
+        "ORCL": 0.14,
+        "MU": 0.07,
+        "AVGO": 0.11,
+        "SpaceX": 0.05,
         "AAPL": 1.0
       }
     },
@@ -43453,7 +43451,7 @@ window.APP_DATA = {
         "label": "동조(상관)",
         "value": 69,
         "weight": 14,
-        "contribution": 9.6
+        "contribution": 9.7
       },
       {
         "key": "currency",
@@ -43509,9 +43507,9 @@ window.APP_DATA = {
       "losers": 3,
       "holdings": 8,
       "cash_weight": 5.8,
-      "effective_bets": 1.49,
+      "effective_bets": 1.48,
       "effective_bets_weight_only": 4.17,
-      "portfolio_vol": 41.7
+      "portfolio_vol": 41.6
     },
     "insights": [
       {
@@ -43530,7 +43528,7 @@ window.APP_DATA = {
         "level": "warning",
         "category": "currency",
         "title": "통화 쏠림 — 달러 편중",
-        "detail": "달러 자산 100.0% · 원/달러 5년 31.3%ile 중립. 환율 1% 변동 = 총자산 +55,566원. 룰6 통화 판정 = 조정 근거 없음."
+        "detail": "달러 자산 100.0% · 원/달러 5년 36.0%ile 중립. 환율 1% 변동 = 총자산 +55,566원. 룰6 통화 판정 = 조정 근거 없음."
       },
       {
         "level": "warning",
@@ -43542,7 +43540,7 @@ window.APP_DATA = {
         "level": "warning",
         "category": "codependence",
         "title": "분산 착시 — 상관이 지운 종목 수",
-        "detail": "8종목 보유가 비중상 4.17종목어치인데 **상관까지 보면 1.49종목어치**(분산의 64%가 동조로 사라짐). 포트 변동성 41.7% (상관 무시하면 50.9%). 섹터 라벨이 아니라 실제 움직임 기준이다."
+        "detail": "8종목 보유가 비중상 4.17종목어치인데 **상관까지 보면 1.48종목어치**(분산의 65%가 동조로 사라짐). 포트 변동성 41.6% (상관 무시하면 50.5%). 섹터 라벨이 아니라 실제 움직임 기준이다."
       },
       {
         "level": "warning",
@@ -43574,34 +43572,34 @@ window.APP_DATA = {
     "status": "live"
   },
   "performance": {
-    "generated_at": "2027-01-01 16:48",
+    "generated_at": "2027-01-02 01:26",
     "from": "2026-06-15",
-    "to": "2026-12-28",
-    "days": 139,
+    "to": "2026-12-31",
+    "days": 142,
     "method": "주식=일별 Modified Dietz 기하연결(원장 재생 수량) · 계좌=주식손익+달러현금 환평가 / (주식+스냅샷 현금)",
     "actual": {
-      "stocks_twr_pct": -26.75,
-      "account_twr_pct": -26.07,
+      "stocks_twr_pct": -29.56,
+      "account_twr_pct": -28.76,
       "stocks_mdd_pct": -35.08,
       "account_mdd_pct": -34.05
     },
     "hold": {
-      "stocks_twr_pct": -20.5,
+      "stocks_twr_pct": -23.07,
       "stocks_mdd_pct": -28.77,
       "note": "2026-06-15 수량을 그대로 들고 아무 매매도 안 했다면"
     },
-    "desk_value_pct": -6.25,
+    "desk_value_pct": -6.49,
     "benchmarks": {
       "코스피": {
-        "twr_pct": -39.87,
+        "twr_pct": -39.41,
         "mdd_pct": -48.46
       },
       "S&P500(원화)": {
-        "twr_pct": -12.92,
+        "twr_pct": -15.03,
         "mdd_pct": -21.45
       },
       "혼합(시작 국내비중)": {
-        "twr_pct": -18.81,
+        "twr_pct": -20.15,
         "mdd_pct": -26.12
       }
     },
@@ -43610,14 +43608,14 @@ window.APP_DATA = {
     "net_into_stocks_krw": -303768,
     "cash": {
       "avg_weight_pct": 6.9,
-      "vs_spx_krw": 29332,
-      "vs_kospi": -141245,
+      "vs_spx_krw": 22077,
+      "vs_kospi": -138747,
       "note": "현금을 S&P500(원화)·코스피에 넣어뒀다면의 손익. 음수 = 현금이 손실을 피했다"
     },
     "trades": {
       "by_side_krw": {
-        "buy": -311627,
-        "sell": -275747
+        "buy": -450006,
+        "sell": -142244
       },
       "n": 50,
       "worst": [
@@ -43628,9 +43626,9 @@ window.APP_DATA = {
           "side": "sell",
           "shares": 1.0,
           "price": 580.0,
-          "end_price": 736.89,
-          "krw": -209644,
-          "move_pct": 27.0
+          "end_price": 703.13,
+          "krw": -164207,
+          "move_pct": 21.2
         },
         {
           "date": "2026-07-07",
@@ -43639,31 +43637,9 @@ window.APP_DATA = {
           "side": "buy",
           "shares": 1.0,
           "price": 295500.0,
-          "end_price": 178700.0,
-          "krw": -116800,
-          "move_pct": -39.5
-        },
-        {
-          "date": "2026-11-20",
-          "ticker": "005380.KS",
-          "label": "005380.KS",
-          "side": "sell",
-          "shares": 1.0,
-          "price": 254500.0,
-          "end_price": 326500.0,
-          "krw": -72000,
-          "move_pct": 28.3
-        },
-        {
-          "date": "2026-07-20",
-          "ticker": "005930.KS",
-          "label": "삼성전자",
-          "side": "buy",
-          "shares": 1.0,
-          "price": 248500.0,
-          "end_price": 178700.0,
-          "krw": -69800,
-          "move_pct": -28.1
+          "end_price": 176100.0,
+          "krw": -119400,
+          "move_pct": -40.4
         },
         {
           "date": "2026-07-17",
@@ -43672,9 +43648,31 @@ window.APP_DATA = {
           "side": "buy",
           "shares": 1.0,
           "price": 345.0,
-          "end_price": 292.91,
-          "krw": -69605,
-          "move_pct": -15.1
+          "end_price": 281.25,
+          "krw": -85018,
+          "move_pct": -18.5
+        },
+        {
+          "date": "2026-11-24",
+          "ticker": "005930.KS",
+          "label": "삼성전자",
+          "side": "buy",
+          "shares": 4.0,
+          "price": 196100.0,
+          "end_price": 176100.0,
+          "krw": -80000,
+          "move_pct": -10.2
+        },
+        {
+          "date": "2026-07-20",
+          "ticker": "005930.KS",
+          "label": "삼성전자",
+          "side": "buy",
+          "shares": 1.0,
+          "price": 248500.0,
+          "end_price": 176100.0,
+          "krw": -72400,
+          "move_pct": -29.1
         }
       ],
       "best": [
@@ -43685,31 +43683,9 @@ window.APP_DATA = {
           "side": "sell",
           "shares": 1.0,
           "price": 541.77,
-          "end_price": 466.63,
-          "krw": 100406,
-          "move_pct": -13.9
-        },
-        {
-          "date": "2026-10-22",
-          "ticker": "ANET",
-          "label": "Arista",
-          "side": "buy",
-          "shares": 1.0,
-          "price": 177.0,
-          "end_price": 234.54,
-          "krw": 76888,
-          "move_pct": 32.5
-        },
-        {
-          "date": "2026-11-18",
-          "ticker": "AVGO",
-          "label": "AVGO",
-          "side": "buy",
-          "shares": 1.0,
-          "price": 351.87,
-          "end_price": 398.38,
-          "krw": 62149,
-          "move_pct": 13.2
+          "end_price": 457.31,
+          "krw": 112637,
+          "move_pct": -15.6
         },
         {
           "date": "2026-11-24",
@@ -43718,9 +43694,20 @@ window.APP_DATA = {
           "side": "sell",
           "shares": 4.0,
           "price": 193200.0,
-          "end_price": 178700.0,
-          "krw": 58000,
-          "move_pct": -7.5
+          "end_price": 176100.0,
+          "krw": 68400,
+          "move_pct": -8.9
+        },
+        {
+          "date": "2026-10-22",
+          "ticker": "ANET",
+          "label": "Arista",
+          "side": "buy",
+          "shares": 1.0,
+          "price": 177.0,
+          "end_price": 228.02,
+          "krw": 68041,
+          "move_pct": 28.8
         },
         {
           "date": "2026-11-10",
@@ -43729,9 +43716,20 @@ window.APP_DATA = {
           "side": "sell",
           "shares": 0.443,
           "price": 543.33,
-          "end_price": 466.63,
-          "krw": 45403,
-          "move_pct": -14.1
+          "end_price": 457.31,
+          "krw": 50820,
+          "move_pct": -15.8
+        },
+        {
+          "date": "2026-11-18",
+          "ticker": "AVGO",
+          "label": "AVGO",
+          "side": "buy",
+          "shares": 1.0,
+          "price": 351.87,
+          "end_price": 386.85,
+          "krw": 46650,
+          "move_pct": 9.9
         }
       ],
       "note": "체결가→기간 말 종가 · 매도는 '팔지 않았다면'의 반대 부호 · 사후확신이지 판정이 아니다"
@@ -43752,92 +43750,38 @@ window.APP_DATA = {
       {
         "ticker": "005380.KS",
         "label": "005380.KS",
-        "last": "2026-12-24",
+        "last": "2026-12-30",
+        "why": "매도·과거보유(가만히·기여 다리)"
+      },
+      {
+        "ticker": "005930.KS",
+        "label": "삼성전자",
+        "last": "2026-12-30",
+        "why": "매도·과거보유(가만히·기여 다리)"
+      },
+      {
+        "ticker": "034020.KS",
+        "label": "두산에너빌리티",
+        "last": "2026-12-30",
         "why": "매도·과거보유(가만히·기여 다리)"
       },
       {
         "ticker": "035420.KS",
         "label": "035420.KS",
-        "last": "2026-12-24",
+        "last": "2026-12-30",
+        "why": "매도·과거보유(가만히·기여 다리)"
+      },
+      {
+        "ticker": "066570.KS",
+        "label": "LG전자",
+        "last": "2026-12-30",
         "why": "매도·과거보유(가만히·기여 다리)"
       },
       {
         "ticker": "454910.KS",
         "label": "454910.KS",
-        "last": "2026-12-24",
+        "last": "2026-12-30",
         "why": "매도·과거보유(가만히·기여 다리)"
-      },
-      {
-        "ticker": "AAPL",
-        "label": "AAPL",
-        "last": "2026-12-24",
-        "why": "보유"
-      },
-      {
-        "ticker": "ANET",
-        "label": "Arista",
-        "last": "2026-12-24",
-        "why": "매도·과거보유(가만히·기여 다리)"
-      },
-      {
-        "ticker": "AVGO",
-        "label": "AVGO",
-        "last": "2026-12-24",
-        "why": "보유"
-      },
-      {
-        "ticker": "GOOGL",
-        "label": "GOOGL",
-        "last": "2026-12-24",
-        "why": "보유"
-      },
-      {
-        "ticker": "META",
-        "label": "메타",
-        "last": "2026-12-24",
-        "why": "매도·과거보유(가만히·기여 다리)"
-      },
-      {
-        "ticker": "MSFT",
-        "label": "Microsoft",
-        "last": "2026-12-24",
-        "why": "매도·과거보유(가만히·기여 다리)"
-      },
-      {
-        "ticker": "MU",
-        "label": "MU",
-        "last": "2026-12-24",
-        "why": "보유"
-      },
-      {
-        "ticker": "NVDA",
-        "label": "NVDA",
-        "last": "2026-12-24",
-        "why": "보유"
-      },
-      {
-        "ticker": "ORCL",
-        "label": "ORCL",
-        "last": "2026-12-24",
-        "why": "보유"
-      },
-      {
-        "ticker": "SPCX",
-        "label": "SpaceX",
-        "last": "2026-12-24",
-        "why": "보유"
-      },
-      {
-        "ticker": "TSLA",
-        "label": "테슬라",
-        "last": "2026-12-24",
-        "why": "매도·과거보유(가만히·기여 다리)"
-      },
-      {
-        "ticker": "VOO",
-        "label": "VOO",
-        "last": "2026-12-24",
-        "why": "보유"
       }
     ],
     "status": "live"
@@ -43902,7 +43846,7 @@ window.APP_DATA = {
       "session_estimated": false
     },
     "wait_until": null,
-    "gate_day": "2027-01-01",
+    "gate_day": "2027-01-02",
     "spent_usd": 589.84,
     "fills": [
       {
